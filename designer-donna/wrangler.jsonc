@@ -1,0 +1,6 @@
+{
+  // Publica o Designer Donna como site estático em designer-donna.brenoandreati.workers.dev
+  "name": "designer-donna",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./publicar" }
+}

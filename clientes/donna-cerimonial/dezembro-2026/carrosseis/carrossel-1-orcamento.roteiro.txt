@@ -1,0 +1,56 @@
+CAPA: Quanto custa uma festa? A resposta honesta.
+MODELO: capa-texto
+VARIANTE: 2
+DESTAQUE: honesta
+
+CARD 1: Depende. E dá pra saber exatamente do quê.
+MODELO: texto
+VARIANTE: 3
+DESTAQUE: Depende.
+
+CARD 2:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 1
+TITULO: Número de convidados
+DESTAQUE: convidados
+TEXTO: É o que mais mexe no valor: muda cardápio, mesas e equipe.
+
+CARD 3:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 2
+TITULO: A data
+DESTAQUE: data
+TEXTO: Dia da semana e época do ano mudam a procura, e isso pode mudar o valor.
+
+CARD 4:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 3
+TITULO: Cardápio e bebidas
+DESTAQUE: Cardápio
+TEXTO: Tipo de serviço e o que vai ser servido pesam muito.
+
+CARD 5:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 4
+TITULO: Decoração
+DESTAQUE: Decoração
+TEXTO: Quanto mais personalizada, mais detalhe entra na conta.
+
+CARD 6:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 5
+TITULO: O que já vem incluso
+DESTAQUE: incluso
+TEXTO: Comparar só o preço final engana. Pergunta sempre o que está dentro de cada proposta.
+
+CARD 7:
+MODELO: cta
+TITULO: Quer saber quanto fica a sua?
+DESTAQUE: a sua?
+TEXTO: Manda no WhatsApp: tipo de evento, data e número de convidados.
+FECHO: Link na bio

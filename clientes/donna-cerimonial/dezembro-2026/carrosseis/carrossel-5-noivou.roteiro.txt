@@ -1,0 +1,56 @@
+CAPA: Noivou nesse fim de ano? Faz isso nessa ordem.
+MODELO: capa-texto
+VARIANTE: 2
+DESTAQUE: nessa ordem.
+
+CARD 1:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 1
+TITULO: Estilo e teto de investimento
+DESTAQUE: teto
+TEXTO: Definam juntos o estilo da festa e um teto de investimento.
+
+CARD 2:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 2
+TITULO: Lista inicial de convidados
+DESTAQUE: convidados
+TEXTO: Ela define o espaço e o orçamento.
+
+CARD 3:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 3
+TITULO: 2 ou 3 meses possíveis
+DESTAQUE: 2 ou 3 meses
+TEXTO: Escolham opções de mês, não uma data só.
+
+CARD 4:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 4
+TITULO: Visitem os espaços
+DESTAQUE: Visitem
+TEXTO: Espaço e data travam todo o resto.
+
+CARD 5:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 5
+TITULO: Espaço e cerimonial primeiro
+DESTAQUE: primeiro
+TEXTO: Depois foto, vídeo e vestido.
+
+CARD 6: Fechar fornecedor antes da data pode obrigar a remarcar tudo.
+MODELO: texto
+VARIANTE: 3
+DESTAQUE: remarcar tudo.
+
+CARD 7:
+MODELO: cta
+TITULO: O passo 4 começa aqui
+DESTAQUE: passo 4
+TEXTO: Agenda sua visita no WhatsApp. Envia pro seu noivo.
+FECHO: Link na bio

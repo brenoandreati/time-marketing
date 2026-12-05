@@ -1,0 +1,40 @@
+CAPA: O mesmo salão. 3 festas que nem parecem o mesmo lugar.
+MODELO: capa
+DESTAQUE: 3 festas
+
+CARD 1:
+MODELO: foto
+VARIANTE: 3
+TITULO: Festa 1: casamento
+DESTAQUE: casamento
+
+CARD 2:
+MODELO: foto
+VARIANTE: 3
+TITULO: Casamento: o detalhe
+DESTAQUE: o detalhe
+
+CARD 3:
+MODELO: foto
+VARIANTE: 3
+TITULO: Festa 2: 15 anos
+DESTAQUE: 15 anos
+
+CARD 4:
+MODELO: foto
+VARIANTE: 3
+TITULO: 15 anos: o detalhe
+DESTAQUE: o detalhe
+
+CARD 5:
+MODELO: foto
+VARIANTE: 3
+TITULO: Festa 3: temática
+DESTAQUE: temática
+
+CARD 6:
+MODELO: cta
+TITULO: Qual seria a sua?
+DESTAQUE: a sua?
+TEXTO: Comenta 1, 2 ou 3. E chama no WhatsApp pra criar a quarta.
+FECHO: Link na bio

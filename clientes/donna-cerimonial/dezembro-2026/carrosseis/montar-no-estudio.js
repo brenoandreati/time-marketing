@@ -1,0 +1,24 @@
+const { chromium } = require('playwright');
+const fs = require('fs');
+const [,, roteiro, outZip, shot] = process.argv;
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1600, height: 1000 }, acceptDownloads: true });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => console.log('PAGEERR', String(e).slice(0,200)));
+  await p.goto('https://novo-designer-system.brenoandreati.workers.dev/');
+  await p.waitForFunction(() => window.__estudio && document.querySelector('#script'), null, { timeout: 30000 });
+  await p.waitForTimeout(1500);
+  await p.evaluate(() => { const S = window.__estudio.S; const B = S.brands[S.brandKey]; B.nome = 'Donna Cerimonial & Eventos'; B.handle = '@donnacerimonial.eventos'; B.logoOn = false; B.colors = { azul:'#0E0C09', royal:'#2B241A', ceu:'#8A7650', creme:'#F7F0E3', marfim:'#FBF7EF', bege:'#EADBBE', nude:'#F0E6D4', ouro:'#C9A24D', branco:'#FFFFFF' }; });
+  await p.fill('#cName', process.argv[5] || 'donna'); await p.dispatchEvent('#cName','input');
+  await p.fill('#script', fs.readFileSync(roteiro, 'utf8'));
+  await p.dispatchEvent('#script', 'input');
+  await p.waitForTimeout(3000);
+  const info = await p.evaluate(() => window.__estudio.S.cards.map(c => (c.model||c.modelo||'?') + ' | ' + (c.title||c.main&&c.main[0]||'')));
+  console.log(info.join('\n'));
+  if (shot) await p.screenshot({ path: shot });
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.click('#dlAll')]);
+  await dl.saveAs(outZip);
+  console.log('zip ok', outZip);
+  await b.close();
+})();

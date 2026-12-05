@@ -1,0 +1,60 @@
+CAPA: Mãe de debutante: antes de fechar o espaço, pergunte isso.
+MODELO: capa-texto
+VARIANTE: 2
+DESTAQUE: isso
+
+CARD 1:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 1
+TITULO: O que está incluso e o que é cobrado à parte?
+DESTAQUE: incluso
+
+CARD 2:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 2
+TITULO: Quem cuida do cronograma no dia e resolve os imprevistos?
+DESTAQUE: cronograma
+
+CARD 3:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 3
+TITULO: Quantos convidados cabem com conforto?
+DESTAQUE: com conforto?
+
+CARD 4:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 4
+TITULO: Posso visitar e ver o salão montado?
+DESTAQUE: salão montado?
+
+CARD 5:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 5
+TITULO: Como funcionam o contrato e o pagamento?
+DESTAQUE: contrato
+
+CARD 6:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 6
+TITULO: A que horas a equipe chega pra montar?
+DESTAQUE: chega pra montar?
+
+CARD 7:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 7
+TITULO: Onde minha filha se arruma e tira as fotos antes da entrada?
+DESTAQUE: se arruma
+
+CARD 8:
+MODELO: cta
+TITULO: Pode fazer todas essas perguntas pra gente.
+DESTAQUE: todas essas perguntas
+TEXTO: Chama no WhatsApp.
+FECHO: Link na bio

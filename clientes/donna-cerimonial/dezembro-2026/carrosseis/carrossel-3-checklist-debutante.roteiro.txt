@@ -1,0 +1,59 @@
+CAPA: Checklist dos 15 anos: o que decidir em cada fase.
+MODELO: capa-texto
+VARIANTE: 2
+DESTAQUE: cada fase.
+
+CARD 1:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 1
+TITULO: 12 meses antes ou mais
+DESTAQUE: 12 meses
+TEXTO: Data, espaço e cerimonial.
+
+CARD 2:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 2
+TITULO: 8 a 10 meses antes
+DESTAQUE: 8 a 10 meses
+TEXTO: Tema, vestido, foto e vídeo.
+
+CARD 3:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 3
+TITULO: 6 meses antes
+DESTAQUE: 6 meses
+TEXTO: Lista de convidados e escolha da valsa.
+
+CARD 4:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 4
+TITULO: 3 meses antes
+DESTAQUE: 3 meses
+TEXTO: Convites e ensaios da valsa.
+
+CARD 5:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 5
+TITULO: 1 mês antes
+DESTAQUE: 1 mês
+TEXTO: Confirmação de presença e prova final do vestido.
+
+CARD 6:
+MODELO: texto
+VARIANTE: 3
+NUMERO: 6
+TITULO: 1 semana antes
+DESTAQUE: 1 semana
+TEXTO: Cronograma do dia fechado com o cerimonial.
+
+CARD 7:
+MODELO: cta
+TITULO: Começando pela fase 1?
+DESTAQUE: fase 1?
+TEXTO: Chama no WhatsApp. Salva e envia pra sua mãe.
+FECHO: Link na bio

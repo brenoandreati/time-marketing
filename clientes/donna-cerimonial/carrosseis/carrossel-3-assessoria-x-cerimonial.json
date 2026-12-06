@@ -1,7 +1,7 @@
 {
   "arroba": "@donnacerimonial.eventos",
-  "cor": "#7A2E3A",
-  "tema": "claro",
+  "cor": "#D4AF37",
+  "tema": "escuro",
   "fontes": {"titulo": "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", "texto": "/usr/share/fonts/opentype/inter/Inter-Regular.otf"},
   "slides": [
     {"tipo": "capa", "titulo": "Assessoria completa ou *só o dia?*", "sub": "a diferença muda seu planejamento"},

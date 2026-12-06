@@ -1,0 +1,14 @@
+{
+  "arroba": "@donnacerimonial.eventos",
+  "cor": "#7A2E3A",
+  "tema": "claro",
+  "fontes": {"titulo": "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", "texto": "/usr/share/fonts/opentype/inter/Inter-Regular.otf"},
+  "slides": [
+    {"tipo": "capa", "titulo": "Assessoria completa ou *só o dia?*", "sub": "a diferença muda seu planejamento"},
+    {"tipo": "texto", "rotulo": "Assessoria completa", "titulo": "Do começo *até o brinde*", "texto": "Acompanha desde antes: ajuda a escolher e alinhar fornecedores, monta o roteiro e coordena o dia."},
+    {"tipo": "texto", "rotulo": "Cerimonial do dia", "titulo": "Entra com *o roteiro* e executa", "texto": "Pra quem já escolheu tudo. A equipe alinha os fornecedores perto da data e coordena o evento."},
+    {"tipo": "texto", "rotulo": "E o coordenador do espaço?", "titulo": "Ele cuida do espaço. *A gente cuida de você.*", "texto": "O coordenador do salão responde ao salão. O cerimonial segue o seu roteiro e defende o que você combinou."},
+    {"tipo": "lista", "rotulo": "Resumo", "titulo": "Qual é *o seu caso?*", "itens": ["Quer ajuda pra decidir: assessoria", "Já decidiu tudo: cerimonial do dia", "Em dúvida: conversa antes de fechar"]},
+    {"tipo": "cta", "titulo": "Comenta *DATA*", "texto": "A gente te explica no direct qual formato faz sentido pro seu evento e checa se sua data está livre."}
+  ]
+}

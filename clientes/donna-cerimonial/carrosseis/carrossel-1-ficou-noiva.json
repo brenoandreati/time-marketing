@@ -1,0 +1,16 @@
+{
+  "arroba": "@donnacerimonial.eventos",
+  "cor": "#7A2E3A",
+  "tema": "claro",
+  "fontes": {"titulo": "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", "texto": "/usr/share/fonts/opentype/inter/Inter-Regular.otf"},
+  "slides": [
+    {"tipo": "capa", "titulo": "Ficou noiva no fim de ano? *Começa por aqui.*", "sub": "sem fechar tudo de uma vez"},
+    {"tipo": "texto", "rotulo": "12 a 18 meses antes", "titulo": "Primeiro, *o tamanho* da festa", "texto": "Orçamento, lista de convidados inicial e estilo. Tudo o que vem depois depende dessas três respostas."},
+    {"tipo": "texto", "rotulo": "9 a 12 meses antes", "titulo": "Espaço, *cerimonial* e os principais", "texto": "Buffet, foto e vídeo. Antes de assinar com o espaço, pergunte o que está incluído e o horário de montagem."},
+    {"tipo": "texto", "rotulo": "6 a 9 meses antes", "titulo": "Vestido, *música* e decoração", "texto": "Com espaço e data fechados, essas escolhas ficam mais fáceis e com menos troca de última hora."},
+    {"tipo": "texto", "rotulo": "3 a 6 meses antes", "titulo": "Convite, provas e *roteiro do dia*", "texto": "É aqui que o cerimonial alinha o horário de cada fornecedor, pra no dia ninguém precisar te ligar."},
+    {"tipo": "texto", "rotulo": "É 15 anos?", "titulo": "A lógica é a *mesma*, com menos tempo", "texto": "Espaço e cerimonial primeiro. Depois vestido, valsa e decoração. Comece de 8 a 12 meses antes."},
+    {"tipo": "lista", "rotulo": "Resumo", "titulo": "A ordem importa *mais que a pressa*", "itens": ["Primeiro, o tamanho da festa", "Depois, espaço e cerimonial", "Por último, os detalhes"]},
+    {"tipo": "cta", "titulo": "Salva e *manda pro noivo*", "texto": "Quer o checklist completo, mês a mês? Comenta CHECKLIST que a gente te manda no direct."}
+  ]
+}

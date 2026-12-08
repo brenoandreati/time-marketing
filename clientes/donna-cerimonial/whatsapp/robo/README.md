@@ -13,6 +13,8 @@ Sistema próprio de atendimento no WhatsApp: robô com menu, painel para a equip
 | `src/index.js` | Rotas do sistema |
 | `test/` | Testes automáticos do fluxo |
 
+![Simulador e caixa de entrada](docs/simulador.png)
+
 **Sem as chaves do WhatsApp configuradas, o sistema funciona só no modo simulador.** Dá para publicar e mostrar para a Donna antes de ligar qualquer número.
 
 ---

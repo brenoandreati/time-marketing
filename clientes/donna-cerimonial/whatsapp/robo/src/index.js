@@ -8,6 +8,7 @@ import { processar } from "./engine.js";
 import { enviar, marcarLida, lerWebhook, assinaturaValida } from "./whatsapp.js";
 import * as db from "./db.js";
 import PAINEL_HTML from "./painel.html";
+import PRIVACIDADE_HTML from "./privacidade.html";
 
 const H24 = 24 * 60 * 60 * 1000;
 const json = (dados, status = 200) => new Response(JSON.stringify(dados), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
@@ -80,6 +81,7 @@ export default {
 
     if (p === "/") return Response.redirect(new URL("/painel", url).toString(), 302);
     if (p === "/saude") return json({ ok: true, whatsapp: !!env.WHATSAPP_TOKEN });
+    if (p === "/privacidade") return new Response(PRIVACIDADE_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 
     // Daqui pra baixo, só com senha
     if (p === "/painel" || p.startsWith("/api/")) {

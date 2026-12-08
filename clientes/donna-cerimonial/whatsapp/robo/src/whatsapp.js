@@ -1,6 +1,6 @@
 // Comunicação com a API oficial do WhatsApp (Cloud API da Meta).
 
-const versao = (env) => env.GRAPH_VERSION || "v23.0";
+const versao = (env) => env.GRAPH_VERSION || "v25.0";
 
 // Converte uma resposta do motor no formato da API
 export function paraApi(msg, to) {

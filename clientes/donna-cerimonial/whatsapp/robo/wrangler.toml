@@ -15,4 +15,4 @@ globs = ["**/*.html"]
 fallthrough = true
 
 [vars]
-GRAPH_VERSION = "v23.0"
+GRAPH_VERSION = "v25.0"

@@ -1,0 +1,18 @@
+name = "donna-whatsapp"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# Banco de dados. Depois de rodar "npx wrangler d1 create donna-whatsapp",
+# troque o database_id pelo id que o comando mostrar.
+[[d1_databases]]
+binding = "DB"
+database_name = "donna-whatsapp"
+database_id = "TROCAR_PELO_ID_DO_D1"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[vars]
+GRAPH_VERSION = "v23.0"

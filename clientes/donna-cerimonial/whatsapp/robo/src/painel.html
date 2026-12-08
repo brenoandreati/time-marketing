@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donna · Atendimento</title>
+<style>
+:root{--bg:#0B0B0D;--painel:#141418;--linha:#25242A;--texto:#F2EFE6;--apagado:#8F8B82;--ouro:#C9AE6E;--ouro-g:linear-gradient(110deg,#7E5F2A,#B8934C 25%,#EAD597 50%,#C4A05A 75%,#7E5F2A);--verde:#3FB27F;--verm:#E5675C}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--texto);height:100vh;display:flex;flex-direction:column}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--linha);background:#1C1B21;border-radius:8px;padding:7px 12px}
+button:hover{border-color:var(--ouro)}
+button.ouro{background:var(--ouro-g);color:#16120A;border:0;font-weight:600}
+header{display:flex;align-items:center;gap:20px;padding:12px 20px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+.marca{font:700 20px Georgia,"Times New Roman",serif;background:var(--ouro-g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.abas{display:flex;gap:4px}
+.abas button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:6px 10px;color:var(--apagado)}
+.abas button.on{color:var(--texto);border-color:var(--ouro)}
+.kpis{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.kpi{background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:6px 12px;min-width:84px}
+.kpi b{display:block;font-size:18px}
+.kpi span{font-size:11px;color:var(--apagado)}
+.kpi.alerta b{color:var(--ouro)}
+main{flex:1;display:flex;min-height:0}
+.lista{width:320px;border-right:1px solid var(--linha);display:flex;flex-direction:column;min-height:0}
+.filtros{display:flex;gap:6px;padding:10px}
+.filtros button.on{border-color:var(--ouro);color:var(--ouro)}
+.itens{overflow:auto;flex:1}
+.item{padding:11px 14px;border-bottom:1px solid var(--linha);cursor:pointer;position:relative}
+.item:hover,.item.sel{background:var(--painel)}
+.item .nome{font-weight:600;display:flex;gap:6px;align-items:center}
+.item .prev{color:var(--apagado);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .hora{position:absolute;right:12px;top:11px;font-size:11px;color:var(--apagado)}
+.tag{font-size:10.5px;border:1px solid var(--linha);border-radius:20px;padding:1px 7px;color:var(--apagado);font-weight:500}
+.tag.ig{color:#E68FB8;border-color:#5A2E44}
+.tag.esp{color:#16120A;background:var(--ouro);border-color:var(--ouro)}
+.detalhe{flex:1;display:flex;flex-direction:column;min-width:0}
+.topo{padding:12px 18px;border-bottom:1px solid var(--linha);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topo h2{font-size:16px}
+.topo .acoes{margin-left:auto;display:flex;gap:8px;align-items:center}
+select{background:#1C1B21;border:1px solid var(--linha);border-radius:8px;padding:7px}
+.dados{display:flex;gap:14px;flex-wrap:wrap;padding:8px 18px;border-bottom:1px solid var(--linha);font-size:12.5px;color:var(--apagado)}
+.dados b{color:var(--texto);font-weight:500}
+.msgs{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:72%;padding:8px 11px;border-radius:10px;white-space:pre-wrap;word-wrap:break-word}
+.b small{display:block;font-size:10.5px;color:var(--apagado);margin-top:3px}
+.b.cliente{align-self:flex-start;background:#1E1D23}
+.b.robo{align-self:flex-end;background:#221E15;border:1px solid #3A3220}
+.b.equipe{align-self:flex-end;background:#2E2614;border:1px solid var(--ouro)}
+.b.nota{align-self:center;background:#1A1712;border:1px dashed var(--ouro);font-size:12.5px;max-width:90%}
+.b .op{display:block;margin-top:5px;padding:5px 8px;border:1px solid #3A3220;border-radius:6px;font-size:12.5px;color:var(--ouro)}
+.erro{color:var(--verm)!important}
+.resp{border-top:1px solid var(--linha);padding:10px 18px;display:flex;gap:8px;align-items:flex-end}
+.resp textarea{flex:1;background:#1C1B21;border:1px solid var(--linha);border-radius:10px;padding:9px;resize:none;height:60px}
+.vazio{margin:auto;color:var(--apagado);text-align:center;padding:30px}
+/* simulador */
+.sim{display:flex;gap:0;flex:1;min-height:0}
+.cel-area{width:420px;border-right:1px solid var(--linha);display:flex;flex-direction:column;align-items:center;padding:16px;gap:10px;overflow:auto}
+.cel-ctrl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.cel{width:370px;height:640px;border-radius:30px;border:8px solid #222;background:#0B141A;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
+.cel .bar{background:#1F2C33;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.cel .av{width:34px;height:34px;border-radius:50%;background:#000;border:1px solid var(--ouro);display:grid;place-items:center;font:700 15px Georgia,serif;color:var(--ouro)}
+.cel .bar small{display:block;color:#8696A0;font-size:11.5px}
+.cel .conv{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:#0B141A}
+.w{max-width:82%;padding:6px 9px;border-radius:8px;white-space:pre-wrap;word-wrap:break-word;font-size:13.5px}
+.w.eu{align-self:flex-end;background:#005C4B}
+.w.ela{align-self:flex-start;background:#1F2C33}
+.w .wbtn{display:block;text-align:center;color:#53BDEB;border-top:1px solid #2A3942;margin:6px -9px -6px;padding:7px;cursor:pointer}
+.w .wbtn:hover{background:#26343c}
+.w img{max-width:100%;border-radius:6px}
+.rows{background:#1F2C33;border-radius:8px;align-self:flex-start;width:82%;overflow:hidden}
+.rows div{padding:8px 11px;border-bottom:1px solid #2A3942;cursor:pointer}
+.rows div:hover{background:#26343c}
+.rows small{display:block;color:#8696A0}
+.cel form{display:flex;gap:6px;padding:8px;background:#1F2C33}
+.cel input{flex:1;background:#2A3942;border:0;border-radius:20px;padding:9px 13px}
+.cel form button{border-radius:50%;width:38px;height:38px;padding:0;background:#00A884;border:0}
+.dica{font-size:12px;color:var(--apagado);max-width:370px;text-align:center}
+@media (max-width:820px){.lista{width:100%}.detalhe{display:none}.mostra-detalhe .lista{display:none}.mostra-detalhe .detalhe{display:flex}.cel-area{width:100%;border:0}.sim .detalhe{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Donna · Atendimento</div>
+  <div class="abas"><button data-aba="real" class="on">Conversas</button><button data-aba="sim">Simulador</button></div>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<main id="real"></main>
+<main id="sim" style="display:none">
+  <div class="sim">
+    <div class="cel-area">
+      <div class="cel-ctrl">
+        <button id="novaConv">Nova conversa</button>
+        <button id="vimInsta">Chegar pelo Instagram</button>
+        <button id="audio">Mandar áudio</button>
+        <button id="apagar">Apagar testes</button>
+      </div>
+      <div class="cel">
+        <div class="bar"><div class="av">D</div><div><b>Donna Cerimonial</b><small>conta comercial</small></div></div>
+        <div class="conv" id="conv"></div>
+        <form id="form"><input id="entrada" placeholder="Mensagem" autocomplete="off"><button>➤</button></form>
+      </div>
+      <p class="dica">Aqui você é a cliente. Do lado, a caixa de entrada dos testes: quando o robô passar a conversa, responda por lá como equipe e veja chegar no celular.</p>
+    </div>
+    <div class="detalhe-wrap" id="simInbox" style="flex:1;display:flex;min-width:0"></div>
+  </div>
+</main>
+
+<script>
+const ETIQUETAS=[["novo","Novo lead"],["qualificado","Qualificado"],["visita","Visita agendada"],["orcamento","Orçamento enviado"],["fechou","Fechou"],["perdido","Perdido"]];
+const RAPIDAS=[
+ ["Valores","Nosso pacote para 100 convidados sai a partir de R$ 23.990, com espaço, buffet, decoração, fotógrafo, sonorização e equipe no dia. O valor exato depende da data e do número de convidados. Me conta esses dois que eu te passo certinho 😊"],
+ ["Data livre","Boa notícia: dia [data] ainda está livre ✨ Como a agenda anda rápido, o ideal é vir conhecer o espaço. Qual dia fica bom pra visita?"],
+ ["Data ocupada","Poxa, dia [data] já está reservado 😕 Tenho [datas próximas] livres. Alguma delas funciona pra vocês?"],
+ ["Confirmar visita","Combinado! Te espero [dia] às [hora] para conhecer o espaço ✨ Qualquer imprevisto, me avisa por aqui."],
+ ["Resumo","Deixa eu confirmar: [tipo] no dia [data], para [número] convidados. É isso? Vou montar seu orçamento."],
+ ["Follow-up 1","Oi, [nome]! Conseguiu ver o orçamento? Ficou alguma dúvida que eu posso te ajudar?"],
+ ["Follow-up 2","Oi, [nome]! Passando pra te lembrar que dia [data] ainda está livre, mas a agenda anda rápido. Quer agendar uma visita pra conhecer o espaço?"],
+ ["Pós-visita","Foi muito bom receber vocês hoje! O que acharam do espaço? Se quiserem garantir a data, me avisa que eu te mando os próximos passos."]
+];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>esc(s).replace(/\*([^*\n]+)\*/g,"<b>$1</b>");
+const hora=t=>{const d=new Date(t),h=new Date();return d.toDateString()===h.toDateString()?d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})};
+async function api(u,o={}){const r=await fetch(u,{...o,headers:{"Content-Type":"application/json"}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||r.status);return j}
+const resumoMsg=c=>!c?"":c.tipo==="nota"?"🔔 passou para a equipe":c.tipo==="midia"?"🎤 áudio/arquivo":c.texto||(c.tipo==="imagem"?"📷 foto":"");
+
+/* ---------- caixa de entrada (usada nas duas abas) ---------- */
+function Inbox(raiz,simulado){
+  let filtro=simulado?"todas":"aguardando",sel=null,ultimoId=0,contato=null,timer;
+  raiz.innerHTML=`<div class="lista"><div class="filtros"><button data-f="aguardando">Aguardando</button><button data-f="todas">Todas</button></div><div class="itens"></div></div><div class="detalhe"><div class="vazio">Escolha uma conversa</div></div>`;
+  const itens=raiz.querySelector(".itens"),det=raiz.querySelector(".detalhe");
+  raiz.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;carregarLista()});
+  async function carregarLista(){
+    raiz.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===filtro));
+    const l=await api(`/api/conversas?filtro=${filtro}&simulado=${simulado?1:0}`);
+    itens.innerHTML=l.length?l.map(c=>`<div class="item ${c.wa_id===sel?"sel":""}" data-id="${esc(c.wa_id)}">
+      <div class="nome">${esc(c.dados.nome||c.nome_perfil||c.wa_id)} ${c.aguardando_humano?'<span class="tag esp">aguardando</span>':""} ${c.origem==="instagram"?'<span class="tag ig">Instagram</span>':""}</div>
+      <div class="prev">${esc(resumoMsg(c.ultima))}</div><span class="hora">${hora(c.atualizado_em)}</span></div>`).join(""):`<div class="vazio">${filtro==="aguardando"?"Ninguém esperando 🎉":"Nenhuma conversa ainda"}</div>`;
+    itens.querySelectorAll(".item").forEach(e=>e.onclick=()=>abrir(e.dataset.id));
+  }
+  async function abrir(id){
+    sel=id;ultimoId=0;raiz.classList.add("mostra-detalhe");
+    const r=await api(`/api/conversas/${encodeURIComponent(id)}`);contato=r.contato;
+    const pausado=contato.pausado_ate>Date.now(),d=contato.dados||{};
+    det.innerHTML=`<div class="topo"><h2>${esc(d.nome||contato.nome_perfil||id)}</h2><span class="tag">${esc(id.startsWith("sim-")?"teste":"+"+id)}</span>
+      ${contato.origem==="instagram"?'<span class="tag ig">Instagram</span>':""}
+      <div class="acoes">${contato.aguardando_humano?'<button data-a="resolver">Marcar resolvido</button>':""}
+      <button data-a="robo">${pausado?"▶ Ligar robô":"⏸ Pausar robô"}</button>
+      <select data-a="etq">${ETIQUETAS.map(([v,t])=>`<option value="${v}" ${contato.etiqueta===v?"selected":""}>${t}</option>`).join("")}</select></div></div>
+      <div class="dados"><span>Evento: <b>${esc({casamento:"Casamento","15anos":"15 anos",outros:"Outros"}[d.tipo]||"-")}</b></span><span>Data: <b>${esc(d.data||"-")}</b></span><span>Convidados: <b>${esc(d.convidados||"-")}</b></span>${d.visita?`<span>Visita: <b>${esc(d.visita)}</b></span>`:""}<span>Robô: <b>${pausado?"pausado":"ativo"}</b></span></div>
+      <div class="msgs"></div>
+      <div class="resp"><select data-a="rapida"><option value="">Respostas rápidas</option>${RAPIDAS.map(([t],i)=>`<option value="${i}">${t}</option>`).join("")}</select><textarea placeholder="Responder como equipe (o robô pausa por 24h)"></textarea><button class="ouro" data-a="enviar">Enviar</button></div>`;
+    det.querySelector('[data-a="robo"]').onclick=async()=>{await api(`/api/conversas/${encodeURIComponent(id)}/robo`,{method:"POST",body:JSON.stringify({ativo:pausado})});abrir(id);carregarLista()};
+    det.querySelector('[data-a="resolver"]')?.addEventListener("click",async()=>{await api(`/api/conversas/${encodeURIComponent(id)}/resolver`,{method:"POST"});abrir(id);carregarLista();kpis()});
+    det.querySelector('[data-a="etq"]').onchange=async e=>{await api(`/api/conversas/${encodeURIComponent(id)}/etiqueta`,{method:"POST",body:JSON.stringify({etiqueta:e.target.value})});kpis()};
+    const ta=det.querySelector("textarea");
+    det.querySelector('[data-a="rapida"]').onchange=e=>{if(e.target.value!==""){ta.value=RAPIDAS[+e.target.value][1].replace("[nome]",d.nome||"");ta.focus();e.target.value=""}};
+    const enviar=async()=>{const t=ta.value.trim();if(!t)return;try{await api(`/api/conversas/${encodeURIComponent(id)}/responder`,{method:"POST",body:JSON.stringify({texto:t})});ta.value="";await abrir(id);carregarLista();kpis()}catch(e){alert(e.message)}};
+    det.querySelector('[data-a="enviar"]').onclick=enviar;
+    ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();enviar()}};
+    await novas(r.mensagens);
+  }
+  async function novas(lista){
+    if(!sel)return;
+    if(!lista)lista=(await api(`/api/conversas/${encodeURIComponent(sel)}?depois=${ultimoId}`)).mensagens;
+    const box=det.querySelector(".msgs");if(!box)return;
+    for(const m of lista){ultimoId=m.id;const c=m.conteudo,cls=m.autor==="sistema"?"nota":m.autor;
+      let corpo=c.tipo==="midia"?"🎤 Áudio ou arquivo (abra no WhatsApp)":c.tipo==="imagem"?`📷 ${esc(c.url)}`:fmt(c.texto);
+      if(c.tipo==="lista")corpo+=`<span class="op">☰ ${esc(c.botao)}</span>`;
+      if(c.tipo==="botoes")corpo+=c.botoes.map(b=>`<span class="op">${esc(b.titulo)}</span>`).join("");
+      if(m.direcao==="entrada"&&c.tipo==="botao")corpo="👆 "+esc(c.texto);
+      const quem={cliente:"Cliente",robo:"🤖 Robô",equipe:"Equipe",sistema:"Aviso para a equipe"}[m.autor];
+      box.insertAdjacentHTML("beforeend",`<div class="b ${cls}">${corpo}<small class="${m.erro?"erro":""}">${quem} · ${hora(m.criado_em)}${m.erro?" · NÃO ENVIADA: "+esc(m.erro):""}</small></div>`);}
+    if(lista.length)box.scrollTop=box.scrollHeight;
+  }
+  carregarLista();
+  return{atualizar(){carregarLista();novas()},parar(){clearInterval(timer)},iniciar(){clearInterval(timer);timer=setInterval(()=>{carregarLista();novas()},4000)}};
+}
+
+/* ---------- indicadores ---------- */
+let simAtivo=false,ultAguardando=null;
+async function kpis(){
+  const k=await api(`/api/metricas?dias=30&simulado=${simAtivo?1:0}`),e=k.porEtiqueta||{};
+  const cards=[["Aguardando",k.aguardando,k.aguardando>0],["Novos (30d)",k.novos],["Do Instagram",k.instagram],["Qualificados",(e.qualificado||0)+(e.visita||0)+(e.orcamento||0)+(e.fechou||0)],["Visitas",e.visita||0],["Orçamentos",e.orcamento||0],["Fechou",e.fechou||0]];
+  document.getElementById("kpis").innerHTML=cards.map(([t,v,a])=>`<div class="kpi ${a?"alerta":""}"><b>${v}</b><span>${t}</span></div>`).join("");
+  if(!simAtivo){
+    if(ultAguardando!==null&&k.aguardando>ultAguardando)avisar(k.aguardando);
+    ultAguardando=k.aguardando;document.title=(k.aguardando?`(${k.aguardando}) `:"")+"Donna · Atendimento";
+  }
+}
+function avisar(n){
+  try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.25)}catch{}
+  if(window.Notification&&Notification.permission==="granted")new Notification("Donna · Atendimento",{body:`${n} conversa(s) esperando a equipe`});
+}
+if(window.Notification&&Notification.permission==="default")Notification.requestPermission();
+
+/* ---------- simulador ---------- */
+let simId="cliente-"+Math.random().toString(36).slice(2,7),simUlt=0,simTimer;
+const conv=document.getElementById("conv");
+async function simEnviar(entrada){
+  if(entrada.tipo!=="botao"&&entrada.tipo!=="midia"&&!entrada.texto.trim())return;
+  await api("/api/simular",{method:"POST",body:JSON.stringify({wa_id:simId,nome:"Cliente teste",entrada})});
+  await simNovas();inboxSim.atualizar();kpis();
+}
+async function simNovas(){
+  let r;try{r=await api(`/api/conversas/sim-${simId}?depois=${simUlt}`)}catch{return}
+  for(const m of r.mensagens){simUlt=m.id;const c=m.conteudo;if(m.autor==="sistema")continue;
+    if(m.direcao==="entrada"){conv.insertAdjacentHTML("beforeend",`<div class="w eu">${c.tipo==="midia"?"🎤 Áudio":esc(c.texto)}</div>`);continue}
+    if(c.tipo==="imagem"){conv.insertAdjacentHTML("beforeend",`<div class="w ela"><img src="${esc(c.url)}" alt=""></div>`);continue}
+    const el=document.createElement("div");el.className="w ela";el.innerHTML=fmt(c.texto);
+    if(c.tipo==="botoes")c.botoes.forEach(b=>{const s=document.createElement("span");s.className="wbtn";s.textContent=b.titulo;s.onclick=()=>simEnviar({tipo:"botao",id:b.id,texto:b.titulo});el.append(s)});
+    if(c.tipo==="lista"){const s=document.createElement("span");s.className="wbtn";s.textContent="☰ "+c.botao;
+      s.onclick=()=>{const rows=document.createElement("div");rows.className="rows";
+        rows.innerHTML=c.itens.map(i=>`<div data-id="${esc(i.id)}" data-t="${esc(i.titulo)}">${esc(i.titulo)}<small>${esc(i.descricao)}</small></div>`).join("");
+        rows.querySelectorAll("div").forEach(d=>d.onclick=()=>{rows.remove();simEnviar({tipo:"botao",id:d.dataset.id,texto:d.dataset.t})});
+        el.after(rows);conv.scrollTop=conv.scrollHeight};el.append(s)}
+    conv.append(el);}
+  conv.scrollTop=conv.scrollHeight;
+}
+function novaConversa(){simId="cliente-"+Math.random().toString(36).slice(2,7);simUlt=0;conv.innerHTML=""}
+document.getElementById("form").onsubmit=e=>{e.preventDefault();const i=document.getElementById("entrada");const t=i.value;i.value="";simEnviar({tipo:"texto",texto:t})};
+document.getElementById("novaConv").onclick=novaConversa;
+document.getElementById("vimInsta").onclick=()=>{novaConversa();simEnviar({tipo:"texto",texto:"Oi, vim do Instagram da Donna e quero checar se minha data está livre"})};
+document.getElementById("audio").onclick=()=>simEnviar({tipo:"midia",texto:""});
+document.getElementById("apagar").onclick=async()=>{if(!confirm("Apagar todas as conversas de teste?"))return;await api("/api/simulador",{method:"DELETE"});novaConversa();inboxSim.atualizar();kpis()};
+
+/* ---------- abas ---------- */
+const inboxReal=Inbox(document.getElementById("real"),false);
+const inboxSim=Inbox(document.getElementById("simInbox"),true);
+function aba(qual){
+  simAtivo=qual==="sim";
+  document.querySelectorAll("[data-aba]").forEach(b=>b.classList.toggle("on",b.dataset.aba===qual));
+  document.getElementById("real").style.display=simAtivo?"none":"flex";
+  document.getElementById("sim").style.display=simAtivo?"flex":"none";
+  if(simAtivo){inboxReal.parar();inboxSim.iniciar();clearInterval(simTimer);simTimer=setInterval(simNovas,2500)}
+  else{inboxSim.parar();clearInterval(simTimer);inboxReal.iniciar()}
+  kpis();
+}
+document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>aba(b.dataset.aba));
+aba(location.hash==="#simulador"?"sim":"real");
+setInterval(kpis,8000);
+</script>
+</body>
+</html>

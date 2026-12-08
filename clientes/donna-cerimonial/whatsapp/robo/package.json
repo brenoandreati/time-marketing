@@ -1,0 +1,15 @@
+{
+  "name": "donna-whatsapp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "db:local": "wrangler d1 execute donna-whatsapp --local --file=schema.sql",
+    "db:remoto": "wrangler d1 execute donna-whatsapp --remote --file=schema.sql",
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

@@ -7,7 +7,7 @@ compatibility_date = "2025-09-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "donna-whatsapp"
-database_id = "TROCAR_PELO_ID_DO_D1"
+database_id = "84891129-bf41-47ca-8f9d-86cd5d31b516"
 
 [[rules]]
 type = "Text"

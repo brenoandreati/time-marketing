@@ -8,7 +8,7 @@
   @page { size: 100mm 150mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #1a1d2b; display: flex; justify-content: center; padding: 24px; }
-  @media print { body { background: none; padding: 0; } }
+  @media print { html, body { background: #020a2a; padding: 0; } }
 
   .card {
     width: 100mm; height: 150mm; position: relative; overflow: hidden;
@@ -38,9 +38,15 @@
 
   .passos { font-family: "Montserrat", sans-serif; font-size: 2.35mm; margin-top: 3.6mm; display: flex; gap: 1.6mm; align-items: center; opacity: .95; }
   .passos b { color: #a9c1ff; }
+  /* Versão com sangria de 3 mm (abrir com ?sangria) */
+  body.sangria .card { width: 106mm; height: 156mm; padding: 12mm 12mm 11mm; }
+  body.sangria .frame { inset: 7mm; }
+  body.sangria .flor-topo { top: 0; right: -4mm; }
+  body.sangria .flor-base { bottom: -7mm; left: 2mm; }
 </style>
 </head>
 <body>
+<script>if (location.search.includes('sangria')) document.body.classList.add('sangria');</script>
   <div class="card">
     <img class="flor-topo" src="img/flores-topo.png" alt="">
     <img class="flor-base" src="img/flores-base.png" alt="">

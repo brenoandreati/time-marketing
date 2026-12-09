@@ -32,7 +32,7 @@ Faça isso logado na **mesma conta do Google que é dona dessa pasta** (ou que p
 
 ## 5. Testar e mandar o link
 1. Abra o link no **celular, numa aba anônima**, e envie uma foto de teste. Ela tem que aparecer na pasta.
-2. Mande o link pro Claude, que ele gera o QR definitivo e o PDF do centro de mesa pra gráfica.
+2. ✅ Publicado: o link está em `link-da-pagina.txt`, e o QR dos PDFs já aponta pra ele.
 
 ## Se precisar mudar algo depois
 - Depois de editar o código, vá em **Implantar → Gerenciar implantações → lápis (editar) → Versão: Nova versão → Implantar**. Assim o link (e o QR) continua o mesmo.

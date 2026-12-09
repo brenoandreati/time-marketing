@@ -3,60 +3,63 @@
 <head>
 <meta charset="utf-8">
 <title>Centro de mesa · Lara 15 anos</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 <style>
   @page { size: 100mm 150mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #d9dde8; display: flex; justify-content: center; padding: 24px; }
-  @media print { html, body { background: #fff; padding: 0; } }
+  body { background: #1a1d2b; display: flex; justify-content: center; padding: 24px; }
+  @media print { html, body { background: #020a2a; padding: 0; } }
 
   .card {
     width: 100mm; height: 150mm; position: relative; overflow: hidden;
-    background: #fff;
+    background: #020a2a url(img/fundo.jpg) center / cover;
     display: flex; flex-direction: column; align-items: center;
-    color: #0f2a8a; text-align: center;
+    padding: 9mm 9mm 8mm; color: #fff; text-align: center;
   }
-  .arte { width: 100%; display: block; }
+  .frame { position: absolute; inset: 4mm; border: 0.35mm solid rgba(220,228,245,.75); border-radius: 1.5mm; pointer-events: none; z-index: 2; }
+  .frame::after { content: ""; position: absolute; inset: 1.1mm; border: 0.2mm solid rgba(220,228,245,.45); border-radius: 1mm; }
 
-  .miolo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 7mm; margin-top: -2mm; }
-  .chamada { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 7.2mm; line-height: 1.05; }
-  .sub { font-family: "Montserrat", sans-serif; font-size: 2.6mm; margin-top: 1.4mm; color: #3a4a7a; }
+  .flor-topo { position: absolute; top: -3mm; right: -7mm; width: 38mm; z-index: 1; }
+  .flor-base { position: absolute; bottom: -10mm; left: -1mm; width: 30mm; z-index: 1; }
 
-  .qr { margin-top: 4.5mm; background: #fff; padding: 2.6mm; border-radius: 2mm;
-        border: 0.5mm solid #1d3fb8;
-        box-shadow: 0 0 0 0.9mm #fff, 0 0 0 1.2mm #b9c2d6, 0 1mm 3mm rgba(15,42,138,.18); }
+  .conteudo { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; }
+  .topo { position: relative; width: 92mm; height: calc(90mm * 830 / 1400); margin-top: -3mm; margin-bottom: 1mm; }
+  .ornamento { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .titulo { position: absolute; left: 49.3%; top: 52%; transform: translate(-50%, -50%); }
+  .tiara { width: 34mm; filter: drop-shadow(0 0 2mm rgba(160,190,255,.35)); }
+  .nome { font-family: "Pinyon Script", cursive; font-size: 19mm; line-height: .9; margin-top: 0;
+          text-shadow: 0 0 3mm rgba(120,160,255,.35); }
+  .anos { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 4.4mm; letter-spacing: 1.2mm; margin-top: 0; }
+  .divisor { width: 46mm; margin: 2.5mm 0 3mm; }
+
+  .chamada { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 6.6mm; line-height: 1.1; margin-top: 2mm; }
+  .sub { font-family: "Montserrat", sans-serif; font-size: 2.55mm; margin-top: 1.4mm; opacity: .88; letter-spacing: .1mm; }
+
+  .qr { margin-top: 5mm; background: #fff; padding: 2.6mm; border-radius: 1.8mm;
+        box-shadow: 0 0 0 .5mm rgba(220,228,245,.85), 0 0 5mm rgba(120,160,255,.45); }
   .qr img { width: 38mm; height: 38mm; display: block; }
 
-  .passos { font-family: "Montserrat", sans-serif; font-size: 2.4mm; margin-top: 4.5mm; display: flex; gap: 1.6mm; align-items: center; color: #3a4a7a; }
-  .passos b { color: #1d3fb8; }
-
-  /* fita azul e prata no rodapé, ecoando a arte */
-  .fita { position: absolute; left: 0; width: 100%; bottom: -0.5mm; height: 7mm; display: block; }
-
+  .passos { font-family: "Montserrat", sans-serif; font-size: 2.35mm; margin-top: 5mm; display: flex; gap: 1.6mm; align-items: center; opacity: .95; }
+  .passos b { color: #a9c1ff; }
   /* Versão com sangria de 3 mm (abrir com ?sangria) */
-  body.sangria .card { width: 106mm; height: 156mm; }
-  body.sangria .miolo { padding-bottom: 10mm; }
-  body.sangria .fita { bottom: -0.5mm; height: 10mm; }
+  body.sangria .card { width: 106mm; height: 156mm; padding: 12mm 12mm 11mm; }
+  body.sangria .frame { inset: 7mm; }
 </style>
 </head>
 <body>
 <script>if (location.search.includes('sangria')) document.body.classList.add('sangria');</script>
   <div class="card">
-    <img class="arte" src="img/arte-lara.jpg" alt="Lara 15 anos">
-    <div class="miolo">
+    <div class="frame"></div>
+    <div class="conteudo">
+      <div class="topo">
+        <img class="ornamento" src="img/ornamento-prata.png" alt="">
+        <div class="titulo"><div class="nome">Lara</div><div class="anos">15 anos</div></div>
+      </div>
       <div class="chamada">Fotografou?<br>Manda pra mim! 📸</div>
       <div class="sub">Quero ver a minha festa pelos seus olhos</div>
       <div class="qr"><img src="qr.svg" alt="QR code para enviar fotos"></div>
       <div class="passos"><span><b>1</b> Aponte a câmera</span>·<span><b>2</b> Escolha as fotos</span>·<span><b>3</b> Envie</span></div>
     </div>
-    <svg class="fita" viewBox="0 0 120 8" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="prata" x1="0" x2="1"><stop offset="0" stop-color="#c9ced9"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb5c4"/></linearGradient>
-        <linearGradient id="azul" x1="0" x2="1"><stop offset="0" stop-color="#0a2a9e"/><stop offset=".5" stop-color="#2f5fe0"/><stop offset="1" stop-color="#0a2a9e"/></linearGradient>
-      </defs>
-      <path d="M0 5 Q30 1 60 4 T120 3 L120 8 L0 8 Z" fill="url(#azul)"/>
-      <path d="M0 4.4 Q30 0.4 60 3.4 T120 2.4" stroke="url(#prata)" stroke-width="0.9" fill="none"/>
-    </svg>
   </div>
 </body>
 </html>

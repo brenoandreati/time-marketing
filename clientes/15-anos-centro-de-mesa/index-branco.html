@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Centro de mesa · Lara 15 anos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: 100mm 150mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9dde8; display: flex; justify-content: center; padding: 24px; }
+  @media print { html, body { background: #fff; padding: 0; } }
+
+  .card {
+    width: 100mm; height: 150mm; position: relative; overflow: hidden;
+    background: #fff;
+    display: flex; flex-direction: column; align-items: center;
+    color: #0f2a8a; text-align: center;
+  }
+  .arte { width: 100%; display: block; }
+
+  .miolo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 7mm; margin-top: -2mm; }
+  .chamada { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 7.2mm; line-height: 1.05; }
+  .sub { font-family: "Montserrat", sans-serif; font-size: 2.6mm; margin-top: 1.4mm; color: #3a4a7a; }
+
+  .qr { margin-top: 4.5mm; background: #fff; padding: 2.6mm; border-radius: 2mm;
+        border: 0.5mm solid #1d3fb8;
+        box-shadow: 0 0 0 0.9mm #fff, 0 0 0 1.2mm #b9c2d6, 0 1mm 3mm rgba(15,42,138,.18); }
+  .qr img { width: 38mm; height: 38mm; display: block; }
+
+  .passos { font-family: "Montserrat", sans-serif; font-size: 2.4mm; margin-top: 4.5mm; display: flex; gap: 1.6mm; align-items: center; color: #3a4a7a; }
+  .passos b { color: #1d3fb8; }
+
+  /* fita azul e prata no rodapé, ecoando a arte */
+  .fita { position: absolute; left: 0; width: 100%; bottom: -0.5mm; height: 7mm; display: block; }
+
+  /* Versão com sangria de 3 mm (abrir com ?sangria) */
+  body.sangria .card { width: 106mm; height: 156mm; }
+  body.sangria .miolo { padding-bottom: 10mm; }
+  body.sangria .fita { bottom: -0.5mm; height: 10mm; }
+</style>
+</head>
+<body>
+<script>if (location.search.includes('sangria')) document.body.classList.add('sangria');</script>
+  <div class="card">
+    <img class="arte" src="img/arte-lara.jpg" alt="Lara 15 anos">
+    <div class="miolo">
+      <div class="chamada">Fotografou?<br>Manda pra mim! 📸</div>
+      <div class="sub">Quero ver a minha festa pelos seus olhos</div>
+      <div class="qr"><img src="qr.svg" alt="QR code para enviar fotos"></div>
+      <div class="passos"><span><b>1</b> Aponte a câmera</span>·<span><b>2</b> Escolha as fotos</span>·<span><b>3</b> Envie</span></div>
+    </div>
+    <svg class="fita" viewBox="0 0 120 8" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="prata" x1="0" x2="1"><stop offset="0" stop-color="#c9ced9"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb5c4"/></linearGradient>
+        <linearGradient id="azul" x1="0" x2="1"><stop offset="0" stop-color="#0a2a9e"/><stop offset=".5" stop-color="#2f5fe0"/><stop offset="1" stop-color="#0a2a9e"/></linearGradient>
+      </defs>
+      <path d="M0 5 Q30 1 60 4 T120 3 L120 8 L0 8 Z" fill="url(#azul)"/>
+      <path d="M0 4.4 Q30 0.4 60 3.4 T120 2.4" stroke="url(#prata)" stroke-width="0.9" fill="none"/>
+    </svg>
+  </div>
+</body>
+</html>

@@ -7,7 +7,11 @@ description: Aplica o estilo de edição "<nome>" (<1 frase da assinatura>) num 
 
 Assinatura: <3–5 bullets>
 
+**A referência manda no ritmo e na estrutura. A Scale manda na cor, no tom, no texto e no final.**
+Perfil de destino (Scale ou JP) não informado → pergunte antes de editar.
+
 ## Antes de editar, leia
+0. `clientes/scale-jp/agente-edicao.md` (fonte oficial; regras inegociáveis)
 1. `estilos/<nome>/estilo.md` (o estilo cru, com frames-chave)
 2. `estilos/<nome>/aplicacao-<cliente>.md` (a receita para o cliente — é ela que manda)
 3. `clientes/<cliente>/perfil-edicao.md`
@@ -23,5 +27,5 @@ Assinatura: <3–5 bullets>
 8. CTA: <regra>.
 
 ## Entrega
-Plano de edição corte a corte no formato da skill `editar-video` + render se houver os arquivos brutos.
-Confira no fim o checklist da assinatura.
+Tudo na ordem da skill `editar-video` (resumo, linha do tempo, coloração, tipografia, áudio, capa, legenda sem travessão, checklist de exportação) + render se houver os arquivos brutos.
+Rode a conferência final da `editar-video` e o checklist da assinatura deste estilo.

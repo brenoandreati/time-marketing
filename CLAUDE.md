@@ -21,11 +21,18 @@ perfil do cliente + a aplicação do estilo pra ele e entrega o plano de ediçã
 (e o vídeo renderizado quando os arquivos brutos estiverem disponíveis).
 
 ### Perfis dos clientes
-- `clientes/scale/perfil-edicao.md`
-- `clientes/jp/perfil-edicao.md`
-O perfil de cada um é a **régua**: o estilo novo se adapta ao perfil, nunca o contrário.
-Se um perfil estiver incompleto, analise o estilo mesmo assim e marque nas aplicações o que
-precisa ser confirmado.
+- **Fonte oficial:** `clientes/scale-jp/agente-edicao.md` (DNA visual, edição, regras, checklist). Leia sempre.
+- Resumos: `clientes/scale/perfil-edicao.md` e `clientes/jp/perfil-edicao.md`.
+- Princípio: **a referência manda no ritmo e na estrutura; a Scale manda na cor, no tom, no texto e no final.**
+  Replicar a lógica, nunca o arquivo.
+
+### Regras de marca inegociáveis (resumo; detalhes no documento oficial)
+- Nunca citar a G4.
+- Nunca inventar número, data de turma, vaga, preço, link, CTA ou fala do JP → `[CONFIRMAR COM O BRENO / COM A SCALE]`.
+- Paleta azul-marinho, branco e dourado; vídeo quente e natural; zero neon, glitch, shake, zoom agressivo, transição giratória.
+- Fala limpa sem música por cima; SFX só com função; CTA único.
+- Perfil de destino (Scale ou JP) não informado → **perguntar antes de editar**.
+- Nunca entregar só o vídeo: sempre com plano de edição, para o Breno revisar.
 
 ### Regras
 - A sessão é efêmera: tudo que for memória mora neste repo e precisa de commit + push

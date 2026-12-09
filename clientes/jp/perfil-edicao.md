@@ -1,28 +1,29 @@
-# JP — perfil de edição
+# JP Andrade (@jp.andradesilva): perfil de edição
 
-> **Status: a preencher.** Aguardando o @ / prints / vídeos do perfil para analisar.
+> Fonte oficial e completa: `clientes/scale-jp/agente-edicao.md` (DNA visual, edição, regras, checklist).
+> Este arquivo é o resumo do que é **específico do JP**. Em conflito, vale o documento oficial.
 
 ## Quem é
-- @ do perfil:
-- Nicho / o que vende:
-- Público:
-- Tom de voz (sério, provocador, didático, humor…):
+- Fundador da Scale e do Grupo Competserv (vendido em 2024). Pai da Agatha.
+- Tom: pessoal, íntimo, confessional. Fala na **primeira pessoa** e conta o preço que pagou. Aparece como **empresário**, de dono para dono.
+- História (só usar se estiver no bruto/roteiro): pai motorista de ônibus e mãe costureira; pai aos 19 com R$ 164 na conta; estoquista numa sala de 7 m²; 16 a 18 h por dia; Ciências Contábeis, auditor e consultor.
 
-## Identidade visual dos vídeos (régua que todo estilo respeita)
-- Formato mais usado (rosto na câmera, podcast, rua, tela…):
-- Duração típica:
-- Ritmo atual (cortes/s):
-- Legenda: fonte, cor, destaque, posição:
-- Cores da marca:
-- Elementos fixos (logo, assinatura, vinheta, CTA padrão):
-- Trilha / SFX habituais:
-- Cor/tratamento da imagem:
+## O que pesa no perfil
+- Conteúdo: história pessoal, disciplina, mentalidade, caso capixaba (Garoto), caso histórico (Coca-Cola).
+- Cenário: sofá, carro dirigindo, escritório, academia, rua, empresa visitada. Ex.: 5 cenários em 21 s, uma frase por cenário.
+- CTAs aceitos (um só): "Siga @jp.andradesilva", "compartilha para alguém não desistir", "comenta", Direct para a Scale visitar.
 
-## O que NUNCA entra
--
+## Régua comum Scale/JP (resumo)
+- Paleta: azul-marinho quase preto, branco, dourado. Vídeo quente e natural. Zero neon.
+- Fonte sem serifa grossa; no máximo 2 cores de texto no quadro; gancho sozinho nos 2 primeiros segundos.
+- Câmera parada, sem zoom agressivo, shake, glitch ou transição giratória. O movimento vem do corte.
+- Corte seco por ideia, 21 a 60 s, sem silêncio morto.
+- Fala limpa sem música por cima. Música só em slideshow/caso/motivacional: épica, lenta, piano, slowed.
+- SFX só com função.
+- Nunca citar G4. Nunca inventar fala do JP, número, data, preço, link → [CONFIRMAR].
 
-## Vídeos que melhor performaram (e por quê)
--
-
-## Vídeos analisados
-- <link> — <o que se aprendeu>
+## Referências analisadas
+- DgtEjkeRBly Coca-Cola, 9 copos por dia em 1886
+- Dgsc8nTx2ZS (21 s) "No longo prazo eu não perco", 5 cenários
+- Dgs5OxLRMYD no carro, "ninguém posta o começo", R$ 164
+- Dgkf4lIhhr7 caso Garoto, Vila Velha, 1929

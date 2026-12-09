@@ -16,3 +16,4 @@ fallthrough = true
 
 [vars]
 GRAPH_VERSION = "v25.0"
+WABA_ID = "1854945492573053"

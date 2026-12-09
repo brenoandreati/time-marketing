@@ -146,6 +146,18 @@ export default {
       }
     }
 
+    // Diagnóstico da ligação com a Meta (GET lê, POST inscreve a conta no app)
+    if (p === "/api/diagnostico") {
+      const v = env.GRAPH_VERSION || "v25.0";
+      const h = { Authorization: `Bearer ${env.WHATSAPP_TOKEN}` };
+      const g = (u, m = "GET") => fetch(`https://graph.facebook.com/${v}/${u}`, { method: m, headers: h }).then((r) => r.json()).catch((e) => ({ erro: String(e) }));
+      const out = {};
+      if (req.method === "POST" && env.WABA_ID) out.inscricao = await g(`${env.WABA_ID}/subscribed_apps`, "POST");
+      out.numero = await g(`${env.WHATSAPP_PHONE_ID}?fields=display_phone_number,verified_name,quality_rating,code_verification_status,platform_type`);
+      if (env.WABA_ID) out.apps_inscritos = await g(`${env.WABA_ID}/subscribed_apps`);
+      return json(out);
+    }
+
     if (p === "/api/metricas") {
       const dias = +(url.searchParams.get("dias") || 30);
       return json(await db.metricas(env.DB, Date.now() - dias * H24, url.searchParams.get("simulado") === "1"));

@@ -59,6 +59,11 @@
   .fim { display: none; padding: 10px 0; }
   .fim .grande { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 30px; }
   .fim p { margin-top: 8px; opacity: .9; line-height: 1.5; }
+  .whats { display: none; margin-top: 16px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(220,228,245,.3); }
+  .whats p { font-size: 14px; line-height: 1.5; }
+  .whats a { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 14px; border-radius: 12px;
+             background: #25d366; color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .whats a svg { width: 22px; height: 22px; fill: #fff; }
   .rodape { margin-top: 26px; font-size: 11px; opacity: .55; }
 </style>
 </head>
@@ -88,6 +93,14 @@
       <p>Obrigada por fazer parte desse dia.<br>Pode mandar mais quando quiser.</p>
       <button class="btn sec" id="mais">Enviar mais fotos</button>
     </div>
+    <div class="whats" id="whats">
+      <p>Esse vídeo é muito longo pra enviar por aqui 😅<br>Manda direto pelo WhatsApp:</p>
+      <p style="font-size:12px;opacity:.75;margin-top:6px">Na conversa, toque no 📎 e escolha o vídeo.</p>
+      <a id="linkWhats" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>
+        Enviar pelo WhatsApp
+      </a>
+    </div>
   </div>
   <div class="rodape">Suas fotos vão direto para a Lara. Ninguém mais vê.</div>
 </div>
@@ -95,18 +108,21 @@
 <script>
   const MAX_VIDEO_MB = 25;      // vídeos maiores que isso são recusados
   const MAX_LADO = 1600;        // fotos são reduzidas para no máximo 1600px (ótimo pra tela e álbum)
+  const WHATS = '5527998821487';  // WhatsApp que recebe os vídeos grandes
   const SIMULTANEOS = 3;        // quantos arquivos sobem ao mesmo tempo
   let enviando = false;
   window.addEventListener('beforeunload', (e) => { if (enviando) { e.preventDefault(); e.returnValue = ''; } });
   const $ = (id) => document.getElementById(id);
   const input = $('arquivos'), grade = $('grade'), btnEnviar = $('enviar'), status = $('status');
   let fila = [];
+  $('linkWhats').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Oi! Tenho um vídeo da festa de 15 anos da Lara pra mandar 🎥💙');
+  const mostrarWhats = () => { $('whats').style.display = 'block'; };
 
   $('escolher').onclick = () => input.click();
   input.onchange = () => {
     for (const f of input.files) {
       if (f.type.startsWith('video/') && f.size > MAX_VIDEO_MB * 1024 * 1024) {
-        status.textContent = 'O vídeo "' + f.name + '" é grande demais (máx. ' + MAX_VIDEO_MB + ' MB).';
+        mostrarWhats();
         continue;
       }
       const el = document.createElement('div');
@@ -181,6 +197,7 @@
           item.feito = true; item.el.className += ' ok'; feitos++;
         } catch (e) {
           item.el.className += ' erro'; falhas++;
+          if (item.arquivo.type.startsWith('video/')) mostrarWhats();
           console.error(e);
         }
         item.el.classList.remove('subindo');
@@ -200,6 +217,7 @@
   };
 
   $('mais').onclick = () => {
+    $('whats').style.display = 'none';
     fila = []; grade.innerHTML = ''; status.textContent = '';
     $('barra').style.display = 'none'; $('barra').firstElementChild.style.width = '0';
     btnEnviar.style.display = 'none';

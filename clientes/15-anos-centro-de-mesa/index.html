@@ -38,6 +38,8 @@
 
   .passos { font-family: "Montserrat", sans-serif; font-size: 2.35mm; margin-top: 3.6mm; display: flex; gap: 1.6mm; align-items: center; opacity: .95; }
   .passos b { color: #a9c1ff; }
+  /* Proporção da folha A4/A5 (abrir com ?a4) */
+  body.a4 .card { height: 141.42mm; }
   /* Versão com sangria de 3 mm (abrir com ?sangria) */
   body.sangria .card { width: 106mm; height: 156mm; padding: 12mm 12mm 11mm; }
   body.sangria .frame { inset: 7mm; }
@@ -46,7 +48,7 @@
 </style>
 </head>
 <body>
-<script>if (location.search.includes('sangria')) document.body.classList.add('sangria');</script>
+<script>if (location.search.includes('sangria')) document.body.classList.add('sangria'); if (location.search.includes('a4')) document.body.classList.add('a4');</script>
   <div class="card">
     <img class="flor-topo" src="img/flores-topo.png" alt="">
     <img class="flor-base" src="img/flores-base.png" alt="">

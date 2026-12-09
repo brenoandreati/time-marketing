@@ -74,6 +74,16 @@ export default {
         return new Response("Assinatura inválida", { status: 401 });
       let corpo;
       try { corpo = JSON.parse(bruto); } catch { return new Response("JSON inválido", { status: 400 }); }
+      // Status de entrega: guarda a falha na mensagem enviada, para aparecer no painel
+      for (const e of corpo.entry || [])
+        for (const ch of e.changes || [])
+          for (const st of ch.value?.statuses || []) {
+            console.log("status", st.status, st.recipient_id, JSON.stringify(st.errors || ""));
+            if (st.status === "failed" && st.id) {
+              const motivo = (st.errors || []).map((x) => `${x.code}: ${x.error_data?.details || x.message || x.title}`).join("; ");
+              ctx.waitUntil(env.DB.prepare("UPDATE mensagens SET erro = ? WHERE wamid = ?").bind(motivo || "falha na entrega", st.id).run().catch(() => {}));
+            }
+          }
       const tarefas = lerWebhook(corpo).map((m) => atender(env, m).catch((e) => console.error("atender:", e)));
       ctx.waitUntil(Promise.all(tarefas));
       return new Response("ok");

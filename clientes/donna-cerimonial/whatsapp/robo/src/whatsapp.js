@@ -23,7 +23,24 @@ export function paraApi(msg, to) {
   throw new Error(`tipo desconhecido: ${msg.tipo}`);
 }
 
+// O WhatsApp às vezes entrega o número brasileiro sem o 9 (55 27 9971-5520).
+// Em modo de teste a Meta só aceita o número como foi cadastrado, com o 9.
+export function comNove(to) {
+  const m = /^55(\d{2})([6-9]\d{7})$/.exec(to || "");
+  return m ? `55${m[1]}9${m[2]}` : null;
+}
+
 export async function enviar(env, to, msg) {
+  try {
+    return await enviarUma(env, to, msg);
+  } catch (e) {
+    const alt = comNove(to);
+    if (alt && String(e.message).includes("131030")) return await enviarUma(env, alt, msg);
+    throw e;
+  }
+}
+
+async function enviarUma(env, to, msg) {
   const r = await fetch(`https://graph.facebook.com/${versao(env)}/${env.WHATSAPP_PHONE_ID}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.WHATSAPP_TOKEN}`, "Content-Type": "application/json" },

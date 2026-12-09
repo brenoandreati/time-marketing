@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Lara 15 anos · Envie suas fotos</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
+  body {
+    background: #020a2a url({{FUNDO}}) center top / cover fixed;
+    color: #fff; font-family: "Montserrat", sans-serif;
+    display: flex; justify-content: center; min-height: 100vh;
+  }
+  .wrap { width: 100%; max-width: 440px; padding: 28px 22px 40px; position: relative; text-align: center; }
+  .flor { position: absolute; top: -10px; right: -18px; width: 130px; pointer-events: none; }
+  .tiara { width: 150px; margin-top: 18px; filter: drop-shadow(0 0 10px rgba(160,190,255,.35)); }
+  h1 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: 76px; line-height: .95; text-shadow: 0 0 14px rgba(120,160,255,.4); }
+  .anos { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 20px; letter-spacing: 5px; }
+  .divisor { width: 200px; margin: 14px auto 18px; display: block; }
+  .chamada { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 28px; line-height: 1.15; }
+  .sub { font-size: 14px; opacity: .85; margin-top: 8px; line-height: 1.5; }
+
+  .caixa {
+    margin-top: 24px; padding: 22px 18px; border-radius: 18px;
+    background: rgba(8, 20, 70, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(220,228,245,.35);
+  }
+  label.rot { display: block; text-align: left; font-size: 13px; opacity: .85; margin-bottom: 6px; }
+  input[type=text] {
+    width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(220,228,245,.4);
+    background: rgba(255,255,255,.08); color: #fff; font: inherit; font-size: 16px;
+  }
+  input[type=text]::placeholder { color: rgba(255,255,255,.5); }
+  .btn {
+    display: block; width: 100%; margin-top: 14px; padding: 17px; border-radius: 14px; border: 0;
+    font: 600 17px "Montserrat", sans-serif; cursor: pointer;
+    background: linear-gradient(180deg, #f4f7ff, #c9d6f5); color: #0b1d5c;
+    box-shadow: 0 0 18px rgba(140,170,255,.45);
+  }
+  .btn:disabled { opacity: .55; }
+  .btn.sec { background: transparent; color: #fff; border: 1px solid rgba(220,228,245,.5); box-shadow: none; font-weight: 500; font-size: 15px; padding: 13px; }
+  #arquivos { display: none; }
+
+  .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
+  .grade div { aspect-ratio: 1; border-radius: 8px; background: rgba(255,255,255,.1) center / cover; position: relative; overflow: hidden; }
+  .grade div.ok::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(11,29,92,.55); font-size: 22px; }
+  .grade div.erro::after { content: "!"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(140,20,40,.6); font-size: 22px; }
+  .grade div.video::before { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; }
+
+  .barra { height: 8px; border-radius: 8px; background: rgba(255,255,255,.15); margin-top: 16px; overflow: hidden; display: none; }
+  .barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #a9c1ff, #fff); transition: width .3s; }
+  .status { font-size: 14px; margin-top: 10px; min-height: 20px; }
+
+  .fim { display: none; padding: 10px 0; }
+  .fim .grande { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 30px; }
+  .fim p { margin-top: 8px; opacity: .9; line-height: 1.5; }
+  .rodape { margin-top: 26px; font-size: 11px; opacity: .55; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="flor" src="{{FLOR}}" alt="">
+  <img class="tiara" src="{{TIARA}}" alt="">
+  <h1>Lara</h1>
+  <div class="anos">15 anos</div>
+  <img class="divisor" src="{{DIVISOR}}" alt="">
+  <div class="chamada">Fotografou?<br>Manda pra mim! 📸</div>
+  <div class="sub">Quero ver a minha festa pelos seus olhos.<br>Escolha as fotos e vídeos e toque em enviar.</div>
+
+  <div class="caixa">
+    <div id="form">
+      <label class="rot" for="nome">Seu nome (opcional)</label>
+      <input type="text" id="nome" maxlength="40" placeholder="Ex.: Tia Ana" autocomplete="name">
+      <input type="file" id="arquivos" accept="image/*,video/*" multiple>
+      <button class="btn" id="escolher">Escolher fotos</button>
+      <div class="grade" id="grade"></div>
+      <button class="btn" id="enviar" style="display:none">Enviar</button>
+      <div class="barra" id="barra"><i></i></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="fim" id="fim">
+      <div class="grande">Fotos enviadas! 💙</div>
+      <p>Obrigada por fazer parte desse dia.<br>Pode mandar mais quando quiser.</p>
+      <button class="btn sec" id="mais">Enviar mais fotos</button>
+    </div>
+  </div>
+  <div class="rodape">Suas fotos vão direto para a Lara. Ninguém mais vê.</div>
+</div>
+
+<script>
+  const MAX_VIDEO_MB = 25;      // vídeos maiores que isso são recusados
+  const MAX_LADO = 2048;        // fotos são reduzidas para no máximo 2048px
+  const $ = (id) => document.getElementById(id);
+  const input = $('arquivos'), grade = $('grade'), btnEnviar = $('enviar'), status = $('status');
+  let fila = [];
+
+  $('escolher').onclick = () => input.click();
+  input.onchange = () => {
+    for (const f of input.files) {
+      if (f.type.startsWith('video/') && f.size > MAX_VIDEO_MB * 1024 * 1024) {
+        status.textContent = 'O vídeo "' + f.name + '" é grande demais (máx. ' + MAX_VIDEO_MB + ' MB).';
+        continue;
+      }
+      const el = document.createElement('div');
+      if (f.type.startsWith('image/')) el.style.backgroundImage = 'url(' + URL.createObjectURL(f) + ')';
+      else el.className = 'video';
+      grade.appendChild(el);
+      fila.push({ arquivo: f, el });
+    }
+    input.value = '';
+    if (fila.some(i => !i.feito)) {
+      btnEnviar.style.display = 'block';
+      $('escolher').textContent = 'Adicionar mais';
+      $('escolher').classList.add('sec');
+      btnEnviar.textContent = 'Enviar ' + fila.filter(i => !i.feito).length + ' arquivo(s)';
+    }
+  };
+
+  function reduzirFoto(f) {
+    return new Promise((ok) => {
+      const img = new Image();
+      img.onload = () => {
+        const r = Math.min(1, MAX_LADO / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        ok({ dados: c.toDataURL('image/jpeg', 0.88).split(',')[1], tipo: 'image/jpeg', nomeOriginal: 'foto.jpg' });
+      };
+      img.onerror = () => lerBruto(f).then(ok);   // formato que o navegador não abre: manda original
+      img.src = URL.createObjectURL(f);
+    });
+  }
+  function lerBruto(f) {
+    return new Promise((ok, erro) => {
+      const r = new FileReader();
+      r.onload = () => ok({ dados: r.result.split(',')[1], tipo: f.type || 'application/octet-stream', nomeOriginal: f.name });
+      r.onerror = erro;
+      r.readAsDataURL(f);
+    });
+  }
+  function mandar(pacote) {
+    return new Promise((ok, erro) => {
+      if (window.google && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(ok).withFailureHandler(erro).enviarArquivo(pacote);
+      } else {
+        setTimeout(ok, 500);   // modo prévia (fora do Google): simula o envio
+      }
+    });
+  }
+
+  btnEnviar.onclick = async () => {
+    const pendentes = fila.filter(i => !i.feito);
+    if (!pendentes.length) return;
+    btnEnviar.disabled = true; $('escolher').disabled = true;
+    $('barra').style.display = 'block';
+    const nome = $('nome').value.trim();
+    let feitos = 0, falhas = 0;
+    for (const item of pendentes) {
+      status.textContent = 'Enviando ' + (feitos + falhas + 1) + ' de ' + pendentes.length + '…';
+      try {
+        const f = item.arquivo;
+        const pacote = f.type.startsWith('image/') ? await reduzirFoto(f) : await lerBruto(f);
+        pacote.nome = nome;
+        await mandar(pacote);
+        item.feito = true; item.el.className += ' ok'; feitos++;
+      } catch (e) {
+        item.el.className += ' erro'; falhas++;
+        console.error(e);
+      }
+      $('barra').firstElementChild.style.width = ((feitos + falhas) / pendentes.length * 100) + '%';
+    }
+    btnEnviar.disabled = false; $('escolher').disabled = false;
+    if (falhas === 0) {
+      $('form').style.display = 'none'; $('fim').style.display = 'block';
+    } else {
+      status.textContent = feitos + ' enviada(s). ' + falhas + ' não foi(ram) — toque em enviar de novo.';
+      fila.forEach(i => { if (!i.feito) i.el.className = i.el.className.replace(' erro', ''); });
+      btnEnviar.textContent = 'Tentar de novo';
+    }
+  };
+
+  $('mais').onclick = () => {
+    fila = []; grade.innerHTML = ''; status.textContent = '';
+    $('barra').style.display = 'none'; $('barra').firstElementChild.style.width = '0';
+    btnEnviar.style.display = 'none';
+    $('escolher').textContent = 'Escolher fotos'; $('escolher').classList.remove('sec');
+    $('fim').style.display = 'none'; $('form').style.display = 'block';
+  };
+</script>
+</body>
+</html>

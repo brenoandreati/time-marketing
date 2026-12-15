@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donna Cerimonial · sistema do mês</title>
+<meta name="claude:search" content="Sistema de gestão de conteúdo de Instagram para um cerimonial de casamento e 15 anos: calendário de publicações, roteiros e legendas com verificador, leads com follow-up, confirmações pendentes, coberturas de eventos, rotina semanal e respostas prontas. Visual em vinho e rosa, com painel de números do mês e relatório para copiar. Parece um painel de agência ou um gerenciador editorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170910);--ink:light-dark(#22121a,#f6e9ee);--mut:light-dark(#7a5d68,#c9a9b5);
+--band:light-dark(#5b1a32,#2b0d19);--bandink:#fbeff2;--blush:light-dark(#f8e4e8,#33121f);--card:light-dark(#fff,#21101a);
+--line:light-dark(#ecd5db,#4a2231);--acc:#f2a51a;--accink:#2a1300;
+--ok:light-dark(#1f7a4d,#6fd3a0);--okbg:light-dark(#e3f4ea,#12301f);--warn:light-dark(#9a5a00,#ffc35c);--warnbg:light-dark(#fff1d6,#3a2a0c);
+--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde4e1,#3e1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:44px}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}
+button.del{color:var(--bad)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+header{background:var(--band);color:var(--bandink);padding:18px max(5vw,16px) 0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(28px,4vw,40px)}
+.top p{margin:4px 0 0;opacity:.85;font-size:15px}
+#sync{font-size:14px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:99px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:14px auto 0}
+nav a{flex:none;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;opacity:.85}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 64px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.head p{margin:6px 0 0;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border-radius:16px;overflow:hidden;margin-bottom:28px}
+.kpi{background:var(--blush);padding:18px}
+.kpi b{display:block;font:400 clamp(34px,5vw,48px)/1 "DM Serif Display",serif}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi.main{background:var(--band);color:var(--bandink)}.kpi.main span{color:var(--bandink);opacity:.85}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.box{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.box h3{margin-bottom:12px}
+.list{display:grid;gap:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--blush);text-decoration:none}
+.row .grow{flex:1 1 200px}
+.code{font-weight:700;background:var(--band);color:var(--bandink);border-radius:8px;padding:2px 8px;font-size:14px}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--line)}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}
+.muted{color:var(--mut);font-size:14px}
+.bar{display:grid;grid-template-columns:5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:6px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--acc)}
+.week{margin-bottom:22px}
+.week h3{margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{background:var(--blush);border-radius:12px;padding:8px;min-height:120px}
+.day small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.day.today{outline:2px solid var(--acc)}
+.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px;font-size:14px;line-height:1.3}
+.card b{display:block;margin-bottom:4px}
+.card.late{border-color:var(--bad)}
+@media(max-width:820px){.days{grid-template-columns:1fr}.day{min-height:0}.day:not(:has(.card)){display:none}}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 4px}
+.steps button{font-size:14px;padding:8px 10px;min-height:40px;border-radius:99px}
+.steps button.on{background:var(--band);color:var(--bandink);border-color:var(--band)}
+.steps button.done{background:var(--blush)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#5b1a32}
+.chk:last-child{border-bottom:0}
+.script{white-space:pre-wrap;background:var(--blush);border-radius:12px;padding:14px;margin:8px 0;font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:12px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td select{min-width:120px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button.on{background:var(--band);color:var(--bandink)}
+.empty{text-align:center;padding:40px 16px;background:var(--blush);border-radius:16px}
+.empty h3{margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;display:none;z-index:9;max-width:90vw}
+.gap{height:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.row,.card,button{transition:border-color .15s,background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>Donna Cerimonial</h1><p>Sistema do mês · Instagram que vira conversa no WhatsApp</p></div>
+    <span id="sync">Carregando…</span>
+  </div>
+  <nav id="nav">
+    <a href="#painel">Painel</a><a href="#calendario">Calendário</a><a href="#pecas">Peças</a><a href="#leads">Leads</a><a href="#confirmacoes">Confirmações</a><a href="#coberturas">Coberturas</a><a href="#rotina">Rotina</a><a href="#respostas">Respostas</a>
+  </nav>
+</header>
+<main id="main"><p>Carregando o sistema…</p></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const WPP='5527997880077';
+const wlink=o=>`https://wa.me/${WPP}?text=${encodeURIComponent(`Oi, Donna! Vim pelo Instagram (${o}) e quero checar minha data. Evento: | Data: | Local: | Convidados:`)}`;
+const TAGS='#cerimonialvilavelha #casamentovilavelha #noivases';
+
+/* ---------- Conteúdo fixo do plano ---------- */
+const ST=['A fazer','Roteiro pronto','Gravado','Editado','Enviado à Donna','Aprovado','Agendado','Postado'];
+const STC=['A fazer','Preparada','Coberta'];
+const TRAVAS=['Legenda sem travessão nem dois hífens','Um CTA só','Até 5 hashtags de nicho e cidade','Autorização de imagem de quem aparece','Fornecedores marcados com @ conferido','Nenhum dado inventado (todo [CONFIRMAR] resolvido)'];
+const DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const COB_R=['1. Data e local da cobertura confirmados (seção Coberturas).','2. Autorização de imagem assinada; regra para 15 anos e crianças.','3. Stories ao vivo (mínimo 10): montagem, salão vazio, detalhe, equipe, salão pronto com enquete, chegada, entrada, valsa, pista, encerramento.','4. Captar o shot list completo para o Reel de domingo e o carrossel de terça.','Nunca mostrar atraso, erro, criança sem autorização ou imprevisto.'];
+const P=[
+{c:'R1',o:0,h:'19h',f:'Reel',t:'Ela nem ficou sabendo',cta:'Comenta DATA',fu:'Topo',pi:'Bastidor',dep:[3],cap:'ELA NEM FICOU SABENDO',
+r:['0 a 2 s · Salão pronto, porta prestes a abrir. Tela: ELA NEM FICOU SABENDO. Fala: "Isso quase atrasou a entrada."','2 a 15 s · Equipe com roteiro, conferindo horário; mãos ajustando detalhes. Fala: "Enquanto ela se arrumava, a gente conferia roteiro, fornecedor e horário."','15 a 20 s · Virada: cerimonialista olha o relógio e faz sinal de ok. "Só que ninguém lá fora percebeu nada."','20 a 24 s · Silêncio: porta abre, entrada ou brinde autorizado, música sobe.','24 a 28 s · Fechamento: "Ela só viu a festa pronta. Comenta DATA que a gente confere a sua."'],
+leg:`Cerimonial de casamento em Vila Velha é tudo o que você não vê no dia.
+
+Roteiro conferido, fornecedor alinhado e horário cuidado enquanto a noiva se arruma. Ela só precisa entrar.
+
+Comenta DATA que a gente te chama no direct para conferir a sua.
+
+#cerimonialvilavelha #casamentovilavelha #noivases #cerimonialistaes`},
+{c:'P1',o:2,h:'19h',f:'Carrossel',t:'Ficou noiva? Começa por aqui',cta:'Salva',fu:'Meio',pi:'Educação',dep:[10],cap:'Ficou noiva? Começa por aqui',
+r:['Slide 1 · Ficou noiva? Começa por aqui. Os 5 primeiros passos, na ordem certa.','Slide 2 · Passo 1: data e número de convidados.','Slide 3 · Passo 2: orçamento e prioridades (as 3 coisas que mais importam).','Slide 4 · Passo 3: espaço e cerimonial.','Slide 5 · Passo 4: fornecedores principais (pergunte o horário de montagem).','Slide 6 · Passo 5: roteiro do dia com horário.','Slide 7 · Salva para revisar com seu noivo.'],
+leg:`Ficou noiva e não sabe por onde começar o casamento em Vila Velha? Começa pela ordem certa.
+
+Data e convidados primeiro. Depois orçamento, espaço e cerimonial, fornecedores e roteiro. Quando a ordem inverte, a conta costuma subir.
+
+Salva para revisar com seu noivo.
+
+#noivases #casamentovilavelha #cerimonialvilavelha #casamentoes`},
+{c:'R2',o:4,h:'19h',f:'Reel',t:'3 coisas que a cerimonialista resolve',cta:'Comenta CHECKLIST (sem checklist aprovado: DATA)',fu:'Meio',pi:'Bastidor',dep:[1,8],cap:'O QUE VOCÊ NEM SABIA',
+r:['0 a 2 s · Rosto no salão, roteiro na mão. Tela: VOCÊ NEM SABIA. "Três coisas que eu resolvo no seu casamento e você nem fica sabendo." Nome e função na tela.','2 a 9 s · 1. Fornecedor alinhado: chegando no horário e sabendo onde montar.','9 a 16 s · 2. Imprevisto resolvido sem ninguém ir te chamar na mesa.','16 a 24 s · 3. Virada: o tempo da festa. Brinde, valsa e pista na hora do auge.','24 a 27 s · Silêncio: pista cheia ou valsa autorizada.','27 a 32 s · "Quer saber o que perguntar antes de fechar? Comenta CHECKLIST."'],
+leg:`Cerimonialista em Vila Velha resolve muito mais que a entrada da noiva.
+
+Fornecedor no horário, imprevisto resolvido longe da sua mesa e o tempo certo de cada momento. Você só percebe que deu tudo certo.
+
+Comenta CHECKLIST que a gente te manda no direct o que perguntar antes de fechar seu cerimonial.
+
+#cerimonialvilavelha #cerimonialistaes #casamentovilavelha #15anosvilavelha`},
+{c:'C1',o:5,h:'Ao vivo',f:'Cobertura',t:'Cobertura 1',cta:'Enquete nos stories',fu:'Topo',pi:'Emoção',dep:[2,3],r:COB_R},
+{c:'RC1',o:6,h:'18h',f:'Reel',t:'O momento que parou a festa (C1)',cta:'Comenta DATA',fu:'Topo',pi:'Emoção',dep:[3],cap:'Nome do momento em 3 a 5 palavras',
+r:['0 a 2 s · Pico de emoção da cobertura 1 no primeiro quadro (entrada, pai na valsa, mãe quando viu). Tela: o nome do momento.','2 a 12 s · 4 a 5 cortes da mesma cena e da festa. Tela: local, Vila Velha.','12 a 18 s · Silêncio: reação da família em câmera lenta leve.','18 a 22 s · Salão inteiro. Tela: Comenta DATA.'],
+leg:`[Casamento ou 15 anos] em [local], Vila Velha, contado pelo momento que ninguém ali esquece.
+
+Quer viver o seu assim? Comenta DATA que a gente te chama no direct.
+
+#casamentovilavelha #cerimonialvilavelha #noivases #15anosvilavelha`},
+{c:'P2',o:7,h:'12h',f:'Estático',t:'Sua data está livre?',cta:'WhatsApp da bio',fu:'Fundo',pi:'Oferta',dep:[4,6],cap:'SUA DATA ESTÁ LIVRE?',
+r:['Arte: foto real do salão pronto ou da equipe.','Texto grande: SUA DATA ESTÁ LIVRE?','Texto menor: Manda tipo de evento, data, local e convidados no WhatsApp.','Faixa opcional com os meses e anos da agenda, só com confirmação da Donna.'],
+leg:`Agenda de casamento e 15 anos em Vila Velha [anos confirmados pela Donna].
+
+Na primeira mensagem, manda tipo de evento, data, local e número de convidados. Assim a gente confere sua data mais rápido.
+
+Chama no WhatsApp pelo link da bio.
+
+#cerimonialvilavelha #casamentovilavelha #15anosvilavelha #noivases`},
+{c:'CC1',o:8,h:'19h',f:'Carrossel',t:'Do salão vazio ao brinde (C1)',cta:'Manda para quem vai casar',fu:'Meio',pi:'Bastidor',dep:[3],cap:'Do salão vazio ao brinde',
+r:['1 · Capa: Do salão vazio ao brinde (salão vazio).','2 · Montagem.','3 · Detalhe sendo ajustado.','4 · Salão pronto.','5 · Momento-chave autorizado.','6 · Família autorizada.','7 · Manda para quem vai casar.'],
+leg:`Salão de casamento em [local], Vila Velha, do vazio ao brinde.
+
+A foto bonita é o final. Antes dela teve montagem, roteiro revisado e equipe conferindo cada horário.
+
+Manda para quem vai casar.
+
+#casamentovilavelha #cerimonialvilavelha #noivases #decoracaocasamentoes`},
+{c:'R3',o:10,h:'19h',f:'Reel',t:'3 erros que encarecem seu casamento',cta:'Salva',fu:'Meio',pi:'Educação',dep:[1],cap:'ERROS QUE CUSTAM CARO',
+r:['0 a 2 s · Lista desfocada, sem valores reais. Tela: ERROS QUE CUSTAM CARO. "Três erros que deixam seu casamento mais caro."','2 a 9 s · 1. Fechar o espaço sem perguntar o que está incluído.','9 a 17 s · 2. Fornecedor sem horário de montagem alinhado (vem hora extra).','17 a 24 s · 3. Virada: deixar o cerimonial para o final.','24 a 27 s · Silêncio: salão pronto em travelling lento.','27 a 32 s · "Salva para revisar antes de fechar qualquer fornecedor."'],
+leg:`Casamento em Vila Velha fica caro quando a decisão vem antes do roteiro.
+
+Antes de assinar, pergunta o que está incluído, alinha o horário de montagem de cada fornecedor e chama o cerimonial cedo, quando ainda dá para escolher.
+
+Salva para revisar antes de fechar fornecedor.
+
+#casamentovilavelha #noivases #cerimonialvilavelha #casamentoes`},
+{c:'C2',o:12,h:'Ao vivo',f:'Cobertura',t:'Cobertura 2',cta:'Caixinha nos stories',fu:'Topo',pi:'Emoção',dep:[2,3],r:COB_R.concat(['Extra: gravar o tour de 4 pontos do salão pronto para o RC2 (pedir autorização do espaço).'])},
+{c:'RC2',o:13,h:'18h',f:'Reel',t:'Tour narrado do salão pronto (C2)',cta:'Comenta DATA',fu:'Topo',pi:'Bastidor',dep:[3,12],cap:'VEM VER COMO FICOU',
+r:['0 a 2 s · Porta abrindo, câmera entrando. Tela: VEM VER COMO FICOU.','2 a 20 s · Tour de 4 pontos: entrada, mesa, pista, doces. Uma frase por ponto dizendo para que serve.','20 a 25 s · Silêncio: luz da pista acendendo ou salão de cima.','25 a 30 s · "Imagina a sua festa aqui? Comenta DATA."'],
+leg:`Tour pelo salão pronto, 1 hora antes da festa em [local], Vila Velha.
+
+Cada canto foi pensado para um momento: a espera da entrada, a mesa, a pista e o brinde.
+
+Imagina a sua aqui? Comenta DATA que a gente te chama no direct.
+
+#cerimonialvilavelha #casamentovilavelha #15anosvilavelha #noivases`},
+{c:'R4',o:14,h:'19h',f:'Reel',t:'É só uma festinha simples',cta:'Comenta sua resposta',fu:'Topo',pi:'Humor',dep:[1],cap:'SÓ UMA FESTINHA SIMPLES',
+r:['0 a 2 s · Equipe sorri e levanta a sobrancelha. Tela: É SÓ UMA FESTINHA SIMPLES.','2 a 12 s · Cortes de 1 s com a lista crescendo: + entrada com flores, + valsa, + pista, + brinde. Off: "Começa simples. Depois vem a entrada, a valsa, a pista, o brinde..."','12 a 16 s · Silêncio: equipe se entreolha e ri; corta para o salão pronto.','16 a 22 s · Família emocionada autorizada. Tela: E você, decide de primeira ou muda de ideia? Off: "Simples assim."','Só equipe em cena. Nunca imitar cliente real.'],
+leg:`Toda festa simples em Vila Velha começa com uma lista pequena.
+
+Depois vem a entrada, a valsa, a pista e a família inteira emocionada. A gente adora quando cresce.
+
+Você é do time que decide tudo de primeira ou muda de ideia no caminho? Conta aqui.
+
+#cerimonialvilavelha #15anosvilavelha #casamentovilavelha #noivases`},
+{c:'CC2',o:15,h:'19h',f:'Carrossel',t:'5 momentos da festa (C2)',cta:'Marca quem vai casar',fu:'Meio',pi:'Emoção',dep:[3],cap:'5 momentos que ninguém esquece',
+r:['1 · Capa: 5 momentos que ninguém esquece.','2 · Entrada.','3 · Cerimônia ou homenagem.','4 · Valsa.','5 · Brinde.','6 · Pista.','7 · Marca quem vai viver isso em breve.'],
+leg:`[Casamento ou 15 anos] em Vila Velha em 5 momentos: entrada, homenagem, valsa, brinde e pista.
+
+Qual foi o seu preferido? Marca quem vai viver isso em breve.
+
+#casamentovilavelha #15anosvilavelha #cerimonialvilavelha #noivases`},
+{c:'P3',o:17,h:'19h',f:'Carrossel',t:'O que mandar para pedir orçamento certo',cta:'Comenta DATA',fu:'Fundo',pi:'Oferta',dep:[6],cap:'Manda isso primeiro',
+r:['1 · Capa: Quer orçamento de cerimonial? Manda isso primeiro.','2 · Tipo de evento.','3 · Data ou mês desejado.','4 · Local.','5 · Número de convidados (pode ser estimativa).','6 · O que já fechou e o que falta.','7 · Comenta DATA. A gente te chama no direct.','Sem preço, pacote ou incluídos.'],
+leg:`Orçamento de cerimonial em Vila Velha sai mais rápido quando a primeira mensagem vem completa.
+
+Tipo de evento, data, local, convidados e o que já está fechado. Com isso a gente já entende como pode ajudar.
+
+Comenta DATA que a gente te chama no direct.
+
+#cerimonialvilavelha #casamentovilavelha #15anosvilavelha #cerimonialistaes`},
+{c:'C3',o:19,h:'Ao vivo',f:'Cobertura',t:'Cobertura 3',cta:'Enquete nos stories',fu:'Topo',pi:'Prova',dep:[2,3],r:COB_R.concat(['Extra: perguntar à cliente se topa um depoimento de 15 a 30 s, sem roteiro, para o RC3.'])},
+{c:'RC3',o:20,h:'18h',f:'Reel',t:'Ela conta (sem autorização: bastidor)',cta:'WhatsApp da bio',fu:'Meio',pi:'Prova',dep:[3],cap:'Trecho real da fala dela',
+r:['Só existe com depoimento real, espontâneo e autorizado. Nada roteirizado.','0 a 2 s · A frase mais forte dela, em close.','2 a 18 s · Depoimento com cortes da festa, legenda da fala.','18 a 24 s · Silêncio: ela rindo ou abraçando a família.','24 a 30 s · Salão. Tela: Chama no WhatsApp.','Plano B sem autorização: Reel de bastidor da equipe na cobertura 3, estrutura do R1, com Comenta DATA.'],
+leg:`[Casamento ou 15 anos] em Vila Velha, contado por quem viveu o dia.
+
+Quer conferir se a sua data está livre? Chama no WhatsApp pelo link da bio.
+
+#casamentovilavelha #cerimonialvilavelha #noivases #15anosvilavelha`},
+{c:'R5',o:21,h:'19h',f:'Reel',t:'Kit que salva o dia',cta:'Comenta CHECKLIST (sem checklist aprovado: Salva)',fu:'Meio',pi:'Bastidor',dep:[1,7,8],cap:'KIT QUE SALVA O DIA',
+r:['0 a 2 s · Kit abrindo, visto de cima. Tela: KIT QUE SALVA O DIA. "Isso aqui já salvou casamento e 15 anos."','2 a 16 s · Um item real por corte, nomeado na tela (só itens confirmados pela Donna).','16 a 22 s · Virada no rosto: "Só que kit nenhum resolve sozinho. O que salva o dia é roteiro e equipe."','22 a 24 s · Silêncio: kit fechando.','24 a 28 s · "Comenta CHECKLIST que a gente te manda o que olhar antes de fechar."'],
+leg:`Cerimonial em Vila Velha também é estar pronta para o que ninguém planejou.
+
+O kit ajuda. O que segura o dia é roteiro revisado e equipe atenta do começo ao fim.
+
+Comenta CHECKLIST que a gente te manda no direct o que olhar antes de fechar.
+
+#cerimonialistaes #cerimonialvilavelha #casamentovilavelha #15anosvilavelha`},
+{c:'CC3',o:22,h:'19h',f:'Carrossel',t:'Antes e depois (C3)',cta:'Salva',fu:'Meio',pi:'Prova',dep:[3],cap:'Antes e depois',
+r:['Slides em pares: espaço vazio e pronto, mesa vazia e posta, pista apagada e cheia.','Último: Salva para lembrar que todo detalhe tem um roteiro.'],
+leg:`Antes e depois de uma festa em [local], Vila Velha.
+
+Entre uma foto e outra tem horário de montagem, fornecedor alinhado e equipe atenta.
+
+Salva para lembrar disso quando for montar a sua.
+
+#cerimonialvilavelha #casamentovilavelha #15anosvilavelha #decoracaocasamentoes`},
+{c:'P4',o:23,h:'19h',f:'Carrossel',t:'Cerimonial do dia ou assessoria completa?',cta:'Comenta DATA',fu:'Fundo',pi:'Oferta',dep:[5],cap:'Qual faz sentido para você',
+r:['Só publicar depois que a Donna confirmar os formatos vendidos.','1 · Capa: Cerimonial do dia ou assessoria completa? Qual faz sentido para você.','2 · Coordenador do espaço não é seu cerimonial.','3 · Cerimonial do dia: o que inclui (Donna confirma).','4 · Assessoria completa: o que inclui (Donna confirma).','5 e 6 · Quando cada um faz mais sentido.','7 · Ficou na dúvida? Comenta DATA.'],
+leg:`Cerimonial de casamento em Vila Velha não é tudo igual, e a escolha muda o seu dia.
+
+O formato certo depende do que você já fechou e de quanto tempo tem até a data.
+
+Comenta DATA que a gente te explica no direct qual faz sentido para o seu evento.
+
+#cerimonialvilavelha #casamentovilavelha #noivases #cerimonialistaes`},
+{c:'P5',o:25,h:'19h',f:'Estático',t:'Baile do Donna: quem você levaria?',cta:'Marca quem iria',fu:'Topo',pi:'Comunidade',dep:[13,15],cap:'QUEM VOCÊ LEVARIA NO PRÓXIMO BAILE?',
+r:['Arte: foto real e autorizada do Baile do Donna nos Embalos dos Anos 80.','Texto: QUEM VOCÊ LEVARIA NO PRÓXIMO BAILE?','Data, tema e ingresso só se a próxima edição estiver confirmada. Sem isso, o post é só memória.'],
+leg:`O Baile do Donna nos Embalos dos Anos 80 virou assunto em Vila Velha por meses.
+
+Teve pista cheia, figurino caprichado e muita gente comentando até hoje.
+
+Quem você levaria para a próxima edição? Marca aqui.
+
+#bailedodonna #festavilavelha #vilavelhaes`},
+{c:'C4',o:26,h:'Ao vivo',f:'Cobertura',t:'Cobertura 4',cta:'Caixinha nos stories',fu:'Topo',pi:'Emoção',dep:[2,3],r:COB_R.concat(['Extra: a cobertura mais completa do mês. Captar material reserva para o próximo mês.'])},
+{c:'RC4',o:27,h:'18h',f:'Reel',t:'A família inteira (C4)',cta:'Comenta DATA',fu:'Topo',pi:'Emoção',dep:[3],cap:'QUANDO A FAMÍLIA VIU',
+r:['0 a 2 s · O abraço ou a reação de família mais forte. Tela: QUANDO A FAMÍLIA VIU.','2 a 12 s · Cortes da festa.','12 a 18 s · Silêncio: olhares da família.','18 a 22 s · Salão. Tela: Comenta DATA.'],
+leg:`[Casamento ou 15 anos] em [local], Vila Velha. A festa é de quem celebra, o momento é da família inteira.
+
+Quer o seu assim? Comenta DATA que a gente te chama no direct.
+
+#casamentovilavelha #15anosvilavelha #cerimonialvilavelha #noivases`},
+{c:'CC4',o:29,h:'19h',f:'Carrossel',t:'Melhores momentos do mês',cta:'Comenta DATA',fu:'Fundo',pi:'Prova',dep:[3],cap:'Um mês do bastidor ao brinde',
+r:['Slides: emoção, bastidor, salão pronto, depoimento autorizado (se houver), equipe.','Último: Sua data pode ser a próxima. Comenta DATA.','Abre o mês seguinte.'],
+leg:`Um mês de casamento e 15 anos em Vila Velha, do bastidor ao brinde.
+
+Obrigada a cada família que confiou o dia à equipe Donna.
+
+Quer a sua data aqui? Comenta DATA que a gente te chama no direct.
+
+#cerimonialvilavelha #casamentovilavelha #15anosvilavelha #noivases`}
+];
+const CONF=[
+[1,'Quem é o rosto da marca nos vídeos e o nome que aparece na tela',1],
+[2,'Datas, locais e tipo de evento das 4 coberturas',1],
+[3,'Termo de autorização de imagem (existe? quem assina? regra para 15 anos e crianças)',1],
+[4,'Meses e anos de agenda que podem ser citados',1],
+[5,'Formatos de cerimonial vendidos e o que cada um inclui',1],
+[6,'Quem recebe o lead no WhatsApp e em quanto tempo responde',1],
+[7,'Itens reais do kit de emergência',1],
+[8,'Aprovação do checklist em PDF (sem isso, CHECKLIST sai dos CTAs)',1],
+[9,'O que pode ser oferecido em collab (só marcação e collab, ou mais)',1],
+[10,'Cor e fonte da marca para artes e capas de destaques',0],
+[11,'Algum dado de prova confirmado para a bio (anos de mercado, eventos realizados)',0],
+[12,'Se o evento do tour é em espaço próprio ou de parceiro, e autorização do espaço',0],
+[13,'Próxima edição do Baile do Donna: existe? data e tema?',0],
+[14,'Se aprova um "a partir de" para a resposta de "quanto custa"',0],
+[15,'Se aprova a hashtag própria #bailedodonna',0],
+[16,'Escolha da bio (1, 2 ou 3) e do nome do perfil',0],
+[17,'Data de início do plano (sugestão: 04/01/2027)',0]];
+const CST=['Pendente','Pedido à Donna','Confirmado'];
+const COB_ANTES=['Donna confirmou que a cliente aceita cobertura e stories ao vivo','Autorização de imagem assinada (cliente e responsáveis)','Combinado o que não pode aparecer','Lista de fornecedores com @ conferido letra por letra','Autorização do espaço para tour','Bateria, cartão, lapela, gimbal e luz de mão'];
+const COB_SHOT=['Salão vazio e o mesmo enquadramento pronto','Equipe trabalhando: roteiro na mão, fornecedor chegando','5 closes de detalhes','Tour de 4 pontos do salão','Entrada ou momento-chave, plano aberto e fechado','Reação da família, mínimo 3 takes','Valsa ou homenagem','Brinde e pista cheia','Depoimento de 15 a 30 s, só se a cliente topar, sem roteiro','Rosto da equipe com nome'];
+const COB_DEPOIS=['Bruto salvo em pastas: emocao, bastidor, detalhe, tour, depoimento','Reel de cobertura postado no domingo','Carrossel de cobertura postado na terça','Fornecedores marcados e convidados para collab','Link do Reel enviado à cliente com agradecimento','3 cortes reserva separados no banco'];
+const FUNC=['Espaço','Fotografia','Filmagem','Decoração','Buffet','Som e DJ','Celebrante','Vestido / beleza'];
+const ROT=[
+['Todo dia','Checar comentários e direct às 9h, 13h, 17h e 20h'],
+['Todo dia','Stories do dia publicados'],
+['Todo dia','Leads novos registrados e follow-ups vencidos enviados'],
+['Seg','Postar às 19h e responder por 60 min'],
+['Ter','Artes de carrossel e legendas; agendar a semana seguinte'],
+['Qua','Gravação em bloco (rostos, reações, kit)'],
+['Qua','Caixinha de perguntas nos stories'],
+['Qui','Edição em bloco'],
+['Qui','Enviar à Donna as peças da semana seguinte e os leads da semana'],
+['Sex','Preparar a cobertura: autorização, fornecedores, equipamento'],
+['Sex','Sequência de venda nos stories (5 stories)'],
+['Sáb','Cobertura ao vivo e seleção de cortes'],
+['Dom','Editar e postar o Reel de cobertura às 18h'],
+['Dom','Atualizar o relatório no Painel']];
+const ORIG=['Reel','Post','Story','Bio','Comentário','Outro'];
+const PAL=['DATA','CHECKLIST','Preço','Outra'];
+const LST=['Novo','Conversa','Orçamento','Fechado','Frio'];
+const SCRIPTS=[
+['Direct','DATA, primeira mensagem',`Oi, [nome]! Aqui é da Donna Cerimonial. Que bom que você quer conferir sua data.
+Me conta rapidinho:
+1. É casamento ou 15 anos?
+2. Qual a data ou o mês?
+3. Onde vai ser? (se já tiver o local)
+4. Mais ou menos quantos convidados?`],
+['Direct','Passagem para o WhatsApp',`Perfeito, obrigada! Quem confere a agenda e monta o orçamento é a [nome confirmado pela Donna].
+Toca aqui que a mensagem já vai pronta para o WhatsApp dela: ${wlink('direct')}
+Se preferir, me passa seu número que ela te chama.`],
+['Direct','CHECKLIST (só com arquivo aprovado)',`Oi, [nome]! Aqui está o checklist que a gente usa antes de fechar fornecedor: [link do PDF]
+E sua festa, já tem data? Se quiser, a gente confere se está livre.`],
+['Direct','Quanto custa?',`Oi, [nome]! O valor muda conforme o tipo de evento, a data, o local, o número de convidados e o formato de cerimonial.
+Pra te passar um orçamento certo, me conta essas 4 coisas: evento, data, local e convidados.
+Com isso a [nome] te responde no WhatsApp.`],
+['Direct','Votou "Ainda não" na enquete',`Oi, [nome]! Vi que você ainda não tem cerimonial. Já tem data marcada? Se quiser, a gente confere se está livre.`],
+['Follow-up','24 horas sem resposta',`Oi, [nome]! Passando aqui de novo. Se ainda quiser conferir sua data, é só me mandar o mês e o tipo de evento que eu já adianto pra Donna.`],
+['Follow-up','3 dias, último (manual)',`Oi, [nome]! Última mensagem pra não te encher 😊 Quando for a hora de pensar no cerimonial, o link do WhatsApp fica fixo na bio. Fico na torcida pela sua festa!`],
+['Comentário','Elogio',`Que bom que gostou, [nome]! Esse momento emocionou a equipe inteira também. Você está planejando alguma festa?`],
+['Comentário','Elogio (variação)',`Obrigada, [nome]! Montar esse salão foi especial. Qual parte você mais gostou?`],
+['Comentário','Dúvida que depende da Donna',`Ótima pergunta, [nome]! Vou confirmar com a Donna e te respondo no direct ainda hoje.`],
+['Comentário','Pedido de preço',`Oi, [nome]! Te chamei no direct pra entender sua festa e te passar certinho.`],
+['Comentário','Pedido de preço (variação)',`Depende de alguns detalhes da sua data, [nome]. Já te mandei mensagem!`],
+['Comentário','Comentou DATA',`Te chamei no direct, [nome]!`],
+['Comentário','Comentou DATA (variação)',`Mensagem enviada! Confere lá, [nome].`],
+['Comentário','Marcação de amigo',`Adoramos! [@amiga], já tem data?`],
+['Comentário','Crítica',`Oi, [nome]. Obrigada por falar com a gente. Te chamei no direct pra entender melhor e resolver.`],
+['Collab','Convite ao fornecedor',`Oi, [nome]! Aqui é o Breno, da equipe da Donna Cerimonial. Fizemos um Reel do [evento] em [data] e seu trabalho aparece nele.
+Podemos te convidar como colaborador do post? Ele sai nos dois perfis. Se preferir, só marcamos você. Te mando o vídeo antes para aprovar.`],
+['Links','WhatsApp da bio',wlink('bio')],
+['Links','WhatsApp dos stories',wlink('story')],
+['Links','WhatsApp do direct',wlink('direct')]];
+
+/* ---------- Estado e armazenamento ---------- */
+const COLS=['pecas','conf','cob','forn','leads','rotina','config'];
+const S={};COLS.forEach(c=>S[c]={});
+let db=null,mode='loading',ready=false,pending=false;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)};
+const LS='donna-sistema-v1';
+function lsLoad(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');COLS.forEach(c=>S[c]=d[c]||{})}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+async function save(col,id,data){
+  if(!ready){toast('Aguarde os dados carregarem para editar.');return}
+  S[col][id]=data;render();
+  if(mode==='db'){try{await db.doc(col+'/'+id).set(data)}catch(e){toast(e&&e.code==='invalid_argument'?'Você não tem permissão para editar.':'Não salvou. Tente de novo.')}}
+  else lsSave();
+}
+async function remove(col,id){
+  if(!ready)return;
+  delete S[col][id];render();
+  if(mode==='db'){try{await db.doc(col+'/'+id).delete()}catch(e){toast('Não apagou. Tente de novo.')}}else lsSave();
+}
+const st=(col,id)=>({...(S[col][id]||{})});
+const setf=(col,id,k,v)=>{const d=st(col,id);d[k]=v;save(col,id,d)};
+
+/* ---------- Datas ---------- */
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const fd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const br=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const brl=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+const inicio=()=>pd(S.config.geral?.inicio||'2027-01-04');
+const dataP=p=>add(inicio(),p.o);
+const isC=p=>p.f==='Cobertura';
+
+/* ---------- Regras de negócio ---------- */
+const stP=p=>st('pecas',p.c).status||'A fazer';
+const doneP=p=>isC(p)?stP(p)==='Coberta':stP(p)==='Postado';
+const confOk=n=>(S.conf[n]?.status)==='Confirmado';
+const travasP=p=>{const t=st('pecas',p.c).travas||{};return TRAVAS.filter((_,i)=>t[i]).length};
+const legP=p=>st('pecas',p.c).leg??p.leg??'';
+function checkLeg(t){const e=[];if(/[—–]/.test(t))e.push('tem travessão');if(/--/.test(t))e.push('tem dois hífens seguidos');const h=(t.match(/#[\p{L}\p{N}_]+/gu)||[]).length;if(h>5)e.push(h+' hashtags (máximo 5)');if(/\[[^\]]+\]/.test(t))e.push('tem campo [entre colchetes] para preencher');return{e,h}}
+const leadsArr=()=>Object.entries(S.leads).map(([id,d])=>({id,...d})).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+const convP=c=>leadsArr().filter(l=>l.peca===c).length;
+function fup(l){if(!l.data||!['Novo','Conversa'].includes(l.status||'Novo'))return null;const d=pd(l.data),t=today();if(add(d,3)<=t)return{k:'p-bad',t:'Follow-up 3 dias vencido'};if(add(d,1)<=t)return{k:'p-warn',t:'Follow-up 24 h vencido'};return null}
+function alertas(){
+  const t=today(),a=[];
+  P.forEach(p=>{const d=dataP(p),s=stP(p);
+    if(d<t&&!doneP(p))a.push(['p-bad',p,'Atrasada: era '+br(d)]);
+    else if(!isC(p)&&d>=t&&d<=add(t,3)&&!['Aprovado','Agendado','Postado'].includes(s))a.push(['p-warn',p,'Sai '+br(d)+' e ainda não foi aprovada']);
+    if(d>=t&&d<=add(t,7)&&!doneP(p)){const f=p.dep.filter(n=>CONF[n-1][2]&&!confOk(n));if(f.length)a.push(['p-warn',p,'Depende da confirmação nº '+f.join(', ')]);}
+  });
+  return a;
+}
+
+/* ---------- Componentes ---------- */
+const pill=(t,k='')=>`<span class="pill ${k}">${esc(t)}</span>`;
+const stPill=s=>pill(s,s==='Postado'||s==='Coberta'||s==='Confirmado'||s==='Fechado'?'p-ok':s==='Aprovado'||s==='Agendado'||s==='Orçamento'?'p-ok':s==='A fazer'||s==='Pendente'||s==='Frio'?'':'p-warn');
+const sel=(id,opts,v,attrs='')=>`<select id="${id}" ${attrs}>${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+const copyBtn=txt=>`<button data-copy="${esc(txt)}">Copiar</button>`;
+const empty=(h,p)=>`<div class="empty"><h3>${h}</h3><p class="muted">${p}</p></div>`;
+
+/* ---------- Telas ---------- */
+const V={};
+V.painel=()=>{
+  const L=leadsArr(),feed=P.filter(p=>!isC(p)),post=feed.filter(doneP).length;
+  const trava=CONF.filter(c=>c[2]&&!confOk(c[0])).length,fu=L.filter(fup).length;
+  const wpp=L.filter(l=>l.wpp==='Sim').length,orc=L.filter(l=>l.orc==='Sim').length;
+  const t=today(),prox=P.filter(p=>dataP(p)>=t&&!doneP(p)).slice(0,6),al=alertas();
+  const byPal=PAL.map(k=>[k,L.filter(l=>l.palavra===k).length]),byP=P.map(p=>[p.c,convP(p.c)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const mx=Math.max(1,...byPal.map(x=>x[1]),...byP.map(x=>x[1]));
+  const bars=a=>a.length?a.map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></div>`).join(''):'<p class="muted">Ainda sem conversas registradas.</p>';
+  return `<div class="head"><div><h2>${L.length?L.length+(L.length===1?' conversa iniciada':' conversas iniciadas')+' no mês':'O mês começa em '+br(inicio())}</h2><p>Métrica principal: conversa iniciada e orçamento confirmado pela Donna. Seguidor é meio.</p></div>
+  <div style="width:220px"><label for="ini">Início do plano (segunda)</label><input type="date" id="ini" value="${esc(S.config.geral?.inicio||'2027-01-04')}"></div></div>
+  <div class="kpis"><div class="kpi main"><b>${L.length}</b><span>Conversas iniciadas</span></div><div class="kpi"><b>${wpp}</b><span>Foram para o WhatsApp</span></div><div class="kpi"><b>${orc}</b><span>Orçamentos (Donna confirmou)</span></div><div class="kpi"><b>${post}/${feed.length}</b><span>Publicações no feed</span></div><div class="kpi"><b>${trava}</b><span>Confirmações que travam</span></div><div class="kpi"><b>${fu}</b><span>Follow-ups vencidos</span></div></div>
+  <div class="grid2"><div class="box"><h3>Precisa de atenção</h3><div class="list">${al.length?al.map(([k,p,m])=>`<a class="row" href="#peca-${p.c.toLowerCase()}"><span class="code">${p.c}</span><span class="grow">${esc(p.t)}</span>${pill(m,k)}</a>`).join(''):'<p class="muted">Nada atrasado nem pendente para os próximos dias.</p>'}</div></div>
+  <div class="box"><h3>Próximas publicações</h3><div class="list">${prox.length?prox.map(p=>`<a class="row" href="#peca-${p.c.toLowerCase()}"><span class="code">${p.c}</span><span class="grow">${esc(p.t)}<br><span class="muted">${brl(dataP(p))} · ${p.h} · ${p.f}</span></span>${stPill(stP(p))}</a>`).join(''):'<p class="muted">Todas as peças do mês já foram feitas.</p>'}</div></div>
+  <div class="box"><h3>Conversas por palavra</h3>${bars(byPal.filter(x=>x[1]))}</div>
+  <div class="box"><h3>Peças que mais geraram conversa</h3>${bars(byP)}</div></div>
+  <div class="gap"></div><div class="box"><div class="head" style="margin:0"><h3>Relatório do mês para a Donna</h3>${copyBtn(relatorio())}</div><div class="script">${esc(relatorio())}</div></div>`;
+};
+function relatorio(){
+  const L=leadsArr(),feed=P.filter(p=>!isC(p)),c=k=>L.filter(l=>l.palavra===k).length;
+  const best=P.map(p=>[p,convP(p.c)]).sort((a,b)=>b[1]-a[1])[0];
+  const pend=CONF.filter(x=>x[2]&&!confOk(x[0])).map(x=>x[1]);
+  return `RELATÓRIO DO MÊS · Donna Cerimonial · início ${br(inicio())}
+
+1. CONVERSAS
+Conversas iniciadas: ${L.length} (foram para o WhatsApp: ${L.filter(l=>l.wpp==='Sim').length})
+Orçamentos enviados (confirmados pela Donna): ${L.filter(l=>l.orc==='Sim').length}
+Casamento: ${L.filter(l=>l.tipo==='Casamento').length} · 15 anos: ${L.filter(l=>l.tipo==='15 anos').length}
+
+2. DE ONDE VIERAM
+Peça que mais gerou conversa: ${best&&best[1]?best[0].c+' · '+best[0].t+' ('+best[1]+')':'ainda sem dados'}
+Palavra: DATA ${c('DATA')} · CHECKLIST ${c('CHECKLIST')} · preço ${c('Preço')}
+
+3. ALCANCE E CONFIANÇA (preencher pelos Insights)
+Alcance de não seguidores: __
+Melhor Reel em retenção: __
+Mais salvo ou compartilhado: __
+
+4. EXECUÇÃO
+Publicações no feed: ${feed.filter(doneP).length} de ${feed.length}
+Coberturas feitas: ${P.filter(isC).filter(doneP).length} de 4
+
+5. PRECISO DA DONNA
+${pend.length?pend.map(x=>'· '+x).join('\n'):'Nada pendente que trave publicação.'}`;
+}
+V.calendario=()=>{
+  const t=fd(today());let h='<div class="head"><div><h2>Calendário do mês</h2><p>Datas calculadas a partir do início do plano. Toque numa peça para abrir.</p></div></div>';
+  for(let w=0;w<5;w++){const ps=P.filter(p=>Math.floor(p.o/7)===w);if(!ps.length)continue;
+    h+=`<section class="week"><h3>${w<4?'Semana '+(w+1):'Início do mês seguinte'}</h3><div class="days">`;
+    for(let d=0;d<7;d++){const day=add(inicio(),w*7+d),it=ps.filter(p=>p.o%7===d);
+      h+=`<div class="day ${fd(day)===t?'today':''}"><small>${DIAS[d]} ${br(day)}</small>${it.map(p=>`<a class="card ${dataP(p)<today()&&!doneP(p)?'late':''}" href="#peca-${p.c.toLowerCase()}"><b><span class="code">${p.c}</span> ${p.h}</b>${esc(p.t)}<br>${stPill(stP(p))}</a>`).join('')}</div>`}
+    h+='</div></section>'}
+  return h;
+};
+V.pecas=()=>{
+  const f=V.pecas.f||'Todas',fs=['Todas','Reel','Carrossel','Estático','Cobertura','Pendentes'];
+  const list=P.filter(p=>f==='Todas'||(f==='Pendentes'?!doneP(p):p.f===f));
+  return `<div class="head"><div><h2>Peças do mês</h2><p>5 Reels de criação, 5 posts principais, 4 coberturas e o reaproveitamento de cada uma.</p></div></div>
+  <div class="filters">${fs.map(x=>`<button data-pf="${x}" class="${x===f?'on':''}">${x}</button>`).join('')}</div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Peça</th><th>Tema</th><th>Data</th><th>Status</th><th>Travas</th><th>Conversas</th></tr></thead><tbody>
+  ${list.map(p=>`<tr><td><a href="#peca-${p.c.toLowerCase()}" class="code" style="text-decoration:none">${p.c}</a></td><td><a href="#peca-${p.c.toLowerCase()}">${esc(p.t)}</a><br><span class="muted">${p.f} · ${p.fu} · ${esc(p.cta)}</span></td><td>${brl(dataP(p))} ${p.h}</td><td>${stPill(stP(p))}</td><td>${isC(p)?'':travasP(p)+'/'+TRAVAS.length}</td><td>${convP(p.c)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+};
+V.peca=code=>{
+  const p=P.find(x=>x.c.toLowerCase()===code);if(!p)return empty('Peça não encontrada','Volte para a lista de peças.');
+  const d=st('pecas',p.c),s=d.status||'A fazer',steps=isC(p)?STC:ST,si=steps.indexOf(s),leg=legP(p),ck=checkLeg(leg),tv=d.travas||{};
+  const deps=p.dep.map(n=>`<a class="row" href="#confirmacoes"><span class="code">nº ${n}</span><span class="grow">${esc(CONF[n-1][1])}</span>${stPill(S.conf[n]?.status||'Pendente')}</a>`).join('');
+  return `<p><a href="#pecas">← Todas as peças</a></p><div class="head"><div><h2><span class="code" style="font-size:.6em;vertical-align:middle">${p.c}</span> ${esc(p.t)}</h2><p>${brl(dataP(p))} · ${p.h} · ${p.f} · funil ${p.fu} · pilar ${p.pi} · CTA: ${esc(p.cta)}</p></div><div>${pill(convP(p.c)+(convP(p.c)===1?' conversa gerada':' conversas geradas'),'p-ok')}</div></div>
+  <div class="box"><h3>Status</h3><div class="steps">${steps.map((x,i)=>`<button data-st="${esc(x)}" class="${i===si?'on':i<si?'done':''}">${esc(x)}</button>`).join('')}</div>
+  ${isC(p)?'':`<p class="muted">Só vai ao ar depois de "Aprovado". ${d.aprovadoEm?'Aprovado em '+esc(d.aprovadoEm)+'.':''}</p>`}</div>
+  <div class="gap"></div><div class="grid2"><div class="box"><h3>${isC(p)?'Protocolo':'Roteiro'}</h3>${p.cap?`<p><b>Capa:</b> ${esc(p.cap)}</p>`:''}<div class="list">${p.r.map(x=>`<div class="row">${esc(x)}</div>`).join('')}</div></div>
+  <div class="box"><h3>Depende de</h3><div class="list">${deps||'<p class="muted">Nada.</p>'}</div>
+  ${isC(p)?'':`<h3 style="margin-top:20px">Travas antes de postar</h3>${TRAVAS.map((x,i)=>`<label class="chk"><input type="checkbox" data-tv="${i}" ${tv[i]?'checked':''}><span>${esc(x)}</span></label>`).join('')}`}</div></div>
+  ${isC(p)?`<div class="gap"></div><p><a href="#coberturas">Abrir a ficha da ${p.c} em Coberturas →</a></p>`:`<div class="gap"></div><div class="box"><div class="head" style="margin:0 0 8px"><h3>Legenda</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${copyBtn(leg)}${d.leg!=null?'<button id="legreset">Restaurar original</button>':''}</div></div>
+  <p>${ck.e.length?ck.e.map(e=>pill(e,'p-bad')).join(' '):pill('Sem travessão · '+ck.h+' hashtags · pronta','p-ok')}</p>
+  <textarea id="leg" rows="10">${esc(leg)}</textarea><p class="muted">Edite à vontade: a versão editada fica salva e o verificador roda de novo.</p></div>`}
+  <div class="gap"></div><div class="box"><div class="fields"><div><label for="plink">Link do post publicado</label><input id="plink" type="url" placeholder="https://www.instagram.com/..." value="${esc(d.link||'')}"></div></div>
+  <label for="pnota">Anotações (o que a Donna pediu, ajustes, fornecedores marcados)</label><textarea id="pnota">${esc(d.nota||'')}</textarea>
+  ${d.link&&/^https:\/\//.test(d.link)?`<p><a href="${esc(d.link)}">Abrir o post</a></p>`:''}</div>`;
+};
+V.leads=()=>{
+  const f=V.leads.f||'Abertos',L=leadsArr().filter(l=>f==='Todos'||(f==='Abertos'?['Novo','Conversa','Orçamento'].includes(l.status||'Novo'):f==='Follow-up'?fup(l):l.status===f));
+  const n=V.leads.novo;
+  return `<div class="head"><div><h2>Leads</h2><p>Toda conversa com intenção entra aqui na hora. Follow-up em 24 h e em 3 dias.</p></div><button class="pri" id="lnew">+ Novo lead</button></div>
+  ${n?`<div class="box" style="margin-bottom:20px"><h3>Novo lead</h3><form id="lform"><div class="fields">
+  <div><label for="l_nome">@ ou nome</label><input id="l_nome" required></div>
+  <div><label for="l_data">Data do contato</label><input id="l_data" type="date" value="${fd(today())}" required></div>
+  <div><label for="l_peca">Peça de origem</label>${sel('l_peca',['Nenhuma'].concat(P.map(p=>p.c)),'Nenhuma')}</div>
+  <div><label for="l_palavra">Palavra</label>${sel('l_palavra',PAL,'DATA')}</div>
+  <div><label for="l_origem">Origem</label>${sel('l_origem',ORIG,'Reel')}</div>
+  <div><label for="l_tipo">Tipo de evento</label>${sel('l_tipo',['Casamento','15 anos','Outro'],'Casamento')}</div>
+  <div><label for="l_dev">Data do evento</label><input id="l_dev" placeholder="ex.: maio de 2027"></div>
+  <div><label for="l_local">Local</label><input id="l_local"></div>
+  <div><label for="l_conv">Convidados</label><input id="l_conv" inputmode="numeric"></div></div>
+  <div style="display:flex;gap:8px"><button class="pri" type="submit">Salvar lead</button><button type="button" id="lcancel">Cancelar</button></div></form></div>`:''}
+  <div class="filters">${['Abertos','Follow-up','Todos'].concat(LST).map(x=>`<button data-lf="${x}" class="${x===f?'on':''}">${x}</button>`).join('')}</div>
+  ${L.length?`<div class="tbl"><table class="stack"><thead><tr><th>Lead</th><th>Status</th><th>WhatsApp</th><th>Orçamento</th><th>Evento</th><th>Origem</th><th></th></tr></thead><tbody>
+  ${L.map(l=>{const u=fup(l);return `<tr><td><b>${esc(l.nome)}</b><br><span class="muted">${l.data?br(pd(l.data)):''}</span> ${u?pill(u.t,u.k):''}</td>
+  <td>${sel('ls_'+l.id,LST,l.status||'Novo',`data-lid="${l.id}" data-lk="status"`)}</td>
+  <td>${sel('lw_'+l.id,['Não','Sim'],l.wpp||'Não',`data-lid="${l.id}" data-lk="wpp"`)}</td>
+  <td>${sel('lo_'+l.id,['Não','Sim'],l.orc||'Não',`data-lid="${l.id}" data-lk="orc"`)}</td>
+  <td>${esc(l.tipo)}${l.dev?' · '+esc(l.dev):''}${l.local?'<br><span class="muted">'+esc(l.local)+'</span>':''}${l.conv?'<br><span class="muted">'+esc(l.conv)+' convidados</span>':''}</td>
+  <td>${esc(l.peca&&l.peca!=='Nenhuma'?l.peca:'')} ${esc(l.palavra)}<br><span class="muted">${esc(l.origem)}</span></td>
+  <td><button class="del" data-ldel="${l.id}">${V.leads.del===l.id?'Confirmar exclusão':'Excluir'}</button></td></tr>`}).join('')}
+  </tbody></table></div>`:empty(leadsArr().length?'Nenhum lead neste filtro':'Nenhum lead ainda','Quando alguém comentar DATA ou pedir preço, registre aqui com "+ Novo lead".')}`;
+};
+V.confirmacoes=()=>{
+  const ok=CONF.filter(c=>confOk(c[0])).length;
+  return `<div class="head"><div><h2>${ok} de ${CONF.length} confirmadas</h2><p>Os 9 primeiros itens travam publicação. Nada vai ao ar com informação inventada.</p></div></div>
+  <div class="list">${CONF.map(([n,t,tr])=>{const d=S.conf[n]||{},afet=P.filter(p=>p.dep.includes(n)).map(p=>p.c);return `<div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="code">nº ${n}</span><b class="grow" style="flex:1 1 240px">${esc(t)}</b>${tr?pill('Trava publicação','p-bad'):pill('Melhora o plano')}</div>
+  <p class="muted">${afet.length?'Peças: '+afet.join(', '):'Ajuste de perfil e funil'}</p>
+  <div class="fields"><div><label for="cs_${n}">Status</label>${sel('cs_'+n,CST,d.status||'Pendente',`data-cn="${n}" data-ck="status"`)}</div><div style="grid-column:span 2"><label for="cr_${n}">Resposta da Donna</label><input id="cr_${n}" data-cn="${n}" data-ck="resposta" value="${esc(d.resposta||'')}"></div></div></div>`}).join('')}</div>`;
+};
+V.coberturas=()=>{
+  return `<div class="head"><div><h2>Coberturas</h2><p>Antes, durante e depois de cada evento. Cada cobertura vira 1 Reel, 1 carrossel e cortes reserva.</p></div></div>
+  ${['C1','C2','C3','C4'].map(c=>{const d=S.cob[c]||{},k=d.k||{},p=P.find(x=>x.c===c),forn=Object.entries(S.forn).filter(([,f])=>f.cob===c);
+  const grp=(t,arr,pre)=>`<div><h3 style="font-size:18px;margin:12px 0 4px">${t} <span class="muted">${arr.filter((_,i)=>k[pre+i]).length}/${arr.length}</span></h3>${arr.map((x,i)=>`<label class="chk"><input type="checkbox" data-cob="${c}" data-ckey="${pre+i}" ${k[pre+i]?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>`;
+  return `<div class="box" style="margin-bottom:24px"><div class="head" style="margin-bottom:8px"><h3><span class="code">${c}</span> previsão ${brl(dataP(p))}</h3><a href="#peca-${c.toLowerCase()}">Status da cobertura →</a></div>
+  <div class="fields"><div><label for="cd_${c}">Data real</label><input type="date" id="cd_${c}" data-cf="${c}" data-k="data" value="${esc(d.data||'')}"></div><div><label for="cl_${c}">Local</label><input id="cl_${c}" data-cf="${c}" data-k="local" value="${esc(d.local||'')}"></div><div><label for="ct_${c}">Tipo de evento</label>${sel('ct_'+c,['Casamento','15 anos','Outro'],d.tipo||'Casamento',`data-cf="${c}" data-k="tipo"`)}</div><div><label for="cs_${c}">Stories ao vivo (nº)</label><input id="cs_${c}" inputmode="numeric" data-cf="${c}" data-k="stories" value="${esc(d.stories||'')}"></div></div>
+  <div class="grid2">${grp('Antes',COB_ANTES,'a')}${grp('Durante: shot list',COB_SHOT,'s')}${grp('Depois',COB_DEPOIS,'d')}
+  <div><h3 style="font-size:18px;margin:12px 0 4px">Fornecedores para marcar</h3>${forn.length?forn.map(([id,f])=>`<div class="row" style="margin-bottom:6px"><span class="grow"><b>${esc(f.funcao)}</b> ${esc(f.arroba||'sem @ ainda')}</span><label class="chk" style="border:0;padding:0"><input type="checkbox" data-fid="${id}" data-fk="marca" ${f.marca?'checked':''}><span>marcação ok</span></label><label class="chk" style="border:0;padding:0"><input type="checkbox" data-fid="${id}" data-fk="collab" ${f.collab?'checked':''}><span>collab</span></label><button class="del" data-fdel="${id}">Tirar</button></div>`).join(''):'<p class="muted">Nenhum fornecedor ainda.</p>'}
+  <form class="fadd" data-cob="${c}" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:8px">${sel('ff_'+c,FUNC,'Fotografia')}<input id="fa_${c}" placeholder="@ conferido"><button type="submit">Adicionar</button></form></div></div>
+  <label for="co_${c}" style="margin-top:12px">Observações</label><textarea id="co_${c}" data-cf="${c}" data-k="obs">${esc(d.obs||'')}</textarea></div>`}).join('')}`;
+};
+V.rotina=()=>{
+  const w=V.rotina.w||'S1',d=S.rotina[w]||{},k=d.k||{},n=ROT.filter((_,i)=>k[i]).length;
+  return `<div class="head"><div><h2>Rotina da semana</h2><p>${n} de ${ROT.length} feitas na ${w.replace('S','semana ')}. Gravação em bloco na quarta, aprovação da Donna até sábado.</p></div></div>
+  <div class="filters">${['S1','S2','S3','S4'].map(x=>`<button data-rw="${x}" class="${x===w?'on':''}">Semana ${x[1]}</button>`).join('')}</div>
+  <div class="box">${ROT.map(([dia,t],i)=>`<label class="chk"><input type="checkbox" data-rt="${i}" ${k[i]?'checked':''}><span><b>${dia}</b> · ${esc(t)}</span></label>`).join('')}</div>`;
+};
+V.respostas=()=>{
+  const g=[...new Set(SCRIPTS.map(s=>s[0]))];
+  return `<div class="head"><div><h2>Respostas prontas</h2><p>Troque o [nome] antes de enviar. Nunca mande o mesmo texto em sequência nos comentários.</p></div></div>
+  <div class="grid2">${g.map(x=>`<div class="box"><h3>${x}</h3>${SCRIPTS.filter(s=>s[0]===x).map(s=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(s[1])}</b>${copyBtn(s[2])}</div><div class="script">${esc(s[2])}</div></div>`).join('')}</div>`).join('')}</div>`;
+};
+
+/* ---------- Roteamento e eventos ---------- */
+function view(){const h=(location.hash||'#painel').slice(1);return h.startsWith('peca-')?['peca',h.slice(5)]:[V[h]?h:'painel']}
+function render(){
+  const a=document.activeElement;
+  if(a&&a.closest&&a.closest('#main')&&/INPUT|TEXTAREA/.test(a.tagName)&&a.type!=='checkbox'){pending=true;return}
+  pending=false;const[v,arg]=view();
+  $('#main').innerHTML=v==='peca'?V.peca(arg):V[v]();
+  document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+(v==='peca'?'pecas':v)));
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
+window.addEventListener('hashchange',()=>{pending=false;render();window.scrollTo(0,0)});
+const curPeca=()=>{const[v,a]=view();return v==='peca'?P.find(x=>x.c.toLowerCase()===a):null};
+
+$('#main').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.copy!=null){try{await navigator.clipboard.writeText(b.dataset.copy);toast('Copiado!')}catch(x){toast('Não deu para copiar. Selecione o texto e copie.')}return}
+  if(b.dataset.pf){V.pecas.f=b.dataset.pf;render();return}
+  if(b.dataset.lf){V.leads.f=b.dataset.lf;render();return}
+  if(b.dataset.rw){V.rotina.w=b.dataset.rw;render();return}
+  if(b.id==='lnew'){V.leads.novo=true;render();$('#l_nome')?.focus();return}
+  if(b.id==='lcancel'){V.leads.novo=false;render();return}
+  if(b.dataset.ldel){if(V.leads.del===b.dataset.ldel){V.leads.del=null;remove('leads',b.dataset.ldel);toast('Lead excluído.')}else{V.leads.del=b.dataset.ldel;render()}return}
+  if(b.dataset.fdel){remove('forn',b.dataset.fdel);return}
+  const p=curPeca();
+  if(p&&b.dataset.st){const d=st('pecas',p.c);d.status=b.dataset.st;if(d.status==='Aprovado')d.aprovadoEm=br(today());save('pecas',p.c,d);return}
+  if(p&&b.id==='legreset'){const d=st('pecas',p.c);delete d.leg;save('pecas',p.c,d)}
+});
+$('#main').addEventListener('change',e=>{
+  const t=e.target,p=curPeca(),ds=t.dataset;
+  if(t.id==='ini'&&t.value){save('config','geral',{...st('config','geral'),inicio:t.value});return}
+  if(p&&ds.tv!=null){const d=st('pecas',p.c);d.travas={...(d.travas||{}),[ds.tv]:t.checked};save('pecas',p.c,d);return}
+  if(p&&t.id==='leg'){setf('pecas',p.c,'leg',t.value);return}
+  if(p&&t.id==='plink'){setf('pecas',p.c,'link',t.value.trim());return}
+  if(p&&t.id==='pnota'){setf('pecas',p.c,'nota',t.value);return}
+  if(ds.lid){setf('leads',ds.lid,ds.lk,t.value);return}
+  if(ds.cn){const d=st('conf',ds.cn);d[ds.ck]=t.value;if(ds.ck==='status'&&t.value==='Confirmado')d.data=br(today());save('conf',ds.cn,d);return}
+  if(ds.cf){setf('cob',ds.cf,ds.k,t.value);return}
+  if(ds.cob&&ds.ckey){const d=st('cob',ds.cob);d.k={...(d.k||{}),[ds.ckey]:t.checked};save('cob',ds.cob,d);return}
+  if(ds.fid){setf('forn',ds.fid,ds.fk,t.checked);return}
+  if(ds.rt!=null){const w=V.rotina.w||'S1',d=st('rotina',w);d.k={...(d.k||{}),[ds.rt]:t.checked};save('rotina',w,d)}
+});
+$('#main').addEventListener('input',e=>{if(e.target.id==='leg'){const ck=checkLeg(e.target.value),pp=e.target.previousElementSibling;pp.innerHTML=ck.e.length?ck.e.map(x=>pill(x,'p-bad')).join(' '):pill('Sem travessão · '+ck.h+' hashtags · pronta','p-ok')}});
+$('#main').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  if(f.id==='lform'){const v=x=>$('#'+x).value.trim();
+    save('leads',id,{nome:v('l_nome'),data:v('l_data'),peca:v('l_peca'),palavra:v('l_palavra'),origem:v('l_origem'),tipo:v('l_tipo'),dev:v('l_dev'),local:v('l_local'),conv:v('l_conv'),status:'Novo',wpp:'Não',orc:'Não'});
+    V.leads.novo=false;toast('Lead salvo.');render();return}
+  if(f.classList.contains('fadd')){const c=f.dataset.cob;save('forn',id,{cob:c,funcao:$('#ff_'+c).value,arroba:$('#fa_'+c).value.trim(),marca:false,collab:false})}
+});
+
+/* ---------- Início ---------- */
+render();
+const sync=$('#sync');
+function local(){mode='local';lsLoad();ready=true;sync.textContent='Salvo só neste navegador';render()}
+if(!window.claude?.use){local()}else{
+  const tm=setTimeout(()=>{if(!ready)sync.textContent='Os dados ainda não chegaram…'},10000);
+  window.claude.use('db').then(d=>{
+    if(!d){clearTimeout(tm);local();return}
+    db=d;mode='db';const got=new Set();
+    COLS.forEach(c=>db.collection(c).onSnapshot(s=>{
+      S[c]={};s.docs.forEach(x=>{S[c][x.id]={...x.data()}});
+      if(!s.metadata.fromCache&&!ready){got.add(c);if(got.size===COLS.length){ready=true;clearTimeout(tm);sync.textContent='Salvo na nuvem'}}
+      render()
+    },()=>{clearTimeout(tm);sync.textContent='Sem conexão com os dados'}));
+  }).catch(()=>{clearTimeout(tm);local()});
+}
+}
+</script>
+</body>
+</html>

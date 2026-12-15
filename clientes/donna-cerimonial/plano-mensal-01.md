@@ -650,6 +650,8 @@ Quer a sua data aqui? Comenta DATA que a gente te chama no direct.
 
 ## 7. Stories diários
 
+> Atualizado: o planejamento detalhado, dia a dia nas 4 semanas, está em `planejamento-stories.md` e na aba Stories do sistema. A tabela abaixo fica como resumo.
+
 Média de 4 a 7 stories por dia. Link de WhatsApp não vai em todo story: só no fim da sequência de venda e no destaque "Sua data". Story de venda só depois de dica, bastidor ou prova.
 
 | Dia | Estrutura | Figurinha | Objetivo |

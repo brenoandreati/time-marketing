@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donna Cerimonial · sistema do mês</title>
-<meta name="claude:search" content="Sistema de gestão de conteúdo de Instagram para um cerimonial de casamento e 15 anos: calendário de publicações, roteiros e legendas com verificador, leads com follow-up, confirmações pendentes, coberturas de eventos, rotina semanal e respostas prontas. Visual em preto e dourado, com painel de números do mês e relatório para copiar. Parece um painel de agência ou um gerenciador editorial.">
+<meta name="claude:search" content="Sistema de gestão de conteúdo de Instagram para um cerimonial de casamento e 15 anos: calendário de publicações, roteiros e legendas com verificador, estúdio que gera as artes de carrossel, post e story em PNG no modelo da marca, planejamento de stories dia a dia com checklist, leads com follow-up, confirmações, coberturas, rotina, respostas prontas e a identidade visual documentada. Visual em preto e dourado com assinatura em letra cursiva.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +114,36 @@ td select{min-width:120px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;display:none;z-index:9;max-width:90vw}
 .gap{height:20px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--gold);color:var(--accink);font-weight:700;text-decoration:none}
+a.btn:hover{filter:brightness(1.08)}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:24px;align-items:start}
+@media(max-width:900px){.studio{grid-template-columns:1fr}}
+@media(min-width:901px){.stage{position:sticky;top:12px}}
+#cv{display:block;margin:0 auto;max-width:100%;max-height:74vh;width:auto;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px}
+.thumbs button{flex:none;width:76px;padding:4px;display:grid;gap:2px;justify-items:center;font-size:13px;min-height:0}
+.thumbs button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.thumbs canvas{width:100%;height:auto;border-radius:3px}
+.thumbs .addsl{width:auto;padding:4px 12px}
+.ed label{margin-top:14px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+button:disabled{opacity:.45;cursor:default}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:16px;align-items:start}
+.tpls figure{margin:0}.tpls canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.tpls figcaption{font-size:14px;margin-top:8px}
+a.pv{display:grid;gap:6px;text-decoration:none;font-size:15px;line-height:1.3;align-content:start}
+a.pv canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+a.pv:hover canvas{box-shadow:0 0 0 2px var(--acc)}
+.sw{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sw i{height:52px;border-radius:10px;border:1px solid var(--line)}
+.spec{padding:10px 0;border-bottom:1px solid var(--line)}.spec p{margin:6px 0 0}
+.idbrand .wm{font-size:72px}.idbrand .sub{font-size:20px}.idbrand .orn{width:200px;height:18px}
+.olist{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.sday{background:var(--blush);border-radius:12px;margin-bottom:8px}
+.sday.today{outline:2px solid var(--acc)}
+.sday summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;cursor:pointer;min-height:48px}
+.sday summary .grow{flex:1 1 180px}
+.sbody{padding:0 14px 14px}
 @media(prefers-reduced-motion:no-preference){.row,.card,button{transition:border-color .15s,background .15s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -125,7 +155,7 @@ td select{min-width:120px}
     <span id="sync">Carregando…</span>
   </div>
   <nav id="nav">
-    <a href="#painel">Painel</a><a href="#calendario">Calendário</a><a href="#pecas">Peças</a><a href="#leads">Leads</a><a href="#confirmacoes">Confirmações</a><a href="#coberturas">Coberturas</a><a href="#rotina">Rotina</a><a href="#respostas">Respostas</a>
+    <a href="#painel">Painel</a><a href="#calendario">Calendário</a><a href="#pecas">Peças</a><a href="#estudio">Estúdio</a><a href="#stories">Stories</a><a href="#leads">Leads</a><a href="#confirmacoes">Confirmações</a><a href="#coberturas">Coberturas</a><a href="#rotina">Rotina</a><a href="#respostas">Respostas</a><a href="#identidade">Identidade</a>
   </nav>
 </header>
 <main id="main"><div class="loading">Carregando o sistema<i></i></div></main>
@@ -372,12 +402,16 @@ Com isso a [nome] te responde no WhatsApp.`],
 ['Comentário','Crítica',`Oi, [nome]. Obrigada por falar com a gente. Te chamei no direct pra entender melhor e resolver.`],
 ['Collab','Convite ao fornecedor',`Oi, [nome]! Aqui é o Breno, da equipe da Donna Cerimonial. Fizemos um Reel do [evento] em [data] e seu trabalho aparece nele.
 Podemos te convidar como colaborador do post? Ele sai nos dois perfis. Se preferir, só marcamos você. Te mando o vídeo antes para aprovar.`],
+['Stories','Votou que já tem data',`Oi, [nome]. Vi que você já tem data. Me manda tipo de evento, data, local e número de convidados que eu checo o caminho certo para você.`],
+['Stories','Mandou DATA',`Oi, [nome]. Para checar sua data, me manda tipo de evento, data, local e número de convidados. Com isso eu te passo para o WhatsApp já com tudo organizado.`],
+['Stories','Perguntou preço',`Consigo te passar certinho depois de saber tipo de evento, data, local e convidados, porque o orçamento muda com isso. Me manda essas informações que eu já te encaminho.`],
+['Stories','Só elogiou (orientação)',`Agradecer, perguntar se está planejando casamento ou 15 anos e parar se a pessoa não quiser conversa.`],
 ['Links','WhatsApp da bio',wlink('bio')],
 ['Links','WhatsApp dos stories',wlink('story')],
 ['Links','WhatsApp do direct',wlink('direct')]];
 
 /* ---------- Estado e armazenamento ---------- */
-const COLS=['pecas','conf','cob','forn','leads','rotina','config'];
+const COLS=['pecas','conf','cob','forn','leads','rotina','config','stories'];
 const S={};COLS.forEach(c=>S[c]={});
 let db=null,mode='loading',ready=false,pending=false;
 const $=s=>document.querySelector(s);
@@ -454,7 +488,7 @@ V.painel=()=>{
   return `<div class="head"><div><h2>${L.length?L.length+(L.length===1?' conversa iniciada':' conversas iniciadas')+' no mês':'O mês começa em '+br(inicio())}</h2><p>Métrica principal: conversa iniciada e orçamento confirmado pela Donna. Seguidor é meio.</p></div>
   <div style="width:220px"><label for="ini">Início do plano: ${esc(brl(inicio()))}</label><input type="date" id="ini" value="${esc(S.config.geral?.inicio||'2026-12-15')}"></div></div>
   <div class="over"><section class="funil" aria-label="Funil do mês"><h3>Do Instagram ao orçamento</h3>${[['Conversas iniciadas',L.length],['Foram para o WhatsApp',wpp],['Orçamentos que a Donna confirmou',orc]].map(([t,n],i)=>`<div class="fstep"><b>${n}</b><span>${t}</span><div class="track"><i style="width:${L.length?n/L.length*100:0}%"></i></div>${i?`<small>${L.length?Math.round(n/L.length*100)+'% das conversas':'sem conversas ainda'}</small>`:''}</div>`).join('')}</section>
-  <div class="exec"><div class="erow"><span>Publicações no feed</span><b>${post}/${feed.length}</b><div class="track"><i style="width:${post/feed.length*100}%"></i></div></div><a class="erow ${trava?'bad':''}" href="#confirmacoes"><span>Confirmações que travam publicação</span><b>${trava}</b></a><a class="erow ${fu?'warn':''}" href="#leads"><span>Follow-ups vencidos</span><b>${fu}</b></a></div></div>
+  <div class="exec"><div class="erow"><span>Publicações no feed</span><b>${post}/${feed.length}</b><div class="track"><i style="width:${post/feed.length*100}%"></i></div></div><a class="erow ${trava?'bad':''}" href="#confirmacoes"><span>Confirmações que travam publicação</span><b>${trava}</b></a><a class="erow ${fu?'warn':''}" href="#leads"><span>Follow-ups vencidos</span><b>${fu}</b></a>${t>=inicio()&&t<=fimStories()?(([a,b])=>`<a class="erow" href="#stories"><span>Stories de hoje: ${esc(storyDia(t).T.t)}</span><b>${a}/${b}</b><div class="track"><i style="width:${a/b*100}%"></i></div></a>`)(storyFeito(t)):''}</div></div>
   <div class="grid2"><div class="box"><h3>Precisa de atenção</h3><div class="list">${trava?`<a class="row" href="#confirmacoes"><span class="code">!</span><span class="grow">${trava} ${trava===1?'confirmação trava':'confirmações travam'} publicação. Peça as respostas à Donna.</span>${pill('Confirmações','p-bad')}</a>`:''}${al.length?al.map(([k,p,m])=>`<a class="row" href="#peca-${p.c.toLowerCase()}"><span class="code">${p.c}</span><span class="grow">${esc(p.t)}</span>${pill(m,k)}</a>`).join(''):(trava?'':'<p class="muted">Nada atrasado nem pendente para os próximos dias.</p>')}</div></div>
   <div class="box"><h3>Próximas publicações</h3><div class="list">${prox.length?prox.map(p=>`<a class="row" href="#peca-${p.c.toLowerCase()}"><span class="code">${p.c}</span><span class="grow">${esc(p.t)}<br><span class="muted">${brl(dataP(p))} · ${p.h} · ${p.f}</span></span>${stPill(stP(p))}</a>`).join(''):'<p class="muted">Todas as peças do mês já foram feitas.</p>'}</div></div>
   <div class="box"><h3>Conversas por palavra</h3>${bars(byPal.filter(x=>x[1]))}</div>
@@ -514,7 +548,7 @@ V.peca=code=>{
   return `<p><a class="back" href="#pecas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Todas as peças</a></p><div class="head"><div><h2><span class="code" style="font-size:.6em;vertical-align:middle">${p.c}</span> ${esc(p.t)}</h2><p>${brl(dataP(p))} · ${p.h} · ${p.f} · funil ${p.fu} · pilar ${p.pi} · CTA: ${esc(p.cta)}</p></div><div>${pill(convP(p.c)+(convP(p.c)===1?' conversa gerada':' conversas geradas'),convP(p.c)?'p-ok':'')}</div></div>
   <div class="box"><h3>Status</h3><div class="steps">${steps.map((x,i)=>`<button data-st="${esc(x)}" class="${i===si?'on':i<si?'done':''}">${esc(x)}</button>`).join('')}</div>
   ${isC(p)?'':`<p class="muted">Só vai ao ar depois de "Aprovado". ${d.aprovadoEm?'Aprovado em '+esc(d.aprovadoEm)+'.':''}</p>`}</div>
-  <div class="gap"></div><div class="grid2"><div class="box"><h3>${isC(p)?'Protocolo':'Roteiro'}</h3>${p.cap?`<p><b>Capa:</b> ${esc(p.cap)}</p>`:''}<div class="list">${p.r.map(x=>`<div class="row">${esc(x)}</div>`).join('')}</div></div>
+  <div class="gap"></div><div class="grid2"><div class="box"><h3>${isC(p)?'Protocolo':'Roteiro'}</h3>${p.cap?`<p><b>Capa:</b> ${esc(p.cap)}</p>`:''}<div class="list">${p.r.map(x=>`<div class="row">${esc(x)}</div>`).join('')}</div>${isC(p)?'':`<p style="margin:14px 0 0"><a class="btn" href="#estudio-${p.c.toLowerCase()}">${p.f==='Reel'?'Criar a capa do Reel':'Criar a arte'} no Estúdio →</a></p>`}</div>
   <div class="box"><h3>Depende de</h3><div class="list">${deps||'<p class="muted">Nada.</p>'}</div>
   ${isC(p)?'':`<h3 style="margin-top:20px">Travas antes de postar</h3>${TRAVAS.map((x,i)=>`<label class="chk"><input type="checkbox" data-tv="${i}" ${tv[i]?'checked':''}><span>${esc(x)}</span></label>`).join('')}`}</div></div>
   ${isC(p)?`<div class="gap"></div><p><a href="#coberturas">Abrir a ficha da ${p.c} em Coberturas →</a></p>`:`<div class="gap"></div><div class="box"><div class="head" style="margin:0 0 8px"><h3>Legenda</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${copyBtn(leg)}${d.leg!=null?'<button id="legreset">Restaurar original</button>':''}</div></div>
@@ -580,14 +614,230 @@ V.respostas=()=>{
   <div class="grid2">${g.map(x=>`<div class="box"><h3>${x}</h3>${SCRIPTS.filter(s=>s[0]===x).map(s=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(s[1])}</b>${copyBtn(s[2])}</div><div class="script">${esc(s[2])}</div></div>`).join('')}</div>`).join('')}</div>`;
 };
 
+/* ---------- Design system Donna (usado pela interface e pelas artes) ---------- */
+const DS={fundo:'#0c0b09',creme:'#f4ead6',areia:'#b8a888',linha:'#3a3122',ouro:'#d4af5a',ouroC:'#f6dc8e',ouroE:'#9c7428',arroba:'@donnacerimonial.eventos'};
+const CORES=[['Preto','#000000','Fundo das artes e do cabeçalho'],['Carvão','#12100C','Caixas e cartões da interface'],['Ouro claro','#F6DC8E','Topo do degradê dourado'],['Ouro','#D4AF5A','Destaques, botões, ornamento, sobretítulo'],['Ouro velho','#9C7428','Base do degradê dourado'],['Creme','#F4EAD6','Texto sobre preto'],['Areia','#B8A888','Texto de apoio e numeração']];
+const ORN=['M4 7h46M100 7h46','M50 7c5-6 12-6 16 0M100 7c-5-6-12-6-16 0M50 7c5 6 12 6 16 0M100 7c-5 6-12 6-16 0','M66 7c3-3 6-3 9 0c3-3 6-3 9 0'];
+const FMT={feed:[1080,1350,'Feed 4:5 (1080 × 1350)'],story:[1080,1920,'Story e capa de Reel 9:16 (1080 × 1920)']};
+const TPL={capa:'Capa',texto:'Texto',lista:'Lista',foto:'Foto e texto',cta:'Chamada final'};
+const TPLD={capa:'Abre a peça. Com foto, o texto desce e ganha película preta.',texto:'Uma ideia ou um passo por slide.',lista:'Itens um por linha, com marcador dourado.',foto:'Foto real em cima, legenda curta embaixo.',cta:'Último slide: uma chamada só, com o @.'};
+const AMOSTRA={capa:{tpl:'capa',kicker:'Guia da noiva',titulo:'Ficou noiva? Começa por aqui',texto:'Os 5 primeiros passos, na ordem certa.'},texto:{tpl:'texto',kicker:'Passo 2',titulo:'Orçamento e prioridades',texto:'As 3 coisas que mais importam para vocês.'},lista:{tpl:'lista',kicker:'Orçamento',titulo:'Manda isso primeiro',texto:'Tipo de evento\nData ou mês\nLocal\nConvidados'},foto:{tpl:'foto',kicker:'Bastidor',titulo:'Salão pronto',texto:''},cta:{tpl:'cta',kicker:'',titulo:'Comenta DATA',texto:'A gente te chama no direct.'}};
+const REGRAS_VIS=['Foto real, de evento autorizado. Nada de banco de imagem nem rosto de cliente sem autorização.','Dourado sobre preto. Em cima de foto, só com a película escura do modelo Capa.','Um título curto por slide. Texto de apoio em até 3 linhas.','Um CTA por peça, no último slide.','Sem neon, glitch, brilho exagerado ou fonte nova fora das três da marca.','Nenhum preço, pacote, vaga, data ou número sem confirmação da Donna. Campo [entre colchetes] avisa e não deve ir ao ar.','Story: topo e base ficam livres porque a interface do Instagram cobre. Os modelos já respeitam essa margem.','Sem travessão nem dois hífens no texto da arte, igual à legenda.'];
+
+/* Slides iniciais de cada peça, tirados do roteiro do plano */
+const SL={
+P1:[['capa','Guia da noiva','Ficou noiva? Começa por aqui','Os 5 primeiros passos, na ordem certa.'],['texto','Passo 1','Data e número de convidados',''],['texto','Passo 2','Orçamento e prioridades','As 3 coisas que mais importam para vocês.'],['texto','Passo 3','Espaço e cerimonial',''],['texto','Passo 4','Fornecedores principais','Pergunte o horário de montagem.'],['texto','Passo 5','Roteiro do dia com horário',''],['cta','','Salva para revisar com seu noivo','']],
+P2:[['capa','Agenda Donna','Sua data está livre?','Manda tipo de evento, data, local e convidados no WhatsApp.']],
+CC1:[['capa','Bastidor','Do salão vazio ao brinde',''],['foto','','Montagem',''],['foto','','O detalhe sendo ajustado',''],['foto','','Salão pronto',''],['foto','','O momento',''],['foto','','A família',''],['cta','','Manda para quem vai casar','']],
+CC2:[['capa','','5 momentos que ninguém esquece',''],['foto','1','Entrada',''],['foto','2','Cerimônia ou homenagem',''],['foto','3','Valsa',''],['foto','4','Brinde',''],['foto','5','Pista',''],['cta','','Marca quem vai viver isso em breve','']],
+P3:[['capa','Orçamento de cerimonial','Manda isso primeiro','Quer orçamento? Comece pela mensagem certa.'],['texto','1','Tipo de evento','Casamento ou 15 anos.'],['texto','2','Data ou mês desejado',''],['texto','3','Local',''],['texto','4','Número de convidados','Pode ser estimativa.'],['texto','5','O que já fechou e o que falta',''],['cta','','Comenta DATA','A gente te chama no direct.']],
+CC3:[['capa','','Antes e depois',''],['foto','Antes','Espaço vazio',''],['foto','Depois','Espaço pronto',''],['foto','Antes','Mesa vazia',''],['foto','Depois','Mesa posta',''],['foto','Antes','Pista apagada',''],['foto','Depois','Pista cheia',''],['cta','','Salva','Para lembrar que todo detalhe tem um roteiro.']],
+P4:[['capa','','Cerimonial do dia ou assessoria completa?','Qual faz sentido para você.'],['texto','','Coordenador do espaço não é seu cerimonial',''],['lista','Formato 1','Cerimonial do dia','[CONFIRMAR COM A DONNA: o que inclui]'],['lista','Formato 2','Assessoria completa','[CONFIRMAR COM A DONNA: o que inclui]'],['texto','','Quando cada um faz mais sentido','[CONFIRMAR COM A DONNA]'],['cta','','Ficou na dúvida?','Comenta DATA.']],
+P5:[['capa','Baile do Donna','Quem você levaria no próximo baile?','']],
+CC4:[['capa','','Um mês do bastidor ao brinde',''],['foto','','Emoção',''],['foto','','Bastidor',''],['foto','','Salão pronto',''],['foto','','Depoimento autorizado',''],['foto','','Equipe',''],['cta','','Sua data pode ser a próxima','Comenta DATA.']]};
+
+/* ---------- Planejamento de stories (planejamento-stories.md) ---------- */
+const COB1=['Chegada e montagem. Texto: "Hoje tem festa na Donna."','Salão vazio. Enquete: "Casamento ou 15 anos?" sem revelar dado que a cliente não autorizou.','Detalhe de mesa, bolo ou entrada, só com autorização.','Equipe alinhando roteiro, sem mostrar nome de cliente.','Salão pronto em vídeo lento.','Entrada ou valsa, se autorizado.','Reação da família, se autorizado.','Pista, brinde ou encerramento leve.','Agradecimento a fornecedores marcados com @ conferido, só com autorização e acordo claro.','No fim: "Quer viver seu dia assim? Amanhã eu conto como checar data."'];
+const COBO='Emoção, prova e banco de conteúdo.',COBCTA='Nenhum durante a festa. No fim, convite leve.';
+const SW=[
+[{t:'Bastidor que a cliente não vê',o:'Mostrar valor do cerimonial sem vender direto.',cta:'DATA no direct',s:['Vídeo da equipe conferindo roteiro. Texto: "O QUE A NOIVA NÃO VÊ NO DIA".','Foto ou vídeo de detalhe sendo ajustado. Enquete: "Você sabia que a gente confere isso?" Opções: "Sabia" e "Nem imaginava".','Rosto da equipe falando em até 15 s: "Enquanto a cliente se arruma, a gente alinha fornecedor, horário e entrada."','Salão pronto ou entrada autorizada. Texto: "Ela só vê a festa pronta."','Convite: "Quer checar sua data? Manda DATA no direct."']},
+ {t:'Dica com quiz',o:'Salvar, responder e educar.',cta:'Enquete e DATA',s:['Texto: "QUIZ RÁPIDO DE CASAMENTO".','Pergunta com figurinha de quiz: "O que fechar primeiro?" Opções: "Espaço e cerimonial" e "Decoração". Resposta certa com explicação curta, sem prometer regra única para todo caso.','Dica em vídeo falado: orçamento e lista antes de fechar fornecedor.','Enquete: "Você já tem data?" Opções: "Já tenho" e "Ainda não".','Para quem já tem data: "Manda DATA no direct que a gente checa com você."']},
+ {t:'Caixinha de dúvidas',o:'Gerar pergunta real e apoiar o carrossel do feed.',cta:'Caixinha e DATA',s:['Rosto da equipe: "Hoje eu respondo dúvida de casamento e 15 anos."','Caixinha: "Qual sua maior dúvida para fechar cerimonial?"','Compartilhar o carrossel do feed com texto: "Ficou noiva? Começa por aqui."','Responder 3 dúvidas em vídeo curto, sem inventar preço nem agenda.','Fechamento: "Sua dúvida é sobre data? Manda DATA no direct."']},
+ {t:'Prova e equipe',o:'Confiança.',cta:'Enquete',s:['Bastidor da equipe trabalhando. Texto com nome e função: "[CAMPO nome], da equipe Donna".','Depoimento real autorizado ou bastidor resolvendo detalhe. Sem autorização, usar só equipe.','Antes e depois autorizado: salão vazio e salão pronto.','Enquete: "Você prefere ver bastidor ou festa pronta?" Opções: "Bastidor" e "Festa pronta".','Convite leve: "Amanhã eu mostro como pedir orçamento do jeito certo."']},
+ {t:'Sequência de venda 1',o:'Conversa no WhatsApp.',cta:'WhatsApp',s:['Problema: "Pedir orçamento sem data, local e convidados atrasa tudo."','Bastidor: equipe com roteiro e lista de fornecedores, sem dado de cliente na tela.','Prova: emoção ou salão pronto autorizado.','Passo a passo na tela: tipo de evento, data, local, convidados.','Convite: "Manda essas 4 informações no WhatsApp pelo link da bio."','Figurinha de link para o WhatsApp, se estiver ativa na conta.']},
+ {t:'Cobertura 1 ao vivo',o:COBO,cta:COBCTA,s:COB1},
+ {t:'Recap emocional',o:'Transformar cobertura em desejo e conversa.',cta:'DATA',s:['Melhor emoção da cobertura autorizada. Texto: "O MOMENTO DE ONTEM".','Antes e depois do salão.','Bastidor da equipe.','Enquete: "Qual momento você quer ver mais?" Opções: "Entrada" e "Bastidor".','Convite: "Sua data é em [CONFIRMAR COM A DONNA: anos que podem ser citados]? Manda DATA no direct." Anos só se a Donna confirmar agenda que pode citar.']}],
+[{t:'Sua data está livre',o:'Captar quem já tem data.',cta:'DATA',s:['Salão pronto autorizado. Texto: "SUA DATA ESTÁ LIVRE?"','Rosto da equipe: "Para checar, eu preciso de tipo de evento, data, local e convidados."','Caixinha: "Qual mês você quer?" Só responder disponibilidade depois de confirmar com a Donna.','Compartilhar post do feed sobre checar data.','Convite: "Manda DATA no direct com essas informações."']},
+ {t:'Erros que encarecem',o:'Educação que salva.',cta:'CHECKLIST, se o arquivo existir. Sem arquivo, enquete.',s:['Texto: "3 ERROS QUE ENCARECEM SUA FESTA".','Erro 1 em vídeo curto: fechar espaço sem perguntar o que está incluído.','Erro 2: contratar fornecedor sem alinhar montagem e horário.','Erro 3: deixar o cerimonial para o final.','Quiz: "Qual desses você quase cometeu?" com opções curtas.','Convite: "Quer a lista do que olhar antes de fechar? Manda CHECKLIST no direct." Só prometer se o arquivo estiver pronto e aprovado.']},
+ {t:'Orçamento certo',o:'Qualificar lead antes do WhatsApp.',cta:'DATA',s:['Pergunta: "Você sabe o que mandar para pedir orçamento certo?"','Lista na tela: tipo de evento, data, local, convidados, o que já fechou.','Compartilhar carrossel do feed.','Caixinha: "O que você já fechou para sua festa?"','Convite: "Manda DATA no direct que eu te passo o passo a passo."']},
+ {t:'Bastidor de fornecedor',o:'Collab e confiança.',cta:'Enquete',s:['Fornecedor chegando ou montando, com autorização.','Equipe alinhando horário e entrada.','Detalhe pronto.','Marcar fornecedor com @ conferido letra por letra.','Enquete: "Você já escolheu seus fornecedores?" Opções: "Já escolhi" e "Ainda não".']},
+ {t:'Sequência de venda 2',o:'WhatsApp com lead qualificado.',cta:'WhatsApp',s:['Problema: "Data boa não espera você decidir tudo."','Prova: agenda e bastidor, sem afirmar vaga que não foi confirmada.','Explicação: checar data não obriga a fechar, só mostra o caminho. Só usar se a Donna confirmar esse fluxo.','Lista do que enviar no WhatsApp: tipo de evento, data, local, convidados.','Convite com link da bio.']},
+ {t:'Cobertura 2 ao vivo',o:COBO,cta:COBCTA,s:['Antes do evento, caixinha: "O que você quer ver dos bastidores hoje?" Responder durante a montagem, sem expor cliente.'].concat(COB1,['Depoimento autorizado de 15 s no fim, só se a cliente topar e estiver tranquila.'])},
+ {t:'Antes e depois',o:'Desejo e compartilhamento.',cta:'Compartilhar com alguém',s:['Salão vazio. Texto: "COMEÇOU ASSIM".','Montagem em cortes rápidos.','Detalhe pronto.','Salão pronto. Texto: "TERMINOU ASSIM".','Emoção autorizada.','Convite: "Manda para quem vai casar ou fazer 15 anos."']}],
+[{t:'Festinha simples',o:'Identificação e comentário.',cta:'Enquete',s:['Rosto da equipe reagindo. Texto: "É SÓ UMA FESTINHA SIMPLES".','Cortes encenados pela equipe de pedidos crescendo, sem imitar cliente real.','Salão pronto autorizado.','Enquete: "Você decide tudo de primeira ou muda de ideia?" Opções: "Decido de primeira" e "Mudo de ideia".','Responder quem votou com leveza no direct, sem vender na primeira mensagem.']},
+ {t:'Tendência: aprova ou não aprova',o:'Opinião fácil.',cta:'Enquete e caixinha',s:['Texto: "TENDÊNCIA DE FESTA: APROVA OU NÃO APROVA?"','Tendência 1 com enquete aprova ou não aprova.','Tendência 2 com enquete.','Tendência 3 com enquete.','Explicação curta: tendência precisa caber no espaço, no horário e no orçamento.','Caixinha: "Qual tendência você quer na sua festa?"']},
+ {t:'O que você acha chique',o:'Comentário e resposta.',cta:'Enquete e DATA',s:['Foto autorizada de mesa posta, entrada ou pista.','Enquete com duas opções por vez, em 3 stories.','Compartilhar post do feed com a pergunta.','Responder as respostas mais legais nos stories, sem mostrar nome se a pessoa não autorizar.','Convite leve: "Quer montar sua festa com esse cuidado? Manda DATA."']},
+ {t:'Depoimento real',o:'Prova social. Sem depoimento autorizado, trocar por bastidor da equipe resolvendo detalhe.',cta:'WhatsApp',s:['Melhor frase real autorizada da cliente, em vídeo ou texto com foto autorizada.','Bastidor da festa dela, se autorizado.','Medo que ela tinha antes, só se ela tiver falado isso.','Equipe agradecendo, sem exagero.','Convite: "Chama no WhatsApp pelo link da bio para checar sua data."']},
+ {t:'Sequência de venda 3',o:'Conversa com quem interagiu na semana.',cta:'DATA (um CTA por sequência; nesta semana, DATA)',s:['Recapitular a dúvida mais repetida da semana, sem nome de quem perguntou.','Resposta em vídeo curto.','Prova autorizada.','Convite: "Se sua dúvida é data ou orçamento, manda DATA no direct."','Link de WhatsApp para quem já tem data, local e convidados.']},
+ {t:'Cobertura 3 ao vivo',o:COBO,cta:COBCTA,s:COB1.concat(['Foco em kit, roteiro na mão e equipe resolvendo, sem mostrar imprevisto de cliente.','Captar material para o Reel do kit de emergência da semana 4.'])},
+ {t:'Recap com pergunta',o:'Conversa para a semana seguinte.',cta:'Caixinha',s:['Melhor momento da cobertura autorizado.','Bastidor da equipe.','Caixinha: "O que você quer ver na Donna esta semana?"','Enquete casamento ou 15 anos.','Convite leve para DATA.']}],
+[{t:'Kit que salva o dia',o:'Bastidor útil e CHECKLIST.',cta:'CHECKLIST ou enquete, conforme arquivo pronto',s:['Kit abrindo. Texto: "KIT QUE SALVA O DIA". Itens reais: [CONFIRMAR COM A DONNA].','Um item por story, com para que serve.','Virada: kit sem roteiro e equipe não resolve.','Compartilhar Reel do feed.','Convite: "Manda CHECKLIST no direct." Só se o arquivo estiver pronto e aprovado.']},
+ {t:'Assessoria ou cerimonial do dia',o:'Esclarecer formato sem inventar o que a Donna vende.',cta:'DATA',s:['Pergunta: "Você sabe a diferença entre assessoria completa e cerimonial do dia?"','Explicação simples de cada formato. Formatos vendidos pela Donna: [CONFIRMAR COM A DONNA].','Coordenador do espaço e cerimonial da cliente, explicação curta.','Quiz: "Qual faz mais sentido para você hoje?"','Convite: "Manda DATA que eu te explico no direct."']},
+ {t:'Dúvidas finais do mês',o:'Responder objeção.',cta:'WhatsApp',s:['Caixinha: "Qual dúvida trava sua decisão?"','Responder 4 dúvidas em vídeo curto.','Compartilhar carrossel do feed.','Prova autorizada.','Convite para WhatsApp com lista do que enviar.']},
+ {t:'Evento próprio e memória',o:'Comunidade, usando a força do Baile dos Anos 80.',cta:'Caixinha e marcação no post',s:['Foto ou vídeo autorizado do Baile do Donna. Texto: "QUEM LEMBRA DESSE DIA?"','Enquete: "Você foi?" Opções: "Eu fui" e "Quero ir na próxima".','Caixinha: "Qual tema você traria para a próxima edição?"','Marcar quem aparece só com autorização.','Convite: "Marca nos comentários do post quem iria com você." Data, ingresso e condição só com [CONFIRMAR COM A DONNA].']},
+ {t:'Sequência de venda 4',o:'Fechar o mês com conversa qualificada.',cta:'WhatsApp',s:['Problema: "Você já tem data e ainda não checou cerimonial?"','Bastidor e prova autorizada.','Passo a passo do que mandar: tipo de evento, data, local, convidados.','Convite direto para WhatsApp.','Agradecimento a quem interagiu no mês, sem prometer vaga.']},
+ {t:'Cobertura 4 ao vivo',o:'Melhor cobertura do mês.',cta:COBCTA,s:COB1.concat(['Depoimento autorizado.','Collab com fornecedor, se autorizado.','Captação para o mês seguinte.','No fim, agradecer cliente e fornecedores só com autorização.'])},
+ {t:'Melhores momentos do mês',o:'Recap e convite.',cta:'DATA',s:['Emoção mais forte do mês autorizada.','Bastidor mais comentado.','Antes e depois mais bonito autorizado.','Equipe agradecendo.','Enquete: "Casamento ou 15 anos no próximo mês?"','Convite: "Quer sua data aqui? Manda DATA no direct."']}]];
+const ESTR=['Bastidor e planejamento da semana. Enquete casamento ou 15 anos.','Dica rápida com quiz certo ou errado.','Caixinha de dúvidas e respostas. Apoio ao post do feed.','Prova social autorizada e bastidor da equipe.','Sequência de venda com problema, bastidor, prova e convite para DATA ou WhatsApp.','Cobertura ao vivo. Se não houver cobertura, bastidor de preparação ou melhores momentos autorizados.','Recap emocional da cobertura, pergunta para a semana e convite leve.'];
+const SREGRAS=['Todo dia tem rosto, bastidor ou emoção. Story só de arte não segura ninguém.','Sequência boa tem começo, meio e convite. Começa com pergunta, emoção ou bastidor. Termina com enquete, caixinha, palavra no direct ou WhatsApp.','Um CTA por sequência. Ou responde a enquete, ou manda DATA, ou chama no WhatsApp.','Venda só depois de valor. Antes do convite, mostra dica, bastidor ou prova real autorizada.','Texto curto na tela, grande e legível, sem travessão. Quem assiste sem som precisa entender.','Legenda automática em vídeo falado e nome da pessoa da equipe quando ela aparecer.','Não expor cliente, criança, imprevisto, atraso ou fornecedor para gerar assunto. Imagem de cliente só com autorização.','Não inventar agenda, preço, pacote, vaga, data livre nem depoimento. Campo aberto fica [CONFIRMAR COM A DONNA].','Responder quem interagiu no mesmo dia. Enquete sem resposta vira conversa perdida.','Salvar nos destaques só o que ajuda a vender: Comece aqui, Casamentos, 15 anos, Bastidores, Depoimentos autorizados, Dúvidas e Agenda.'];
+const SREF=[
+['Ritmo do dia (para testar)',['Manhã, por volta das 9h: abertura do dia, bastidor, enquete ou pergunta.','Tarde, por volta das 13h: dica, prova, bastidor ou resposta de caixinha.','Noite, por volta das 19h: emoção, post do feed, sequência de venda ou convite.','Dia de post no feed: compartilhar nos stories em até 1 hora, com texto de curiosidade e enquete. Não só com setinha.','Quantidade: 5 a 9 stories por dia comum. Em cobertura, 10 a 16 ao longo do evento.']],
+['Banco de material',['Toda cobertura rende banco para a semana: salão vazio, montagem, detalhe, equipe conferindo roteiro, fornecedor chegando, salão pronto, entrada ou valsa, reação da família autorizada, pista ou brinde, encerramento e depoimento de 15 s se a cliente topar.','Toda gravação de Reel de criação rende 3 stories de bastidor no mesmo dia.','Toda pergunta repetida no direct vira story de dúvida na quarta seguinte, sem nome nem print de cliente.']],
+['Destaques para montar',['Comece aqui: como checar data e o que mandar no WhatsApp.','Casamentos: emoção, entrada, salão pronto e depoimento autorizado.','15 anos: valsa, entrada, pista e depoimento autorizado.','Bastidores: equipe, montagem, roteiro e kit.','Depoimentos: só real e autorizado.','Dúvidas: respostas da caixinha que mais se repetem.','Agenda: como checar data, sem afirmar mês livre sem confirmação.']],
+['Métricas dos stories',['Todo dia: visualizações, respostas, toques em enquete e caixinha, saídas da sequência e cliques no link quando houver.','Toda semana: conversas no direct, passagens para WhatsApp, orçamentos confirmados pela Donna e perguntas mais repetidas.','Meta de processo, sem promessa de resultado: stories todo dia, resposta no mesmo dia e pelo menos uma sequência de venda por semana depois de valor e prova.','Se a sequência perde muita gente no segundo story, trocar a abertura por emoção ou pergunta mais simples na semana seguinte.']],
+['Confirmações antes de aplicar',['Rosto da marca e nomes da equipe que podem aparecer; agenda e meses que podem ser citados; pacotes e formatos vendidos; itens reais do kit; checklist em arquivo pronto; datas e locais das 4 coberturas; autorizações de imagem e collab; depoimentos que podem ser usados; evento temático próprio; quem responde orçamento no WhatsApp depois do direct.']]];
+
+function storyDia(d){
+  const i=Math.round((d-seg(inicio()))/864e5),w=Math.floor(i/7),dd=((i%7)+7)%7;
+  const T=w>=0&&w<4?SW[w][dd]:{t:ESTR[dd].split('.')[0],o:'Fora do roteiro de 4 semanas: use a estrutura fixa da semana.',cta:'Um só, escolhido no dia',s:[ESTR[dd]]};
+  const it=T.s.map((x,k)=>[String(k),x]);
+  P.filter(p=>fd(dataP(p))===fd(d)).forEach(p=>it.push(['f'+p.c,isC(p)?`${p.c}: cobertura hoje. Stories ao vivo, 10 a 16 ao longo do evento.`:`Compartilhar ${p.c} (${p.f}) "${p.t}" nos stories em até 1 hora, com texto de curiosidade e enquete.`]));
+  return{T,it,w};
+}
+const storyFeito=d=>{const k=(S.stories[fd(d)]||{}).k||{},{it}=storyDia(d);return[it.filter(([id])=>k[id]).length,it.length]};
+const fimStories=()=>{const l=Math.max(...P.map(p=>+dataP(p)));return new Date(Math.max(l,+add(seg(inicio()),27)))};
+
+/* Slides de story tirados das falas "entre aspas" de cada passo */
+function storyDef(d){
+  const{T}=storyDia(d),sl=[];
+  T.s.forEach(x=>{
+    const li=x.match(/^(Lista[^:]*|Passo a passo[^:]*):\s*(.+)$/);
+    if(li){sl.push({tpl:'lista',kicker:'Para checar sua data',titulo:'O que mandar',texto:li[2].replace(/\.$/,'').split(/,\s*/).map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join('\n')});return}
+    const m=x.match(/(texto|enquete|caixinha|quiz|pergunta|problema|convite|fechamento|no fim|para quem já tem data)[^:"]*:\s*"([^"]+)"/i);if(!m)return;
+    const k=m[1].toLowerCase(),cta=/convite|fechamento|no fim|para quem/.test(k);
+    sl.push({tpl:cta?'cta':k==='texto'||k==='problema'?'capa':'texto',kicker:cta||k==='texto'?'':k==='problema'?'':m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),titulo:m[2].replace(/\.$/,''),texto:''});
+  });
+  if(!sl.length)sl.push({tpl:'capa',kicker:'',titulo:T.t,texto:''});
+  return{fmt:'story',slides:sl};
+}
+function pecaDef(p){return{fmt:p.f==='Reel'?'story':'feed',slides:(SL[p.c]||[['capa','',p.cap||p.t,'']]).map(([tpl,kicker,titulo,texto])=>({tpl,kicker,titulo,texto}))}}
+function refOf(a){
+  if(/^s-\d{4}-\d\d-\d\d$/.test(a)){const id=a.slice(2),d=pd(id);return{col:'stories',id,nome:'Stories de '+DIAS[(d.getDay()+6)%7]+' '+br(d),fix:'story',def:()=>storyDef(d),back:'#stories',arq:'stories-'+id}}
+  const p=P.find(x=>x.c.toLowerCase()===a&&!isC(x));return p?{col:'pecas',id:p.c,p,nome:p.c+' · '+p.t,def:()=>pecaDef(p),back:'#peca-'+a,arq:p.c.toLowerCase()}:null;
+}
+const arteOf=R=>JSON.parse(JSON.stringify((S[R.col][R.id]||{}).arte||R.def()));
+
+/* ---------- Desenho das artes (canvas) ---------- */
+const IMG={},LOCALIMG={},OFF=document.createElement('canvas');
+let DL=null,AS=null;
+function fotoImg(id){
+  if(!id)return null;const src=id.startsWith('local:')?LOCALIMG[id]:'/_blob/'+encodeURIComponent(id);if(!src)return null;
+  let im=IMG[src];if(!im){im=IMG[src]=new Image();im.onload=()=>afterRender();im.src=src}
+  return im.complete&&im.naturalWidth?im:null;
+}
+function wrapL(c,txt,maxW){const out=[];String(txt||'').split('\n').forEach(par=>{let line='';par.split(/\s+/).filter(Boolean).forEach(w=>{const t=line?line+' '+w:w;if(line&&c.measureText(t).width>maxW){out.push(line);line=w}else line=t});out.push(line)});return out}
+function fitL(c,txt,font,maxW,maxL,big,small){for(let s=big;s>=small;s-=4){c.font=font(s);const L=wrapL(c,txt,maxW);if(L.length<=maxL)return{L,s}}c.font=font(small);return{L:wrapL(c,txt,maxW).slice(0,maxL),s:small}}
+function cover(c,im,x,y,w,h){const r=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/r,sh=h/r;c.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,x,y,w,h)}
+const ouro=(c,y,h)=>{const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,DS.ouroC);g.addColorStop(.5,DS.ouro);g.addColorStop(1,DS.ouroE);return g};
+function paint(cv,sl,fmt,i,n){
+  const[W,H]=FMT[fmt]||FMT.feed;cv.width=W;cv.height=H;
+  const c=cv.getContext('2d'),m=96,story=fmt==='story',tpl=TPL[sl.tpl]?sl.tpl:'texto',img=fotoImg(sl.foto),ls=v=>{if('letterSpacing'in c)c.letterSpacing=v};
+  c.textBaseline='top';
+  const rg=c.createRadialGradient(W/2,H*.38,40,W/2,H*.38,H*.85);rg.addColorStop(0,'#211b12');rg.addColorStop(1,'#050403');c.fillStyle=rg;c.fillRect(0,0,W,H);
+  let top=story?250:m+40;const bot=H-(story?330:m),big=tpl==='capa'||tpl==='cta',sigH=big?150:72;
+  if(img&&tpl==='capa'){cover(c,img,0,0,W,H);const g=c.createLinearGradient(0,H*.2,0,H);g.addColorStop(0,'rgba(5,4,3,0)');g.addColorStop(.55,'rgba(5,4,3,.84)');g.addColorStop(1,'rgba(5,4,3,.96)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+  if(tpl==='foto'){const ph=Math.round((bot-top)*.56);
+    if(img)cover(c,img,m,top,W-2*m,ph);else{c.fillStyle='#17130d';c.fillRect(m,top,W-2*m,ph);c.font='500 34px Figtree';c.fillStyle=DS.areia;c.textAlign='center';c.fillText('Foto real e autorizada aqui',W/2,top+ph/2-17)}
+    c.strokeStyle=DS.ouro;c.lineWidth=2;c.strokeRect(m-14,top-14,W-2*m+28,ph+28);top+=ph+70}
+  c.strokeStyle='rgba(212,175,90,.42)';c.lineWidth=2;c.strokeRect(36,36,W-72,H-72);
+  if(n>1){c.font='600 28px Figtree';c.fillStyle=DS.areia;c.textAlign='right';c.fillText(`${i+1}/${n}`,W-64,story?180:60)}
+  const center=tpl==='cta'||(tpl==='capa'&&!img),x=center?W/2:m,mw=W-2*m,ops=[];
+  if(sl.kicker)ops.push({h:32,g:30,d:y=>{c.font='700 30px Figtree';ls('6px');c.fillStyle=DS.ouro;c.fillText(String(sl.kicker).toUpperCase(),x,y);ls('0px')}});
+  if(sl.titulo){const ff=s=>`700 ${s}px "Playfair Display"`,{L,s}=fitL(c,sl.titulo,ff,mw,tpl==='foto'?3:5,big?(story?124:112):(story?110:100),52),lh=Math.round(s*1.14);
+    ops.push({h:L.length*lh,g:36,d:y=>{c.font=ff(s);L.forEach((l,k)=>{c.fillStyle=ouro(c,y+k*lh,s);c.fillText(l,x,y+k*lh)})}})}
+  if(tpl!=='foto'&&tpl!=='lista')ops.push({h:31,g:36,d:y=>{const sc=2.2,ox=center?W/2-75*sc:m;c.save();c.translate(ox,y);c.scale(sc,sc);c.strokeStyle=DS.ouro;c.lineWidth=1.3;c.lineCap='round';ORN.forEach(p=>c.stroke(new Path2D(p)));c.beginPath();c.arc(75,7,1.6,0,7);c.fillStyle=DS.ouro;c.fill();c.restore()}});
+  if(sl.texto){
+    if(tpl==='lista'){c.font='500 42px Figtree';String(sl.texto).split('\n').map(t=>t.trim()).filter(Boolean).forEach(t=>{const L=wrapL(c,t,mw-58);
+      ops.push({h:L.length*58,g:22,d:y=>{c.save();c.translate(m+14,y+29);c.rotate(Math.PI/4);c.fillStyle=DS.ouro;c.fillRect(-9,-9,18,18);c.restore();c.font='500 42px Figtree';c.textAlign='left';c.fillStyle=DS.creme;L.forEach((l,k)=>c.fillText(l,m+58,y+6+k*58))}})})}
+    else{c.font='400 42px Figtree';const L=wrapL(c,sl.texto,mw).slice(0,8);ops.push({h:L.length*60,g:36,d:y=>{c.font='400 42px Figtree';c.fillStyle=DS.creme;L.forEach((l,k)=>c.fillText(l,x,y+k*60))}})}}
+  if(tpl==='cta')ops.push({h:88,g:0,d:y=>{c.font='600 34px Figtree';const tw=c.measureText(DS.arroba).width+84;c.strokeStyle=DS.ouro;c.lineWidth=2;c.beginPath();c.roundRect(W/2-tw/2,y,tw,88,44);c.stroke();c.fillStyle=DS.creme;c.fillText(DS.arroba,W/2,y+25)}});
+  const a0=top,a1=bot-sigH-36,tot=ops.reduce((a,o)=>a+o.h+o.g,0)-(ops.length?ops[ops.length-1].g:0);
+  let y=tpl==='foto'?a0:(tpl==='capa'&&img)?a1-tot:a0+Math.max(0,(a1-a0-tot)/2);
+  ops.forEach(o=>{c.textAlign=center?'center':'left';o.d(y);y+=o.h+o.g});
+  const fs=big?104:60,sy=bot-sigH;c.textAlign='center';c.font=`400 ${fs}px "Great Vibes"`;c.fillStyle=ouro(c,sy,fs);c.fillText('Donna',W/2,sy);
+  if(big){c.font='600 26px "Playfair Display"';ls('2px');c.fillStyle=ouro(c,sy+fs+6,26);c.fillText('Cerimonial & Eventos',W/2,sy+fs+6);ls('0px')}
+}
+function thumb(cv,sl,fmt,i,n,w=216){paint(OFF,sl,fmt,i,n);cv.width=w;cv.height=Math.round(w*OFF.height/OFF.width);cv.getContext('2d').drawImage(OFF,0,0,cv.width,cv.height)}
+const curArt=()=>{const[v,a]=view();if(v!=='estudio'||!a)return null;const R=refOf(a);return R?{R,a:arteOf(R)}:null};
+function afterRender(){
+  document.querySelectorAll('canvas[data-tpl]').forEach(cv=>thumb(cv,AMOSTRA[cv.dataset.tpl],'feed',0,1,320));
+  document.querySelectorAll('canvas[data-pv]').forEach(cv=>{const R=refOf(cv.dataset.pv);if(R){const a=arteOf(R);thumb(cv,a.slides[0],a.fmt,0,a.slides.length,320)}});
+  const s=curArt();if(!s||!$('#cv'))return;const{a}=s,n=a.slides.length,i=Math.min(V.estudio.i||0,n-1);
+  paint($('#cv'),a.slides[i],a.fmt,i,n);
+  document.querySelectorAll('canvas[data-th]').forEach(cv=>{const j=+cv.dataset.th;thumb(cv,a.slides[j],a.fmt,j,n,120)});
+}
+async function baixar(R,a,idx){
+  for(const j of idx){
+    paint(OFF,a.slides[j],a.fmt,j,a.slides.length);
+    const blob=await new Promise(r=>OFF.toBlob(r,'image/png')),name=`donna-${R.arq}-${String(j+1).padStart(2,'0')}.png`;
+    if(DL==='local'){const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+    else{try{await DL.save({filename:name,data:blob})}catch(e){toast('Download cancelado.');return}}
+  }
+  toast(idx.length>1?idx.length+' artes baixadas.':'Arte baixada.');
+}
+const artSave=(R,a)=>{const d=st(R.col,R.id);d.arte=a;save(R.col,R.id,d)};
+const avisosArte=a=>{const e=[];a.slides.forEach((s,j)=>{const t=[s.kicker,s.titulo,s.texto].join(' ');if(/\[[^\]]+\]/.test(t))e.push(`Slide ${j+1}: campo [entre colchetes] para confirmar`);if(/[—–]|--/.test(t))e.push(`Slide ${j+1}: tem travessão`)});return e};
+
+/* ---------- Telas novas ---------- */
+V.estudio=arg=>{
+  if(!arg){const L=P.filter(p=>!isC(p)).sort((a,b)=>dataP(a)-dataP(b));
+    return `<div class="head"><div><h2>Estúdio de artes</h2><p>Carrosséis, posts e capas de Reel já no modelo da Donna. Abra a peça, ajuste o texto, envie a foto e baixe o PNG.</p></div><a class="back" href="#identidade">Ver a identidade →</a></div>
+    <div class="tpls">${L.map(p=>{const d=S.pecas[p.c]||{},n=(d.arte||pecaDef(p)).slides.length;return `<a class="pv" href="#estudio-${p.c.toLowerCase()}"><canvas data-pv="${p.c.toLowerCase()}" aria-hidden="true"></canvas><span><span class="code">${p.c}</span> ${esc(p.t)}</span><span class="muted">${brl(dataP(p))} · ${p.f} · ${n} ${n===1?'arte':'slides'}</span>${d.arte?pill('Editada','p-ok'):''}</a>`}).join('')}</div>
+    <div class="gap"></div><p class="muted">Arte de story: abra o dia em <a href="#stories">Stories</a> e toque em "Criar as artes deste dia".</p>`}
+  const R=refOf(arg);if(!R)return empty('Arte não encontrada','Volte para o <a href="#estudio">Estúdio</a>.');
+  if(V.estudio.ref!==arg){V.estudio.ref=arg;V.estudio.i=0;V.estudio.del=null}
+  const a=arteOf(R),n=a.slides.length,i=V.estudio.i=Math.min(V.estudio.i||0,n-1),s=a.slides[i],av=avisosArte(a),edit=!!(S[R.col][R.id]||{}).arte;
+  return `<p><a class="back" href="${R.back}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar</a></p>
+  <div class="head"><div><h2>${esc(R.nome)}</h2><p>${n} ${n===1?'arte':'slides'} · ${FMT[a.fmt][2]}. ${edit?'Versão editada, salva.':'Texto inicial tirado do plano.'}</p></div>
+  ${R.fix?'':`<div class="filters" style="margin:0">${Object.keys(FMT).map(f=>`<button data-fmt="${f}" class="${f===a.fmt?'on':''}">${f==='feed'?'Feed 4:5':'Story 9:16'}</button>`).join('')}</div>`}</div>
+  ${av.length?`<p>${av.map(x=>pill(x,'p-warn')).join(' ')}</p>`:''}
+  <div class="studio"><div class="stage"><canvas id="cv" role="img" aria-label="Prévia do slide ${i+1} de ${n}"></canvas>
+  <div class="thumbs">${a.slides.map((_,j)=>`<button data-si="${j}" class="${j===i?'on':''}" aria-label="Slide ${j+1}"><canvas data-th="${j}" aria-hidden="true"></canvas><span>${j+1}</span></button>`).join('')}<button data-sadd class="addsl">+ Slide</button></div></div>
+  <div class="box ed"><h3>Slide ${i+1} de ${n}</h3>
+  <label for="s_tpl">Modelo</label><select id="s_tpl" data-sk="tpl">${Object.entries(TPL).map(([k,v])=>`<option value="${k}" ${k===s.tpl?'selected':''}>${v}</option>`).join('')}</select>
+  <p class="muted" style="margin:6px 0 0">${esc(TPLD[s.tpl]||'')}</p>
+  <label for="s_kicker">Sobretítulo</label><input id="s_kicker" data-sk="kicker" value="${esc(s.kicker||'')}">
+  <label for="s_titulo">Título</label><textarea id="s_titulo" data-sk="titulo" rows="3" style="min-height:0">${esc(s.titulo||'')}</textarea>
+  <label for="s_texto">Texto${s.tpl==='lista'?' (um item por linha)':''}</label><textarea id="s_texto" data-sk="texto" rows="4" style="min-height:0">${esc(s.texto||'')}</textarea>
+  <label for="s_foto">Foto${s.tpl==='capa'||s.tpl==='foto'?'':' (aparece nos modelos Capa e Foto e texto)'}</label>
+  ${AS?`<input id="s_foto" type="file" accept="image/*">`:'<p class="muted" style="margin:0">Envio de foto disponível para quem edita o sistema.</p>'}
+  ${s.foto?`<button id="s_fdel" style="margin-top:6px">Tirar a foto</button>`:''}
+  <div class="acts"><button data-mv="-1" ${i?'':'disabled'} aria-label="Mover para a esquerda">← Mover</button><button data-mv="1" ${i<n-1?'':'disabled'} aria-label="Mover para a direita">Mover →</button><button id="s_dup">Duplicar</button><button class="del" id="s_del" ${n>1?'':'disabled'}>${V.estudio.del==='s'?'Confirmar exclusão':'Excluir'}</button></div>
+  ${DL?`<div class="acts"><button class="pri" id="dl1">Baixar este PNG</button>${n>1?`<button id="dlall">Baixar todos (${n})</button>`:''}</div>`:'<p class="muted">Download indisponível nesta visualização.</p>'}
+  ${edit?`<div class="acts"><button id="artreset">${V.estudio.del==='r'?'Confirmar: voltar ao texto do plano':'Voltar ao texto do plano'}</button></div>`:''}
+  </div></div>`;
+};
+V.stories=()=>{
+  const t=today(),ini=inicio(),fim=fimStories(),m0=seg(ini),[fh,th]=storyFeito(t),open=V.stories.open||(V.stories.open=new Set([fd(t)]));
+  const dia=(d,res)=>{const k=fd(d),{T,it}=storyDia(d),sd=S.stories[k]||{},ck=sd.k||{},f=it.filter(([id])=>ck[id]).length;
+    return `<details class="sday ${k===fd(t)?'today':''}" data-sd="${k}" ${open.has(k)?'open':''}><summary><span class="code">${DIAS[(d.getDay()+6)%7]} ${br(d)}</span><b class="grow">${esc(T.t)}</b>${res?pill('Reserva'):''}${pill(f+'/'+it.length,f===it.length?'p-ok':f?'p-warn':'')}</summary>
+    <div class="sbody"><p class="muted">Objetivo: ${esc(T.o)} · CTA: ${esc(T.cta)}</p>
+    ${it.map(([id,x])=>`<label class="chk"><input type="checkbox" data-sv="${k}" data-si2="${id}" ${ck[id]?'checked':''}><span>${esc(x)}</span></label>`).join('')}
+    <label for="sn_${k}" style="margin-top:12px">Anotações do dia (votos, respostas, quem chamar no direct)</label><textarea id="sn_${k}" data-sn="${k}" rows="3" style="min-height:0">${esc(sd.nota||'')}</textarea>
+    <p style="margin:12px 0 0"><a class="btn" href="#estudio-s-${k}">Criar as artes deste dia →</a></p></div></details>`};
+  let h=`<div class="head"><div><h2>Stories do mês</h2><p>${t>=ini&&t<=fim?`Hoje: ${fh} de ${th} feitos. `:''}5 a 9 por dia; em cobertura, 10 a 16. Um CTA por sequência e venda só depois de valor.</p></div></div>`;
+  const res=[];for(let d=m0;d<ini;d=add(d,1))res.push(d);
+  if(res.length)h+=`<div class="box" style="margin-bottom:20px"><h3>Reserva</h3><p class="muted">${res.length===1?'Este dia caiu':'Estes dias caíram'} antes do início (${esc(br(ini))}). Use a sequência quando faltar story em outro dia.</p>${res.map(d=>dia(d,true)).join('')}</div>`;
+  for(let w=0;+add(m0,w*7)<=+fim;w++){const ds=[];for(let d=0;d<7;d++){const x=add(m0,w*7+d);if(x>=ini&&x<=fim)ds.push(x)}
+    if(ds.length)h+=`<section class="week"><h3>Semana ${w+1}${w<4?' · '+['emoção e bastidor','oferta clara e prova','humor, tendência e depoimento','conversão e comunidade'][w]:' · estrutura fixa'}</h3>${ds.map(d=>dia(d)).join('')}</section>`}
+  h+=`<div class="grid2"><div class="box"><h3>Regras de ouro dos stories</h3><ol class="olist">${SREGRAS.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>${SREF.map(([t,l])=>`<div class="box"><h3>${t}</h3><ul class="olist">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${t.startsWith('Confirma')?'<p><a href="#confirmacoes">Abrir Confirmações →</a></p>':''}</div>`).join('')}</div>
+  <div class="gap"></div><p class="muted">Scripts de resposta para quem interagiu estão em <a href="#respostas">Respostas</a>, no grupo Stories.</p>`;
+  return h;
+};
+V.identidade=()=>`<div class="head"><div><h2>Identidade Donna</h2><p>O design system do perfil. As cores, fontes, ornamento e modelos daqui são os mesmos que o Estúdio usa para gerar as artes.</p></div><a class="back" href="#estudio">Abrir o Estúdio →</a></div>
+  <div class="grid2">
+  <div class="box"><h3>Assinatura</h3><div class="brand idbrand"><span class="wm">Donna</span><span class="sub">Cerimonial &amp; Eventos</span>${$('.orn').outerHTML}</div>
+  <p class="muted">"Donna" em Great Vibes com o degradê dourado, "Cerimonial &amp; Eventos" em Playfair Display, ornamento embaixo. Sempre sobre preto. Não esticar, contornar, girar nem trocar a cor.</p></div>
+  <div class="box"><h3>Cores</h3>${CORES.map(([n,h,u])=>`<div class="sw"><i style="background:${h}"></i><span><b>${n}</b> <span class="muted">${h}</span><br><span class="muted">${u}</span></span>${copyBtn(h)}</div>`).join('')}
+  <div class="sw"><i style="background:var(--gold)"></i><span><b>Degradê dourado</b><br><span class="muted">Títulos, assinatura e botão principal. De cima para baixo: ouro claro, ouro, ouro velho.</span></span>${copyBtn('linear-gradient(180deg,#F6DC8E 0%,#D4AF5A 45%,#9C7428 100%)')}</div></div>
+  <div class="box"><h3>Tipografia</h3>
+  <div class="spec"><span class="wm" style="font-size:64px">Donna</span><p class="muted">Great Vibes · só a assinatura. Nunca em frase.</p></div>
+  <div class="spec"><span style="font:700 34px/1.1 'Playfair Display',serif">Ficou noiva? Começa por aqui</span><p class="muted">Playfair Display 700 · títulos das artes e das telas, em dourado.</p></div>
+  <div class="spec"><span style="font:700 14px Figtree;letter-spacing:.3em;color:var(--acc)">SOBRETÍTULO</span><p style="margin:6px 0 0">Figtree 400 a 700 · texto de apoio, listas e o @ no fim. Sobretítulo em caixa alta espaçada.</p></div></div>
+  <div class="box"><h3>Regras visuais</h3><ol class="olist">${REGRAS_VIS.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+  </div>
+  <div class="gap"></div><div class="box"><h3>Modelos de arte</h3><p class="muted">Cinco modelos, em feed 4:5 e story 9:16. Moldura fina, ornamento e assinatura entram sozinhos.</p>
+  <div class="tpls">${Object.entries(TPL).map(([k,n])=>`<figure><canvas data-tpl="${k}" role="img" aria-label="Exemplo do modelo ${n}"></canvas><figcaption><b>${n}</b><br><span class="muted">${TPLD[k]}</span></figcaption></figure>`).join('')}</div></div>`;
+
 /* ---------- Roteamento e eventos ---------- */
-function view(){const h=(location.hash||'#painel').slice(1);return h.startsWith('peca-')?['peca',h.slice(5)]:[V[h]?h:'painel']}
+function view(){const h=(location.hash||'#painel').slice(1);if(h.startsWith('peca-'))return['peca',h.slice(5)];if(h.startsWith('estudio-'))return['estudio',h.slice(8)];return[V[h]?h:'painel']}
 function render(){
   const a=document.activeElement;
   if(a&&a.closest&&a.closest('#main')&&/INPUT|TEXTAREA/.test(a.tagName)&&a.type!=='checkbox'){pending=true;return}
   pending=false;const[v,arg]=view();
-  $('#main').innerHTML=v==='peca'?V.peca(arg):V[v]();
+  $('#main').innerHTML=V[v](arg);
   document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+(v==='peca'?'pecas':v)));
+  afterRender();
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
 window.addEventListener('hashchange',()=>{document.activeElement?.blur?.();pending=false;render();window.scrollTo(0,0)});
@@ -603,6 +853,19 @@ $('#main').addEventListener('click',async e=>{
   if(b.id==='lcancel'){V.leads.novo=false;render();return}
   if(b.dataset.ldel){if(V.leads.del===b.dataset.ldel){V.leads.del=null;remove('leads',b.dataset.ldel);toast('Lead excluído.')}else{V.leads.del=b.dataset.ldel;render()}return}
   if(b.dataset.fdel){remove('forn',b.dataset.fdel);return}
+  const A=curArt();
+  if(A){const{R,a}=A,i=V.estudio.i||0;
+    if(b.dataset.fmt){a.fmt=b.dataset.fmt;artSave(R,a);return}
+    if(b.dataset.si){V.estudio.i=+b.dataset.si;V.estudio.del=null;render();return}
+    if(b.dataset.sadd!=null){a.slides.push({tpl:'texto',kicker:'',titulo:'Novo slide',texto:''});V.estudio.i=a.slides.length-1;artSave(R,a);return}
+    if(b.dataset.mv){const j=i+ +b.dataset.mv;if(j<0||j>=a.slides.length)return;[a.slides[i],a.slides[j]]=[a.slides[j],a.slides[i]];V.estudio.i=j;artSave(R,a);return}
+    if(b.id==='s_dup'){a.slides.splice(i+1,0,{...a.slides[i]});V.estudio.i=i+1;artSave(R,a);return}
+    if(b.id==='s_del'){if(V.estudio.del!=='s'){V.estudio.del='s';render();return}V.estudio.del=null;a.slides.splice(i,1);V.estudio.i=Math.max(0,i-1);artSave(R,a);return}
+    if(b.id==='s_fdel'){delete a.slides[i].foto;artSave(R,a);return}
+    if(b.id==='artreset'){if(V.estudio.del!=='r'){V.estudio.del='r';render();return}V.estudio.del=null;V.estudio.i=0;const d=st(R.col,R.id);delete d.arte;save(R.col,R.id,d);return}
+    if(b.id==='dl1'){baixar(R,a,[i]);return}
+    if(b.id==='dlall'){baixar(R,a,a.slides.map((_,j)=>j));return}
+  }
   const p=curPeca();
   if(p&&b.dataset.st){const d=st('pecas',p.c);d.status=b.dataset.st;if(d.status==='Aprovado')d.aprovadoEm=br(today());save('pecas',p.c,d);return}
   if(p&&b.id==='pdreset'){const d=st('pecas',p.c);delete d.data;save('pecas',p.c,d);return}
@@ -610,6 +873,14 @@ $('#main').addEventListener('click',async e=>{
 });
 $('#main').addEventListener('change',e=>{
   const t=e.target,p=curPeca(),ds=t.dataset;
+  const A=curArt();
+  if(A&&ds.sk){A.a.slides[V.estudio.i||0][ds.sk]=t.value;artSave(A.R,A.a);return}
+  if(A&&t.id==='s_foto'&&t.files[0]){const file=t.files[0],i=V.estudio.i||0;if(!file.type.startsWith('image/')){toast('Escolha um arquivo de imagem.');return}
+    // shortcut: no modo local (arquivo aberto fora do Claude) a foto fica só na memória da aba
+    if(AS==='local'){const id='local:'+Date.now();LOCALIMG[id]=URL.createObjectURL(file);A.a.slides[i].foto=id;artSave(A.R,A.a);toast('Foto só nesta sessão: no modo local ela não fica salva.');return}
+    toast('Enviando a foto…');AS.upload(file).then(r=>{const B=curArt();if(!B||B.R.id!==A.R.id)return;B.a.slides[i].foto=r.id;artSave(B.R,B.a);toast('Foto enviada.')}).catch(e=>toast(e&&e.message?e.message:'Não enviou a foto. Tente de novo.'));return}
+  if(ds.sv){const d=st('stories',ds.sv);d.k={...(d.k||{}),[ds.si2]:t.checked};save('stories',ds.sv,d);return}
+  if(ds.sn){setf('stories',ds.sn,'nota',t.value);return}
   if(t.id==='ini'&&t.value){save('config','geral',{...st('config','geral'),inicio:t.value});return}
   if(p&&ds.tv!=null){const d=st('pecas',p.c);d.travas={...(d.travas||{}),[ds.tv]:t.checked};save('pecas',p.c,d);return}
   if(p&&t.id==='leg'){setf('pecas',p.c,'leg',t.value);return}
@@ -623,7 +894,9 @@ $('#main').addEventListener('change',e=>{
   if(ds.fid){setf('forn',ds.fid,ds.fk,t.checked);return}
   if(ds.rt!=null){const w=V.rotina.w||'S1',d=st('rotina',w);d.k={...(d.k||{}),[ds.rt]:t.checked};save('rotina',w,d)}
 });
-$('#main').addEventListener('input',e=>{if(e.target.id==='leg'){const ck=checkLeg(e.target.value),pp=e.target.previousElementSibling;pp.innerHTML=ck.e.length?ck.e.map(x=>pill(x,'p-bad')).join(' '):pill('Sem travessão · '+ck.h+' hashtags · pronta','p-ok')}});
+$('#main').addEventListener('toggle',e=>{const d=e.target.dataset?.sd;if(d&&V.stories.open)V.stories.open[e.target.open?'add':'delete'](d)},true);
+$('#main').addEventListener('input',e=>{const k=e.target.dataset.sk,A=k&&e.target.tagName!=='SELECT'&&curArt();if(A){const i=V.estudio.i||0;A.a.slides[i][k]=e.target.value;S[A.R.col][A.R.id]={...st(A.R.col,A.R.id),arte:A.a};paint($('#cv'),A.a.slides[i],A.a.fmt,i,A.a.slides.length);const th=$(`canvas[data-th="${i}"]`);if(th)thumb(th,A.a.slides[i],A.a.fmt,i,A.a.slides.length,120);return}
+  if(e.target.id==='leg'){const ck=checkLeg(e.target.value),pp=e.target.previousElementSibling;pp.innerHTML=ck.e.length?ck.e.map(x=>pill(x,'p-bad')).join(' '):pill('Sem travessão · '+ck.h+' hashtags · pronta','p-ok')}});
 $('#main').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   if(f.id==='lform'){const v=x=>$('#'+x).value.trim();
@@ -634,13 +907,15 @@ $('#main').addEventListener('submit',e=>{
 
 /* ---------- Início ---------- */
 render();
+Promise.all(['700 80px "Playfair Display"','400 80px "Great Vibes"','400 40px Figtree','600 40px Figtree','700 30px Figtree','500 40px Figtree'].map(f=>document.fonts.load(f))).then(()=>afterRender()).catch(()=>{});
 const sync=$('#sync');
-function local(){mode='local';lsLoad();ready=true;sync.textContent='Salvo só neste navegador';render()}
+function local(){mode='local';DL=AS='local';lsLoad();ready=true;sync.textContent='Salvo só neste navegador';render()}
 if(!window.claude?.use){local()}else{
   const tm=setTimeout(()=>{if(!ready)sync.textContent='Os dados ainda não chegaram…'},10000);
   window.claude.use('db').then(d=>{
     if(!d){clearTimeout(tm);local();return}
     db=d;mode='db';const got=new Set();
+    window.claude.use('downloads').then(x=>{DL=x;render()}).catch(()=>{});window.claude.use('assets').then(x=>{AS=x;render()}).catch(()=>{});
     COLS.forEach(c=>db.collection(c).onSnapshot(s=>{
       S[c]={};s.docs.forEach(x=>{S[c][x.id]={...x.data()}});
       if(!s.metadata.fromCache&&!ready){got.add(c);if(got.size===COLS.length){ready=true;clearTimeout(tm);sync.textContent='Salvo na nuvem'}}

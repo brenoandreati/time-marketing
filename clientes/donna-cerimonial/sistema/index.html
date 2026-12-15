@@ -4,63 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donna Cerimonial · sistema do mês</title>
-<meta name="claude:search" content="Sistema de gestão de conteúdo de Instagram para um cerimonial de casamento e 15 anos: calendário de publicações, roteiros e legendas com verificador, leads com follow-up, confirmações pendentes, coberturas de eventos, rotina semanal e respostas prontas. Visual em vinho e rosa, com painel de números do mês e relatório para copiar. Parece um painel de agência ou um gerenciador editorial.">
+<meta name="claude:search" content="Sistema de gestão de conteúdo de Instagram para um cerimonial de casamento e 15 anos: calendário de publicações, roteiros e legendas com verificador, leads com follow-up, confirmações pendentes, coberturas de eventos, rotina semanal e respostas prontas. Visual em preto e dourado, com painel de números do mês e relatório para copiar. Parece um painel de agência ou um gerenciador editorial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#170910);--ink:light-dark(#22121a,#f6e9ee);--mut:light-dark(#7a5d68,#c9a9b5);
---band:light-dark(#5b1a32,#2b0d19);--bandink:#fbeff2;--blush:light-dark(#f8e4e8,#33121f);--card:light-dark(#fff,#21101a);
---line:light-dark(#ecd5db,#4a2231);--sel:light-dark(#5b1a32,#f2a51a);--selink:light-dark(#fbeff2,#2a1300);--acc:#f2a51a;--accink:#2a1300;
---ok:light-dark(#1f7a4d,#6fd3a0);--okbg:light-dark(#e3f4ea,#12301f);--warn:light-dark(#9a5a00,#ffc35c);--warnbg:light-dark(#fff1d6,#3a2a0c);
---bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde4e1,#3e1512)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--bg:#0c0b09;--ink:#f4ead6;--mut:#b8a888;--band:#000;--bandink:#f4ead6;--blush:#1a1712;--card:#12100c;
+--line:#3a3122;--acc:#d4af5a;--accink:#1a1406;--sel:#d4af5a;--selink:#1a1406;
+--gold:linear-gradient(180deg,#f6dc8e 0%,#d4af5a 45%,#9c7428 100%);
+--ok:#7fd3a0;--okbg:#10261a;--warn:#f0c25c;--warnbg:#2b210b;--bad:#ff8f80;--badbg:#3a1712;
+}
+:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
 a{color:inherit}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:44px}
 button:hover{border-color:var(--mut)}
-button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}
+button.pri{background:var(--gold);color:var(--accink);border-color:#b8892f;font-weight:700}
+button.pri:hover{filter:brightness(1.08)}
 button.del{color:var(--bad)}
 input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px}
 textarea{min-height:120px;resize:vertical;line-height:1.5}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
-header{background:var(--band);color:var(--bandink);padding:18px max(5vw,16px) 0}
+header{background:#000;color:var(--bandink);padding:18px max(5vw,16px) 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.wm{font:400 clamp(48px,6vw,64px)/1 "Great Vibes",cursive;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .15em 0 .02em}
+.sub{font:600 clamp(15px,1.8vw,18px)/1 "Playfair Display",Georgia,serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:-4px}
+.orn{width:150px;height:14px;margin-top:6px;color:#d4af5a}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
 .top h1{font-size:clamp(28px,4vw,40px)}
-.top p{margin:4px 0 0;opacity:.85;font-size:15px}
-#sync{font-size:13px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.top p{margin:10px 0 0;color:var(--mut);font-size:15px}
+#sync{font-size:13px;border:1px solid var(--line);color:var(--mut);padding:6px 12px;border-radius:99px;white-space:nowrap}
 @media(max-width:600px){.top p{display:none}nav{mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:14px auto 0}
 nav a{flex:none;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;opacity:.85}
-nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+nav a.on{background:var(--bg);color:var(--acc);opacity:1;box-shadow:inset 0 2px 0 var(--acc)}
 main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 64px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .head p{margin:6px 0 0;color:var(--mut)}
 .over{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-bottom:28px}
 @media(max-width:860px){.over{grid-template-columns:1fr}}
-.funil{background:var(--band);color:var(--bandink);border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:start}
+.funil{background:#000;color:var(--bandink);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:start}
 .funil h3{grid-column:1/-1;font-size:20px}
-.fstep b{display:block;font:400 clamp(38px,5vw,56px)/1 "DM Serif Display",serif}
-.fstep span{display:block;font-size:14px;color:#f3d6de;margin:4px 0 10px;min-height:2.6em}
-.fstep .track{background:rgba(255,255,255,.16)}.fstep .track i{background:var(--acc)}
-.fstep small{display:block;font-size:13px;color:#f3d6de;margin-top:6px}
+.fstep b{display:block;font:600 clamp(40px,5.5vw,56px)/1 "Playfair Display",serif}
+.fstep span{display:block;font-size:14px;color:var(--mut);margin:4px 0 10px;min-height:2.6em}
+.fstep .track{background:var(--line)}.fstep .track i{background:var(--gold)}.fstep b{color:var(--acc)}
+.fstep small{display:block;font-size:13px;color:var(--mut);margin-top:6px}
 @media(max-width:520px){.funil{grid-template-columns:1fr}.fstep span{min-height:0}}
 .exec{display:grid;gap:8px;align-content:start}
 .erow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:14px 16px;border-radius:14px;background:var(--blush);text-decoration:none}
-.erow b{font:400 30px/1 "DM Serif Display",serif}
+.erow b{font:600 30px/1 "Playfair Display",serif}
 .erow .track{grid-column:1/-1}
 .erow.bad{background:var(--badbg);color:var(--bad)}.erow.warn{background:var(--warnbg);color:var(--warn)}
 a.erow:hover{outline:1px solid currentColor}
-.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;border-radius:4px;background:var(--band)}
-::selection{background:var(--acc);color:var(--accink)}
-html{scrollbar-color:var(--mut) transparent;accent-color:#5b1a32;caret-color:var(--acc)}
-b,td,.code,.pill,.erow b,.fstep b,.day small{font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;border-radius:4px;background:var(--gold)}
+::selection{background:#d4af5a;color:#1a1406}
+html{scrollbar-color:var(--mut) transparent;accent-color:#d4af5a;caret-color:var(--acc)}
+b,td,.code,.pill,.erow b,.fstep b,.day small{font-variant-numeric:lining-nums tabular-nums}
 a{text-underline-offset:3px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .back svg{width:18px;height:18px}
@@ -77,7 +82,7 @@ button.copied{background:var(--okbg);color:var(--ok);border-color:transparent}
 .p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}
 .muted{color:var(--mut);font-size:14px}
 .bar{display:grid;grid-template-columns:5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:6px 0}
-.bar i{display:block;height:14px;border-radius:7px;background:var(--acc)}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--gold)}
 .week{margin-bottom:22px}
 .week h3{margin-bottom:10px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -93,9 +98,9 @@ button.copied{background:var(--okbg);color:var(--ok);border-color:transparent}
 .steps button.on{background:var(--sel);color:var(--selink);border-color:var(--sel);font-weight:700}
 .steps button.done{background:var(--blush)}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
-.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#5b1a32}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#d4af5a}
 .chk:last-child{border-bottom:0}
-.script{white-space:pre-wrap;background:var(--blush);border-radius:12px;padding:14px;margin:8px 0;font-size:15px}
+.script{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--blush);border-radius:12px;padding:14px;margin:8px 0;font-size:15px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:12px}
 .tbl{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
@@ -116,7 +121,7 @@ td select{min-width:120px}
 <body>
 <header>
   <div class="top">
-    <div><h1>Donna Cerimonial</h1><p>Sistema do mês · Instagram que vira conversa no WhatsApp</p></div>
+    <div><h1 class="brand"><span class="wm">Donna</span><span class="sub">Cerimonial &amp; Eventos</span><svg class="orn" viewBox="0 0 150 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h46M100 7h46"/><path d="M50 7c5-6 12-6 16 0M100 7c-5-6-12-6-16 0M50 7c5 6 12 6 16 0M100 7c-5 6-12 6-16 0"/><path d="M66 7c3-3 6-3 9 0c3-3 6-3 9 0" /><circle cx="75" cy="7" r="1.6" fill="currentColor"/></svg></h1><p>Sistema do mês · Instagram que vira conversa no WhatsApp</p></div>
     <span id="sync">Carregando…</span>
   </div>
   <nav id="nav">
@@ -314,7 +319,7 @@ const CONF=[
 [14,'Se aprova um "a partir de" para a resposta de "quanto custa"',0],
 [15,'Se aprova a hashtag própria #bailedodonna',0],
 [16,'Escolha da bio (1, 2 ou 3) e do nome do perfil',0],
-[17,'Data de início do plano (sugestão: 04/01/2027)',0]];
+[17,'Data de início do plano (está em 15/12/2026; Donna confirma se vale)',0]];
 const CST=['Pendente','Pedido à Donna','Confirmado'];
 const COB_ANTES=['Donna confirmou que a cliente aceita cobertura e stories ao vivo','Autorização de imagem assinada (cliente e responsáveis)','Combinado o que não pode aparecer','Lista de fornecedores com @ conferido letra por letra','Autorização do espaço para tour','Bateria, cartão, lapela, gimbal e luz de mão'];
 const COB_SHOT=['Salão vazio e o mesmo enquadramento pronto','Equipe trabalhando: roteiro na mão, fornecedor chegando','5 closes de detalhes','Tour de 4 pontos do salão','Entrada ou momento-chave, plano aberto e fechado','Reação da família, mínimo 3 takes','Valsa ou homenagem','Brinde e pista cheia','Depoimento de 15 a 30 s, só se a cliente topar, sem roteiro','Rosto da equipe com nome'];
@@ -402,8 +407,11 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const br=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
 const brl=d=>d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
-const inicio=()=>pd(S.config.geral?.inicio||'2027-01-04');
-const dataP=p=>add(inicio(),p.o);
+const inicio=()=>pd(S.config.geral?.inicio||'2026-12-15');
+const seg=d=>add(d,-((d.getDay()+6)%7));
+// semanas ancoradas na segunda, para as coberturas cairem no sábado; o que cairia antes do início vai para o início
+const dataPlano=p=>{const d=add(seg(inicio()),p.o);return d<inicio()?inicio():d};
+const dataP=p=>{const m=S.pecas[p.c]?.data;return m?pd(m):dataPlano(p)};
 const isC=p=>p.f==='Cobertura';
 
 /* ---------- Regras de negócio ---------- */
@@ -444,7 +452,7 @@ V.painel=()=>{
   const mx=Math.max(1,...byPal.map(x=>x[1]),...byP.map(x=>x[1]));
   const bars=a=>a.length?a.map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></div>`).join(''):'<p class="muted">Ainda sem conversas registradas.</p>';
   return `<div class="head"><div><h2>${L.length?L.length+(L.length===1?' conversa iniciada':' conversas iniciadas')+' no mês':'O mês começa em '+br(inicio())}</h2><p>Métrica principal: conversa iniciada e orçamento confirmado pela Donna. Seguidor é meio.</p></div>
-  <div style="width:220px"><label for="ini">Início do plano: ${esc(brl(inicio()))}</label><input type="date" id="ini" value="${esc(S.config.geral?.inicio||'2027-01-04')}"></div></div>
+  <div style="width:220px"><label for="ini">Início do plano: ${esc(brl(inicio()))}</label><input type="date" id="ini" value="${esc(S.config.geral?.inicio||'2026-12-15')}"></div></div>
   <div class="over"><section class="funil" aria-label="Funil do mês"><h3>Do Instagram ao orçamento</h3>${[['Conversas iniciadas',L.length],['Foram para o WhatsApp',wpp],['Orçamentos que a Donna confirmou',orc]].map(([t,n],i)=>`<div class="fstep"><b>${n}</b><span>${t}</span><div class="track"><i style="width:${L.length?n/L.length*100:0}%"></i></div>${i?`<small>${L.length?Math.round(n/L.length*100)+'% das conversas':'sem conversas ainda'}</small>`:''}</div>`).join('')}</section>
   <div class="exec"><div class="erow"><span>Publicações no feed</span><b>${post}/${feed.length}</b><div class="track"><i style="width:${post/feed.length*100}%"></i></div></div><a class="erow ${trava?'bad':''}" href="#confirmacoes"><span>Confirmações que travam publicação</span><b>${trava}</b></a><a class="erow ${fu?'warn':''}" href="#leads"><span>Follow-ups vencidos</span><b>${fu}</b></a></div></div>
   <div class="grid2"><div class="box"><h3>Precisa de atenção</h3><div class="list">${trava?`<a class="row" href="#confirmacoes"><span class="code">!</span><span class="grow">${trava} ${trava===1?'confirmação trava':'confirmações travam'} publicação. Peça as respostas à Donna.</span>${pill('Confirmações','p-bad')}</a>`:''}${al.length?al.map(([k,p,m])=>`<a class="row" href="#peca-${p.c.toLowerCase()}"><span class="code">${p.c}</span><span class="grow">${esc(p.t)}</span>${pill(m,k)}</a>`).join(''):(trava?'':'<p class="muted">Nada atrasado nem pendente para os próximos dias.</p>')}</div></div>
@@ -481,17 +489,18 @@ Coberturas feitas: ${P.filter(isC).filter(doneP).length} de 4
 ${pend.length?pend.map(x=>'· '+x).join('\n'):'Nada pendente que trave publicação.'}`;
 }
 V.calendario=()=>{
-  const t=fd(today());let h='<div class="head"><div><h2>Calendário do mês</h2><p>Datas calculadas a partir do início do plano. Toque numa peça para abrir.</p></div></div>';
-  for(let w=0;w<5;w++){const ps=P.filter(p=>Math.floor(p.o/7)===w);if(!ps.length)continue;
-    h+=`<section class="week"><h3>${w<4?'Semana '+(w+1):'Início do mês seguinte'}</h3><div class="days">`;
-    for(let d=0;d<7;d++){const day=add(inicio(),w*7+d),it=ps.filter(p=>p.o%7===d);
-      h+=`<div class="day ${fd(day)===t?'today':''}"><small>${DIAS[d]} ${br(day)}</small>${it.map(p=>`<a class="card ${dataP(p)<today()&&!doneP(p)?'late':''}" href="#peca-${p.c.toLowerCase()}"><b><span class="code">${p.c}</span> ${p.h}</b>${esc(p.t)}<br>${stPill(stP(p))}</a>`).join('')}</div>`}
+  const t=fd(today()),m0=seg(inicio()),last=Math.max(...P.map(p=>+dataP(p)));
+  let h='<div class="head"><div><h2>Calendário do mês</h2><p>Começa em '+esc(brl(inicio()))+'. Toque numa peça para abrir ou mudar a data.</p></div></div>';
+  for(let w=0;+add(m0,w*7)<=last;w++){
+    h+=`<section class="week"><h3>Semana ${w+1}</h3><div class="days">`;
+    for(let d=0;d<7;d++){const day=add(m0,w*7+d),k=fd(day),it=P.filter(p=>fd(dataP(p))===k);
+      h+=`<div class="day ${k===t?'today':''}"><small>${DIAS[d]} ${br(day)}</small>${it.map(p=>`<a class="card ${dataP(p)<today()&&!doneP(p)?'late':''}" href="#peca-${p.c.toLowerCase()}"><b><span class="code">${p.c}</span> ${p.h}</b>${esc(p.t)}<br>${stPill(stP(p))}</a>`).join('')}</div>`}
     h+='</div></section>'}
   return h;
 };
 V.pecas=()=>{
   const f=V.pecas.f||'Todas',fs=['Todas','Reel','Carrossel','Estático','Cobertura','Pendentes'];
-  const list=P.filter(p=>f==='Todas'||(f==='Pendentes'?!doneP(p):p.f===f));
+  const list=P.filter(p=>f==='Todas'||(f==='Pendentes'?!doneP(p):p.f===f)).sort((a,b)=>dataP(a)-dataP(b));
   return `<div class="head"><div><h2>Peças do mês</h2><p>5 Reels de criação, 5 posts principais, 4 coberturas e o reaproveitamento de cada uma.</p></div></div>
   <div class="filters">${fs.map(x=>`<button data-pf="${x}" class="${x===f?'on':''}">${x}</button>`).join('')}</div>
   <div class="tbl"><table class="stack"><thead><tr><th>Peça</th><th>Tema</th><th>Data</th><th>Status</th><th>Travas</th><th>Conversas</th></tr></thead><tbody>
@@ -511,7 +520,7 @@ V.peca=code=>{
   ${isC(p)?`<div class="gap"></div><p><a href="#coberturas">Abrir a ficha da ${p.c} em Coberturas →</a></p>`:`<div class="gap"></div><div class="box"><div class="head" style="margin:0 0 8px"><h3>Legenda</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${copyBtn(leg)}${d.leg!=null?'<button id="legreset">Restaurar original</button>':''}</div></div>
   <p>${ck.e.length?ck.e.map(e=>pill(e,'p-bad')).join(' '):pill('Sem travessão · '+ck.h+' hashtags · pronta','p-ok')}</p>
   <textarea id="leg" rows="10">${esc(leg)}</textarea><p class="muted">Edite à vontade: a versão editada fica salva e o verificador roda de novo.</p></div>`}
-  <div class="gap"></div><div class="box"><div class="fields"><div><label for="plink">Link do post publicado</label><input id="plink" type="url" placeholder="https://www.instagram.com/..." value="${esc(d.link||'')}"></div></div>
+  <div class="gap"></div><div class="box"><div class="fields"><div><label for="pdata">Data da publicação</label><input id="pdata" type="date" value="${fd(dataP(p))}">${d.data?`<button id="pdreset" style="margin-top:6px">Voltar para ${esc(br(dataPlano(p)))}</button>`:''}</div><div><label for="plink">Link do post publicado</label><input id="plink" type="url" placeholder="https://www.instagram.com/..." value="${esc(d.link||'')}"></div></div>
   <label for="pnota">Anotações (o que a Donna pediu, ajustes, fornecedores marcados)</label><textarea id="pnota">${esc(d.nota||'')}</textarea>
   ${d.link&&/^https:\/\//.test(d.link)?`<p><a href="${esc(d.link)}">Abrir o post</a></p>`:''}</div>`;
 };
@@ -581,7 +590,7 @@ function render(){
   document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+(v==='peca'?'pecas':v)));
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
-window.addEventListener('hashchange',()=>{pending=false;render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{document.activeElement?.blur?.();pending=false;render();window.scrollTo(0,0)});
 const curPeca=()=>{const[v,a]=view();return v==='peca'?P.find(x=>x.c.toLowerCase()===a):null};
 
 $('#main').addEventListener('click',async e=>{
@@ -596,6 +605,7 @@ $('#main').addEventListener('click',async e=>{
   if(b.dataset.fdel){remove('forn',b.dataset.fdel);return}
   const p=curPeca();
   if(p&&b.dataset.st){const d=st('pecas',p.c);d.status=b.dataset.st;if(d.status==='Aprovado')d.aprovadoEm=br(today());save('pecas',p.c,d);return}
+  if(p&&b.id==='pdreset'){const d=st('pecas',p.c);delete d.data;save('pecas',p.c,d);return}
   if(p&&b.id==='legreset'){const d=st('pecas',p.c);delete d.leg;save('pecas',p.c,d)}
 });
 $('#main').addEventListener('change',e=>{
@@ -603,6 +613,7 @@ $('#main').addEventListener('change',e=>{
   if(t.id==='ini'&&t.value){save('config','geral',{...st('config','geral'),inicio:t.value});return}
   if(p&&ds.tv!=null){const d=st('pecas',p.c);d.travas={...(d.travas||{}),[ds.tv]:t.checked};save('pecas',p.c,d);return}
   if(p&&t.id==='leg'){setf('pecas',p.c,'leg',t.value);return}
+  if(p&&t.id==='pdata'&&t.value){setf('pecas',p.c,'data',t.value);return}
   if(p&&t.id==='plink'){setf('pecas',p.c,'link',t.value.trim());return}
   if(p&&t.id==='pnota'){setf('pecas',p.c,'nota',t.value);return}
   if(ds.lid){setf('leads',ds.lid,ds.lk,t.value);return}

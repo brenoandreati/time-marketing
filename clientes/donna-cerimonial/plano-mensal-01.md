@@ -3,7 +3,7 @@
 Perfil: @donnacerimonial.eventos · Glória, Vila Velha (ES)
 Responsável pela execução: Breno Andreati (vídeo, estratégia, social media, direct e comentários)
 Base: análise pública de concorrentes conferida em 15/12/2026
-Início sugerido: segunda, 04/01/2027 [CONFIRMAR COM A DONNA]
+Início: terça, 15/12/2026 (semanas ancoradas na segunda 14/12, coberturas aos sábados; o R1 sai na terça). Datas de cada peça no sistema web.
 Objetivo do mês: quem está planejando casamento ou 15 anos chamar no WhatsApp para checar a data ou pedir orçamento.
 Métrica principal: conversas iniciadas e orçamentos gerados, confirmados pela Donna. Seguidor é meio.
 

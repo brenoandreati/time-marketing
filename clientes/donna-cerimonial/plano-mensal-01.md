@@ -50,7 +50,9 @@ Cálculo feito só com os números acima (curtidas médias ÷ seguidores): Momen
 ## 2. Posicionamento, pilares e tom de voz
 
 ### Posicionamento do mês (1 frase)
-**Na Donna, você vive o dia e a equipe resolve o resto: casamento e 15 anos em Glória, Vila Velha.**
+**No Donna é tudo em um lugar só: você vive o dia e a equipe resolve o resto. Casamento e 15 anos em Glória, Vila Velha. Vem pro Donna.**
+
+Bordão de todos os CTAs: **"Vem pro Donna"**, sempre como assinatura depois da ação pedida (DATA, WhatsApp, salvar), nunca no lugar dela.
 
 ### Pilares
 
@@ -194,70 +196,102 @@ Funil: **Topo** = alcance · **Meio** = confiança · **Fundo** = conversa no Wh
 
 Regras de todos os Reels: 9:16, legenda queimada em 2 linhas no máximo (3 a 5 palavras por linha), fonte sem serifa com contorno, primeiro quadro com gente sentindo algo, música baixa sob fala, 1 CTA no fim. Áudio em alta: escolher no próprio Instagram, pelos áudios marcados com a seta de tendência. Não inventar nome de música.
 
-Estrutura fixa: **abertura (0 a 2 s) com texto de promessa → fala ou ação principal → reação curta em silêncio → fechamento com lição ou CTA.**
+Estrutura fixa: **abertura (0 a 3 s) com texto de promessa → fala ou ação principal → reação curta em silêncio → posicionamento "tudo em um lugar só" → CTA único + "Vem pro Donna".**
+
+**Fala da marca em todos os Reels:**
+- O Donna é o cerimonial que resolve tudo em um lugar só. A fala diz "no Donna", no masculino, igual ao bordão.
+- Todo Reel fecha com o bordão **"Vem pro Donna"**, falado e na tela no último quadro, junto do CTA da peça. O bordão não é um segundo CTA: é a assinatura.
+- O que entra no "tudo" ainda não foi confirmado (confirmação nº 18). Até lá, a fala diz "tudo em um lugar só" e "uma equipe do começo ao fim", sem listar serviço.
+- Cada roteiro traz a fala completa pronta para o teleprompter. Gravar cada bloco 2 vezes e escolher na edição.
 
 ---
 
 ### R1 · "Ela nem ficou sabendo"
-Semana 1, segunda, 19h · Duração ~28 s · Formato: bastidor com narração em off · Pilar: bastidor · Funil: topo · Evidência B
+Semana 1, terça, 19h · ~40 s · Formato: bastidor com narração em off e rosto no fim · Pilar: bastidor · Funil: topo · Evidência B
 
-**Gancho escolhido:** tensão. "Isso quase atrasou a entrada."
-Alternativas: 1) cena: "Uma hora antes da entrada, o roteiro mudou." 2) resultado na tela: entrada da noiva primeiro, bastidor depois.
-Por quê: abre um problema e promete o desfecho. Quem assiste quer saber o que foi e como resolveram.
+**Gancho escolhido:** tensão. "Uma hora antes da entrada é quando a gente mais trabalha. E a noiva nem fica sabendo."
+Alternativas: 1) cena: "Do lado de dentro, uma hora antes da porta abrir." 2) resultado na tela: entrada da noiva primeiro, bastidor depois.
+Por quê: abre um problema e promete o desfecho. Quem assiste quer ver o que acontece e quem resolve. O fim apresenta o Donna como quem cuida de tudo.
 
-| Tempo | Bloco | Imagem / ação | Texto na tela | Fala (off) |
+| Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
 |---|---|---|---|---|
-| 0 a 2 s | Abertura | Salão pronto, luz acesa, porta prestes a abrir | ELA NEM FICOU SABENDO | "Isso quase atrasou a entrada." |
-| 2 a 8 s | Ação principal | Equipe com roteiro na mão, rádio ou celular, conferindo horário | roteiro · fornecedor · horário | "Enquanto ela se arrumava, a gente conferia roteiro, fornecedor e horário." |
-| 8 a 15 s | Ação principal | Mãos ajustando detalhe: arranjo, fita, cadeira, iluminação | o detalhe que ninguém vê | "Cada detalhe ajustado antes da porta abrir." |
-| 15 a 20 s | Virada | Cerimonialista olha o relógio e faz sinal de ok | 18h59 [CAMPO horário real] | "Só que ninguém lá fora percebeu nada." |
-| 20 a 24 s | Reação em silêncio | Porta abre, entrada ou brinde, rosto emocionado (autorizado). Música sobe, sem fala | (sem texto) | (silêncio) |
-| 24 a 28 s | Fechamento | Salão cheio, equipe ao fundo | Comenta DATA | "Ela só viu a festa pronta. Comenta DATA que a gente confere a sua." |
+| 0 a 3 s | Abertura | Salão pronto, luz acesa, porta prestes a abrir | ELA NEM FICOU SABENDO | "Uma hora antes da entrada é quando a gente mais trabalha. E a noiva nem fica sabendo." |
+| 3 a 10 s | Ação | Equipe com roteiro na mão, rádio ou celular, conferindo horário | ROTEIRO · FORNECEDOR · HORÁRIO | "Enquanto ela se arruma, a equipe confere o roteiro minuto a minuto, fala com cada fornecedor e alinha quem entra primeiro." |
+| 10 a 17 s | Ação | Mãos ajustando arranjo, fita, cadeira, luz | O DETALHE QUE NINGUÉM VÊ | "Arranjo no lugar, cadeira alinhada, luz no ponto. Cada detalhe passa pela nossa mão antes da porta abrir." |
+| 17 a 23 s | Virada | Cerimonialista olha o relógio e faz sinal de ok | TUDO CERTO | "E se alguma coisa sai do previsto, a gente resolve ali mesmo. Ninguém vai até ela pedir nada." |
+| 23 a 28 s | Silêncio | Porta abre, entrada ou brinde autorizado. Música sobe | (sem texto) | (silêncio) |
+| 28 a 35 s | Posicionamento | Salão cheio, equipe ao fundo | TUDO EM UM LUGAR SÓ | "É assim no Donna. Você não corre atrás de nada sozinha: é tudo em um lugar só, com uma equipe cuidando do começo ao fim." |
+| 35 a 40 s | CTA | Cerimonialista para a câmera, sorrindo | COMENTA DATA · VEM PRO DONNA | "Quer viver o seu dia assim? Comenta DATA que a gente confere a sua. Vem pro Donna." |
 
-**Takes para gravar (na cobertura C1 ou num evento anterior autorizado):** salão pronto com porta fechada; equipe com roteiro (plano médio, sem rosto de convidado); 3 mãos ajustando detalhes (close); relógio ou celular com horário; sinal de ok; entrada ou brinde autorizado.
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 3 s] Uma hora antes da entrada é quando a gente mais trabalha. E a noiva nem fica sabendo.
+[3 a 10 s] Enquanto ela se arruma, a equipe confere o roteiro minuto a minuto, fala com cada fornecedor e alinha quem entra primeiro.
+[10 a 17 s] Arranjo no lugar, cadeira alinhada, luz no ponto. Cada detalhe passa pela nossa mão antes da porta abrir.
+[17 a 23 s] E se alguma coisa sai do previsto, a gente resolve ali mesmo. Ninguém vai até ela pedir nada.
+[23 a 28 s] (silêncio)
+[28 a 35 s] É assim no Donna. Você não corre atrás de nada sozinha: é tudo em um lugar só, com uma equipe cuidando do começo ao fim.
+[35 a 40 s] Quer viver o seu dia assim? Comenta DATA que a gente confere a sua. Vem pro Donna.
+```
+**Takes (na cobertura C1 ou num evento anterior autorizado):** salão pronto com porta fechada; equipe com roteiro (plano médio, sem rosto de convidado); 3 mãos ajustando detalhes (close); relógio ou celular com horário; sinal de ok; entrada ou brinde autorizado; rosto da cerimonialista para o fechamento (3 versões).
 Imprevisto real nunca aparece nem é descrito. A fala é genérica de propósito.
-
 **Capa:** `ELA NEM FICOU SABENDO` · quadro: salão pronto com a porta.
-**Edição:** corte a cada 2 a 3 s; sem zoom agressivo; música baixa até 20 s, sobe na entrada, cai no CTA; legenda queimada com destaque em "nem".
-**Trilha:** instrumental tensa e leve até 15 s, vira emotiva na entrada.
+**Edição:** corte a cada 2 a 3 s; sem zoom agressivo; música baixa sob a fala, sobe na entrada, cai no posicionamento; legenda queimada com destaque em "nem" e em "tudo em um lugar só".
+**Trilha:** instrumental tensa e leve até 17 s, vira emotiva na entrada.
+
+**CTA:** Comenta DATA · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
 Cerimonial de casamento em Vila Velha é tudo o que você não vê no dia.
 
-Roteiro conferido, fornecedor alinhado e horário cuidado enquanto a noiva se arruma. Ela só precisa entrar.
+Enquanto a noiva se arruma, a equipe confere o roteiro, alinha cada fornecedor e cuida do horário. Ela só precisa entrar.
 
-Comenta DATA que a gente te chama no direct para conferir a sua.
+No Donna é tudo em um lugar só, do roteiro ao último brinde.
+
+Comenta DATA que a gente te chama no direct para conferir a sua. Vem pro Donna.
 
 #cerimonialvilavelha #casamentovilavelha #noivases #cerimonialistaes
 ```
-
-**Checklist de gravação:** luz do salão ligada antes de gravar · celular em 4K 30 fps, vertical · roteiro de papel sem nome ou dado de cliente visível · autorização de imagem de quem aparece no rosto · 3 segundos de sobra em cada take.
+**Checklist de gravação:** luz do salão ligada antes de gravar · celular em 4K 30 fps, vertical · roteiro de papel sem nome ou dado de cliente visível · autorização de imagem de quem aparece no rosto · lapela no fechamento · 3 segundos de sobra em cada take.
 
 ---
 
-### R2 · "3 coisas que a cerimonialista resolve e você nem sabia"
-Semana 1, sexta, 19h · ~32 s · Formato: rosto na câmera + cortes de bastidor · Pilar: bastidor e rosto · Funil: meio · Evidência B
+### R2 · "3 coisas que você não resolve sozinha no Donna"
+Semana 1, sexta, 19h · ~42 s · Formato: rosto na câmera + cortes de bastidor · Pilar: bastidor e rosto · Funil: meio · Evidência B
 
 Rosto: [CONFIRMAR COM A DONNA quem é a cara da marca: a Donna ou alguém da equipe, com nome na tela].
 
-**Gancho escolhido:** curiosidade. "Três coisas que eu resolvo no seu casamento e você nem fica sabendo."
-Alternativas: 1) negação: "Cerimonialista não é só quem organiza a entrada." 2) pergunta: "Você sabe o que a cerimonialista faz enquanto você dança?"
-Por quê: rosto + lista curta segura e cria personagem recorrente (padrão Momentus).
+**Gancho escolhido:** curiosidade. "Três coisas que você não precisa resolver sozinha quando vem pro Donna."
+Alternativas: 1) negação: "Cerimonial não é só quem organiza a entrada." 2) pergunta: "Você sabe o que a gente faz enquanto você dança?"
+Por quê: rosto + lista curta segura e cria personagem recorrente. Cada item mostra um peso que sai das costas da cliente, e o fim amarra tudo no Donna.
 
 | Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
 |---|---|---|---|---|
-| 0 a 2 s | Abertura | Cerimonialista no salão, olhando para a câmera, roteiro na mão | VOCÊ NEM SABIA | "Três coisas que eu resolvo no seu casamento e você nem fica sabendo." |
-| 2 a 9 s | Item 1 | Corte: equipe falando com fornecedor na montagem | 1. FORNECEDOR ALINHADO | "Um: fornecedor chegando no horário certo e sabendo onde montar." |
-| 9 a 16 s | Item 2 | Corte: cerimonialista resolvendo algo discreto no canto | 2. IMPREVISTO SEM TE CHAMAR | "Dois: imprevisto resolvido sem ninguém ir te chamar na mesa." |
-| 16 a 24 s | Item 3 (virada) | Volta ao rosto, tom de segredo | 3. O TEMPO DA FESTA | "E o três, que quase ninguém pensa: o tempo. Brinde, valsa e pista na hora em que a festa está no auge." |
-| 24 a 27 s | Reação em silêncio | Pista cheia ou valsa autorizada, sem fala | (sem texto) | (silêncio) |
-| 27 a 32 s | Fechamento | Rosto de novo | Comenta CHECKLIST | "Quer saber o que perguntar antes de fechar? Comenta CHECKLIST." |
+| 0 a 3 s | Abertura | Cerimonialista no salão, roteiro na mão, olhando para a câmera | VOCÊ NÃO RESOLVE SOZINHA | "Três coisas que você não precisa resolver sozinha quando vem pro Donna." |
+| 3 a 11 s | Item 1 | Corte: equipe falando com fornecedor na montagem | 1. FORNECEDOR ALINHADO | "Um: fornecedor. A gente alinha horário de chegada, lugar de montagem e o que cada um precisa. Você não passa o dia no telefone." |
+| 11 a 19 s | Item 2 | Corte: cerimonialista resolvendo algo discreto, de costas | 2. IMPREVISTO LONGE DA SUA MESA | "Dois: imprevisto. Se alguma coisa sai do roteiro, quem resolve é a equipe. Ninguém vai até a sua mesa te chamar." |
+| 19 a 28 s | Item 3 (virada) | Volta ao rosto, tom de segredo | 3. O TEMPO DA FESTA | "E o três, que quase ninguém pensa: o tempo. Entrada, brinde, valsa e pista na hora em que a festa está no auge." |
+| 28 a 31 s | Silêncio | Pista cheia ou valsa autorizada | (sem texto) | (silêncio) |
+| 31 a 37 s | Posicionamento | Rosto | TUDO EM UM LUGAR SÓ | "No Donna é tudo em um lugar só. Uma equipe cuidando da sua festa do começo ao fim." Opcional, só com a confirmação nº 18: "[CONFIRMAR COM A DONNA: o que entra no tudo]." |
+| 37 a 42 s | CTA | Rosto, sorrindo | COMENTA DATA · VEM PRO DONNA | "Comenta DATA que a gente confere a sua data com você. Vem pro Donna." |
 
-**Takes:** rosto no salão (3 versões da abertura); fornecedor chegando; cerimonialista resolvendo de costas, sem mostrar o problema; valsa ou pista autorizada.
-**Capa:** `O QUE VOCÊ NEM SABIA` · quadro: rosto com roteiro na mão. Nome e função na tela nos 3 primeiros segundos: [CAMPO nome] · cerimonialista.
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 3 s] Três coisas que você não precisa resolver sozinha quando vem pro Donna.
+[3 a 11 s] Um: fornecedor. A gente alinha horário de chegada, lugar de montagem e o que cada um precisa. Você não passa o dia no telefone.
+[11 a 19 s] Dois: imprevisto. Se alguma coisa sai do roteiro, quem resolve é a equipe. Ninguém vai até a sua mesa te chamar.
+[19 a 28 s] E o três, que quase ninguém pensa: o tempo. Entrada, brinde, valsa e pista na hora em que a festa está no auge.
+[28 a 31 s] (silêncio)
+[31 a 37 s] No Donna é tudo em um lugar só. Uma equipe cuidando da sua festa do começo ao fim. [CONFIRMAR COM A DONNA: o que entra no tudo].
+[37 a 42 s] Comenta DATA que a gente confere a sua data com você. Vem pro Donna.
+```
+**Takes:** rosto no salão (3 versões da abertura e do fechamento); fornecedor chegando; cerimonialista resolvendo de costas, sem mostrar o problema; valsa ou pista autorizada.
+**Capa:** `VOCÊ NÃO RESOLVE SOZINHA` · quadro: rosto com roteiro na mão. Nome e função na tela nos 3 primeiros segundos: [CAMPO nome] · cerimonialista.
 **Edição:** corte seco entre itens, número grande no canto; legenda com destaque na palavra-chave de cada item.
-**Trilha:** batida leve, ~100 BPM, bem baixa sob a fala.
+**Trilha:** batida leve, por volta de 100 BPM, bem baixa sob a fala.
+
+**CTA:** Comenta DATA · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
@@ -265,36 +299,49 @@ Cerimonialista em Vila Velha resolve muito mais que a entrada da noiva.
 
 Fornecedor no horário, imprevisto resolvido longe da sua mesa e o tempo certo de cada momento. Você só percebe que deu tudo certo.
 
-Comenta CHECKLIST que a gente te manda no direct o que perguntar antes de fechar seu cerimonial.
+No Donna é tudo em um lugar só, com uma equipe do começo ao fim.
+
+Comenta DATA que a gente te chama no direct para conferir a sua data. Vem pro Donna.
 
 #cerimonialvilavelha #cerimonialistaes #casamentovilavelha #15anosvilavelha
 ```
-Sem checklist aprovado: trocar a frase final por "Comenta DATA que a gente te chama no direct para conferir a sua data." e a fala final igual.
-
 **Checklist de gravação:** microfone de lapela · luz de frente no rosto, sem contraluz · gravar a abertura 3 vezes com energias diferentes · nome da pessoa confirmado por escrito · nenhum rosto de cliente sem autorização.
 
 ---
 
 ### R3 · "3 erros que encarecem seu casamento"
-Semana 2, quinta, 19h · ~32 s · Formato: rosto + B-roll · Pilar: educação · Funil: meio · Evidência B
+Semana 2, quinta, 19h · ~44 s · Formato: rosto + B-roll · Pilar: educação · Funil: meio · Evidência B
 
-**Gancho escolhido:** tensão. "Três erros que deixam seu casamento mais caro."
+**Gancho escolhido:** tensão. "Três erros que deixam o seu casamento mais caro. O terceiro é o mais comum."
 Alternativas: 1) pergunta: "Seu casamento está ficando caro e você não sabe por quê?" 2) negação: "Não fecha nenhum fornecedor antes de ver isso."
-Por quê: risco de perder dinheiro é a dor mais concreta de quem está orçando.
+Por quê: risco de perder dinheiro é a dor mais concreta de quem está orçando. A solução natural dos três erros é ter tudo amarrado num lugar só.
 
 | Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
 |---|---|---|---|---|
-| 0 a 2 s | Abertura | Mão folheando lista ou planilha desfocada (sem valores reais) | ERROS QUE CUSTAM CARO | "Três erros que deixam seu casamento mais caro." |
-| 2 a 9 s | Erro 1 | Corte: salão vazio, cerimonialista andando | 1. NÃO PERGUNTAR O QUE ESTÁ INCLUÍDO | "Um: fechar o espaço sem perguntar o que está incluído." |
-| 9 a 17 s | Erro 2 | Corte: montagem com muita gente ao mesmo tempo | 2. FORNECEDOR SEM HORÁRIO DE MONTAGEM | "Dois: contratar fornecedor sem alinhar horário de montagem. Aí vem hora extra." |
-| 17 a 24 s | Erro 3 (virada) | Rosto para a câmera | 3. CERIMONIAL NO FINAL | "E o mais comum: deixar o cerimonial para o final, quando as decisões já foram tomadas." |
-| 24 a 27 s | Reação em silêncio | Salão pronto, câmera passando devagar | (sem texto) | (silêncio) |
-| 27 a 32 s | Fechamento | Rosto | Salva antes de fechar | "Salva para revisar antes de fechar qualquer fornecedor." |
+| 0 a 3 s | Abertura | Mão folheando lista ou planilha desfocada (sem valores reais) | ERROS QUE CUSTAM CARO | "Três erros que deixam o seu casamento mais caro. O terceiro é o mais comum." |
+| 3 a 12 s | Erro 1 | Corte: salão vazio, cerimonialista andando | 1. NÃO PERGUNTAR O QUE ESTÁ INCLUÍDO | "Um: fechar o espaço sem perguntar o que está incluído. Depois aparece custo de coisa que você achava que já vinha junto." |
+| 12 a 21 s | Erro 2 | Corte: montagem com muita gente ao mesmo tempo | 2. CADA FORNECEDOR POR CONTA PRÓPRIA | "Dois: contratar cada fornecedor por conta própria, sem alinhar horário de montagem. Um chega antes, outro depois, e aí vem hora extra." |
+| 21 a 30 s | Erro 3 (virada) | Rosto para a câmera, plano mais fechado | 3. CERIMONIAL NO FINAL | "E o mais comum: deixar o cerimonial para o final, quando as decisões já foram tomadas e não dá mais para corrigir." |
+| 30 a 33 s | Silêncio | Salão pronto, câmera passando devagar | (sem texto) | (silêncio) |
+| 33 a 40 s | Posicionamento | Rosto | TUDO EM UM LUGAR SÓ | "Por isso, no Donna, é tudo em um lugar só. Você decide com a gente desde o começo e não fica remendando escolha separada." |
+| 40 a 44 s | CTA | Rosto, sorrindo | COMENTA DATA · VEM PRO DONNA | "Antes de fechar qualquer coisa, comenta DATA e conversa com a gente. Vem pro Donna." |
 
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 3 s] Três erros que deixam o seu casamento mais caro. O terceiro é o mais comum.
+[3 a 12 s] Um: fechar o espaço sem perguntar o que está incluído. Depois aparece custo de coisa que você achava que já vinha junto.
+[12 a 21 s] Dois: contratar cada fornecedor por conta própria, sem alinhar horário de montagem. Um chega antes, outro depois, e aí vem hora extra.
+[21 a 30 s] E o mais comum: deixar o cerimonial para o final, quando as decisões já foram tomadas e não dá mais para corrigir.
+[30 a 33 s] (silêncio)
+[33 a 40 s] Por isso, no Donna, é tudo em um lugar só. Você decide com a gente desde o começo e não fica remendando escolha separada.
+[40 a 44 s] Antes de fechar qualquer coisa, comenta DATA e conversa com a gente. Vem pro Donna.
+```
 **Takes:** close da lista desfocada; salão vazio com caminhada; montagem movimentada; rosto (3 versões); salão pronto em travelling lento.
 **Capa:** `ERROS QUE CUSTAM CARO` · quadro: rosto sério com lista na mão.
 **Edição:** número grande a cada erro; o erro 3 com pausa de meio segundo antes da fala.
 **Trilha:** piano tenso que alivia no salão pronto.
+
+**CTA:** Comenta DATA · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
@@ -302,141 +349,195 @@ Casamento em Vila Velha fica caro quando a decisão vem antes do roteiro.
 
 Antes de assinar, pergunta o que está incluído, alinha o horário de montagem de cada fornecedor e chama o cerimonial cedo, quando ainda dá para escolher.
 
-Salva para revisar antes de fechar fornecedor.
+No Donna é tudo em um lugar só, decidido junto desde o começo.
+
+Comenta DATA que a gente te chama no direct antes de você fechar qualquer coisa. Vem pro Donna.
 
 #casamentovilavelha #noivases #cerimonialvilavelha #casamentoes
 ```
-
 **Checklist de gravação:** nenhum contrato, valor ou nome real legível · lapela · gravar a fala do erro 3 em plano mais fechado · 2 versões do fechamento.
 
 ---
 
 ### R4 · "É só uma festinha simples"
-Semana 3, segunda, 19h · ~22 s · Formato: humor encenado pela equipe · Pilar: humor · Funil: topo · Evidência B
+Semana 3, segunda, 19h · ~30 s · Formato: humor encenado pela equipe + fala no fim · Pilar: humor · Funil: topo · Evidência B
 
 **Gancho escolhido:** identificação. Texto "É SÓ UMA FESTINHA SIMPLES" com a cara da equipe.
 Alternativas: 1) "Toda cliente começa assim." 2) "O planejamento de uma festa simples, na prática."
-Por quê: situação que toda noiva e toda mãe de debutante reconhece; gera marcação. Encenado pela equipe, ninguém real é exposto.
+Por quê: situação que toda noiva e toda mãe de debutante reconhece; gera marcação. Encenado pela equipe, ninguém real é exposto. A virada mostra que, no Donna, a festa pode crescer sem a cliente correr atrás de tudo.
 
 | Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
 |---|---|---|---|---|
-| 0 a 2 s | Abertura | Pessoa da equipe sorri, levanta a sobrancelha para a câmera | É SÓ UMA FESTINHA SIMPLES | (som ambiente) |
-| 2 a 12 s | Ação principal | Cortes rápidos (1 s cada) da equipe anotando pedidos que crescem: lista que não acaba, fita métrica, amostras | + entrada com flores · + valsa · + pista · + brinde · + cabine de fotos | Off: "Começa simples. Depois vem a entrada, a valsa, a pista, o brinde..." |
-| 12 a 16 s | Reação em silêncio | Equipe se entreolha e ri; corta para o salão pronto | (sem texto) | (silêncio, só música) |
-| 16 a 22 s | Fechamento | Salão cheio e família emocionada (autorizada) | E você, decide de primeira ou muda de ideia? | Off: "Simples assim." |
+| 0 a 2 s | Abertura | Pessoa da equipe sorri e levanta a sobrancelha para a câmera | É SÓ UMA FESTINHA SIMPLES | (som ambiente) |
+| 2 a 12 s | Ação | Cortes rápidos (1 s cada) da equipe anotando pedidos que crescem: lista que não acaba, fita métrica, amostras | + entrada · + valsa · + pista · + brinde · + cabine de fotos | Off: "Começa simples. Depois vem a entrada, a valsa, a pista, o brinde, a cabine de fotos..." |
+| 12 a 16 s | Reação em silêncio | Equipe se entreolha e ri | (sem texto) | (silêncio, só música) |
+| 16 a 24 s | Virada | Rosto da equipe, rindo | A GENTE ADORA QUANDO CRESCE | "E tá tudo bem. A gente adora quando cresce, porque no Donna você não sai atrás de cada coisa: é tudo em um lugar só." |
+| 24 a 30 s | CTA | Salão cheio e família emocionada (autorizada) | DECIDE DE PRIMEIRA? · VEM PRO DONNA | "E você, decide tudo de primeira ou muda de ideia no caminho? Conta aqui. Vem pro Donna." |
 
-**Takes:** 3 reações da equipe para a câmera; caderno com lista crescendo (escrita na hora, sem nome real); fita métrica, amostras de tecido ou flor; salão pronto; momento de família autorizado.
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 2 s] (som ambiente)
+[2 a 12 s] Começa simples. Depois vem a entrada, a valsa, a pista, o brinde, a cabine de fotos...
+[12 a 16 s] (silêncio, só música)
+[16 a 24 s] E tá tudo bem. A gente adora quando cresce, porque no Donna você não sai atrás de cada coisa: é tudo em um lugar só.
+[24 a 30 s] E você, decide tudo de primeira ou muda de ideia no caminho? Conta aqui. Vem pro Donna.
+```
+**Takes:** 3 reações da equipe para a câmera; caderno com lista crescendo (escrita na hora, sem nome real); fita métrica, amostras de tecido ou flor; rosto para a virada; salão pronto; momento de família autorizado.
 **Capa:** `SÓ UMA FESTINHA SIMPLES` · quadro: reação da equipe.
 **Edição:** cortes no tempo da batida; textos entrando um por vez, empilhando.
-**Trilha:** áudio divertido em alta no Instagram, escolhido na hora da postagem.
+**Trilha:** áudio divertido em alta no Instagram, escolhido na hora da postagem; baixa na virada falada.
+
+**CTA:** Comenta sua resposta · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
 Toda festa simples em Vila Velha começa com uma lista pequena.
 
-Depois vem a entrada, a valsa, a pista e a família inteira emocionada. A gente adora quando cresce.
+Depois vem a entrada, a valsa, a pista e a família inteira emocionada. No Donna a gente adora quando cresce, porque é tudo em um lugar só.
 
-Você é do time que decide tudo de primeira ou muda de ideia no caminho? Conta aqui.
+Você é do time que decide tudo de primeira ou muda de ideia no caminho? Conta aqui. Vem pro Donna.
 
 #cerimonialvilavelha #15anosvilavelha #casamentovilavelha #noivases
 ```
-
 **Checklist de gravação:** nada de imitar cliente real nem frase real de cliente · só equipe em cena · 3 a 4 pedidos na lista, legíveis · ensaiar as reações 2 vezes.
 
 ---
 
 ### R5 · "Kit que salva o dia"
-Semana 4, segunda, 19h · ~28 s · Formato: mãos + rosto · Pilar: bastidor · Funil: meio · Evidência C (formato comum no nicho, sem dado da região)
+Semana 4, segunda, 19h · ~40 s · Formato: mãos + rosto · Pilar: bastidor · Funil: meio · Evidência C (formato comum no nicho, sem dado da região)
 
 Itens do kit: [CONFIRMAR COM A DONNA os itens reais]. Mostrar só o que existe.
 
 **Gancho escolhido:** objeto + promessa. Kit abrindo, "KIT QUE SALVA O DIA".
-Alternativas: 1) "O que tem na bolsa de uma cerimonialista." 2) "Isso aqui já salvou casamento e 15 anos."
-Por quê: objeto concreto, curiosidade visual, fácil de salvar.
+Alternativas: 1) "O que tem na bolsa de uma cerimonialista." 2) "Isso aqui vai comigo em todo casamento e 15 anos."
+Por quê: objeto concreto, curiosidade visual, fácil de salvar. A virada tira o foco do objeto e coloca na equipe do Donna.
 
 | Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
 |---|---|---|---|---|
-| 0 a 2 s | Abertura | Kit abrindo em cima da mesa, de cima | KIT QUE SALVA O DIA | "Isso aqui já salvou casamento e 15 anos." |
-| 2 a 16 s | Ação principal | Um item real por corte, mão tirando do kit | [CAMPO item 1] · [CAMPO item 2] · [CAMPO item 3] · [CAMPO item 4] | Nome de cada item, 1 frase cada: "[CAMPO item] para [CAMPO uso]." |
-| 16 a 22 s | Virada | Rosto | MAS NÃO É SÓ O KIT | "Só que kit nenhum resolve sozinho. O que salva o dia é roteiro e equipe." |
-| 22 a 24 s | Reação em silêncio | Kit fechando, equipe passando ao fundo | (sem texto) | (silêncio) |
-| 24 a 28 s | Fechamento | Rosto | Comenta CHECKLIST | "Comenta CHECKLIST que a gente te manda o que olhar antes de fechar." |
+| 0 a 3 s | Abertura | Kit abrindo em cima da mesa, de cima | KIT QUE SALVA O DIA | "Isso aqui vai comigo em todo casamento e 15 anos." |
+| 3 a 18 s | Ação | Um item real por corte, mão tirando do kit | [CAMPO item 1] · [CAMPO item 2] · [CAMPO item 3] · [CAMPO item 4] | "[CAMPO item 1] para [CAMPO uso]. [CAMPO item 2] para [CAMPO uso]. [CAMPO item 3] para [CAMPO uso]. [CAMPO item 4] para [CAMPO uso]." |
+| 18 a 26 s | Virada | Rosto | MAS NÃO É SÓ O KIT | "Só que kit nenhum resolve sozinho. O que salva o dia é roteiro revisado e equipe atenta do começo ao fim." |
+| 26 a 28 s | Silêncio | Kit fechando, equipe passando ao fundo | (sem texto) | (silêncio) |
+| 28 a 35 s | Posicionamento | Rosto | TUDO EM UM LUGAR SÓ | "No Donna, o kit, o roteiro e a equipe estão juntos. É tudo em um lugar só, para você só aproveitar." |
+| 35 a 40 s | CTA | Rosto, sorrindo | COMENTA CHECKLIST · VEM PRO DONNA | "Comenta CHECKLIST que a gente te manda o que olhar antes de fechar. Vem pro Donna." |
 
-**Takes:** kit abrindo (de cima, 3 vezes); cada item em close com mão; rosto com a virada; kit fechando.
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 3 s] Isso aqui vai comigo em todo casamento e 15 anos.
+[3 a 18 s] [CAMPO item 1] para [CAMPO uso]. [CAMPO item 2] para [CAMPO uso]. [CAMPO item 3] para [CAMPO uso]. [CAMPO item 4] para [CAMPO uso].
+[18 a 26 s] Só que kit nenhum resolve sozinho. O que salva o dia é roteiro revisado e equipe atenta do começo ao fim.
+[26 a 28 s] (silêncio)
+[28 a 35 s] No Donna, o kit, o roteiro e a equipe estão juntos. É tudo em um lugar só, para você só aproveitar.
+[35 a 40 s] Comenta CHECKLIST que a gente te manda o que olhar antes de fechar. Vem pro Donna.
+```
+**Takes:** kit abrindo (de cima, 3 vezes); cada item em close com mão; rosto com a virada e o fechamento; kit fechando.
 **Capa:** `KIT QUE SALVA O DIA` · quadro: kit aberto de cima.
 **Edição:** corte por item no tempo da música, item nomeado na tela.
+
+**CTA:** Comenta CHECKLIST (sem checklist aprovado: DATA) · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
 Cerimonial em Vila Velha também é estar pronta para o que ninguém planejou.
 
-O kit ajuda. O que segura o dia é roteiro revisado e equipe atenta do começo ao fim.
+O kit ajuda. O que segura o dia é roteiro revisado e equipe atenta do começo ao fim. No Donna é tudo em um lugar só.
 
-Comenta CHECKLIST que a gente te manda no direct o que olhar antes de fechar.
+Comenta CHECKLIST que a gente te manda no direct o que olhar antes de fechar. Vem pro Donna.
 
 #cerimonialistaes #cerimonialvilavelha #casamentovilavelha #15anosvilavelha
 ```
-Sem checklist aprovado: fala e legenda trocam o fim por "Salva para lembrar no seu dia." (CTA: salvar).
-
+Sem checklist aprovado: fala e legenda trocam o CTA por "Comenta DATA que a gente confere a sua. Vem pro Donna."
 **Checklist de gravação:** fundo limpo · luz de cima, sem sombra da mão · só itens confirmados · nenhuma marca de produto em destaque sem motivo.
 
 ---
 
 ### RC1 · "O momento que parou a festa" (da cobertura 1)
-Semana 1, domingo, 18h · ~22 s · Pilar: emoção · Funil: topo · Evidência A
+Semana 1, domingo, 18h · ~30 s · Formato: emoção da cobertura + narração curta no fim · Pilar: emoção · Funil: topo · Evidência A
 
-**Gancho:** o melhor momento da cobertura no primeiro quadro, sem aviso. Texto com o nome do momento: "A ENTRADA DELA", "O PAI NA VALSA" ou "A MÃE QUANDO VIU" [CAMPO conforme o que foi captado].
-Por quê: é o padrão do post de 4.432 curtidas da Angela. Sentimento reconhecível em 2 segundos.
+**Gancho escolhido:** o melhor momento da cobertura no primeiro quadro, sem aviso. Texto com o nome do momento: "A ENTRADA DELA", "O PAI NA VALSA" ou "A MÃE QUANDO VIU" [CAMPO conforme o que foi captado].
+Por quê: é o padrão do post de 4.432 curtidas da Angela. Sentimento reconhecível em 2 segundos. A narração só entra depois da emoção, para assinar o momento como trabalho do Donna.
 
 | Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
 |---|---|---|---|---|
-| 0 a 2 s | Abertura | Pico de emoção: rosto chorando ou sorrindo, família ao lado | [CAMPO momento] | (sem fala, áudio do momento) |
-| 2 a 12 s | Ação principal | 4 a 5 cortes da mesma cena e da festa | [CAMPO local], Vila Velha | (áudio ambiente + música) |
-| 12 a 18 s | Reação em silêncio | Reação da família em câmera lenta leve | (sem texto) | (silêncio) |
-| 18 a 22 s | Fechamento | Salão inteiro, festa acontecendo | Comenta DATA | (sem fala) |
+| 0 a 2 s | Abertura | Pico de emoção: rosto chorando ou sorrindo, família ao lado | [CAMPO momento] | (áudio do momento) |
+| 2 a 12 s | Ação | 4 a 5 cortes da mesma cena e da festa | [CAMPO local], Vila Velha | (áudio ambiente + música) |
+| 12 a 17 s | Silêncio | Reação da família em câmera lenta leve | (sem texto) | (silêncio) |
+| 17 a 25 s | Narração | Salão inteiro, equipe ao fundo | DO ROTEIRO AO BRINDE | Off, voz calma: "A gente cuidou de cada minuto para esse momento acontecer sem ninguém se preocupar com nada. É isso que é ter tudo em um lugar só." |
+| 25 a 30 s | CTA | Festa acontecendo | COMENTA DATA · VEM PRO DONNA | Off: "Quer viver o seu assim? Comenta DATA. Vem pro Donna." |
 
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 2 s] (áudio do momento)
+[2 a 12 s] (áudio ambiente + música)
+[12 a 17 s] (silêncio)
+[17 a 25 s] A gente cuidou de cada minuto para esse momento acontecer sem ninguém se preocupar com nada. É isso que é ter tudo em um lugar só.
+[25 a 30 s] Quer viver o seu assim? Comenta DATA. Vem pro Donna.
+```
 **Capa:** `[CAMPO momento]` em 3 a 5 palavras · quadro: o rosto do pico.
-**Edição:** sem efeito; cor quente e natural; música emotiva já no primeiro quadro.
+**Edição:** sem efeito; cor quente e natural; música emotiva já no primeiro quadro, baixa sob a narração.
+
+**CTA:** Comenta DATA · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
 [CAMPO tipo de evento: Casamento ou 15 anos] em [CAMPO local], Vila Velha, contado pelo momento que ninguém ali esquece.
 
-Quer viver o seu assim? Comenta DATA que a gente te chama no direct.
+Do roteiro ao brinde, tudo em um lugar só, para a família só viver.
+
+Quer viver o seu assim? Comenta DATA que a gente te chama no direct. Vem pro Donna.
 
 #casamentovilavelha #cerimonialvilavelha #noivases #15anosvilavelha
 ```
 Marcar fornecedores com @ conferido (ver seção 8). Só publicar com autorização de imagem da família.
-
-**Checklist:** autorização assinada · nenhuma criança em destaque sem autorização dos responsáveis · rosto de convidado só ao fundo.
+**Checklist:** autorização assinada · nenhuma criança em destaque sem autorização dos responsáveis · rosto de convidado só ao fundo · narração gravada com lapela, em lugar silencioso.
 
 ---
 
 ### RC2 · "Tour do salão pronto" (da cobertura 2)
-Semana 2, domingo, 18h · ~30 s · Pilar: bastidor · Funil: topo · Evidência B (padrão Casarão: tour narrado gera memória e comentário)
+Semana 2, domingo, 18h · ~45 s · Formato: tour narrado andando · Pilar: bastidor · Funil: topo · Evidência B (padrão Casarão: tour narrado gera memória e comentário)
 
 Espaço: [CONFIRMAR COM A DONNA se o evento foi em espaço próprio ou de parceiro] e autorização do espaço para o tour.
 
-**Gancho:** porta abrindo para o salão pronto. Texto "VEM VER COMO FICOU".
-Alternativas: 1) "Do lado de dentro, 1 hora antes da festa." 2) "Cada canto tem um motivo."
+As frases de cada ponto são modelo: ajustar ao que é real naquele salão.
 
-| Tempo | Bloco | Imagem / ação | Texto na tela | Fala (cerimonialista, em off ou andando) |
+**Gancho escolhido:** porta abrindo para o salão pronto. Texto "VEM VER COMO FICOU".
+Alternativas: 1) "Do lado de dentro, uma hora antes da festa." 2) "Cada canto tem um motivo."
+Por quê: o tour leva a pessoa para dentro da festa. A narração mostra que cada canto foi pensado pela mesma equipe.
+
+| Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
 |---|---|---|---|---|
-| 0 a 2 s | Abertura | Porta abrindo, câmera entrando | VEM VER COMO FICOU | "Vem ver como ficou antes de abrir a porta." |
-| 2 a 20 s | Ação principal | Tour de 4 pontos: entrada, cerimônia ou mesa dos noivos, pista, mesa de doces | ENTRADA · MESA · PISTA · DOCES | 1 frase por ponto, dizendo para que serve: "Aqui é onde a família espera a entrada." [CAMPO frases reais do espaço] |
-| 20 a 25 s | Reação em silêncio | Luz da pista acendendo ou salão de cima | (sem texto) | (silêncio) |
-| 25 a 30 s | Fechamento | Cerimonialista na porta | Comenta DATA | "Imagina a sua festa aqui? Comenta DATA." |
+| 0 a 3 s | Abertura | Porta abrindo, câmera entrando | VEM VER COMO FICOU | "Vem ver como ficou, uma hora antes de abrir a porta." |
+| 3 a 9 s | Ponto 1 | Entrada | ENTRADA | "Aqui é a entrada. É onde a família espera e onde a gente segura o tempo certo antes de abrir." |
+| 9 a 15 s | Ponto 2 | Mesa principal | MESA | "Essa é a mesa [CAMPO dos noivos ou da debutante]. Cada detalhe dela foi conferido antes de todo mundo chegar." |
+| 15 a 21 s | Ponto 3 | Pista | PISTA | "A pista fica esperando a hora certa. Quando ela abre, a festa vira outra." |
+| 21 a 27 s | Ponto 4 | Mesa de doces | DOCES | "E aqui o doce espera o brinde, no lugar certo e na hora certa." |
+| 27 a 31 s | Silêncio | Luz da pista acendendo ou salão de cima | (sem texto) | (silêncio) |
+| 31 a 39 s | Posicionamento | Cerimonialista na porta | TUDO EM UM LUGAR SÓ | "Salão pronto, roteiro na mão e equipe no lugar. No Donna é tudo em um lugar só." |
+| 39 a 45 s | CTA | Cerimonialista na porta, sorrindo | COMENTA DATA · VEM PRO DONNA | "Imagina a sua festa aqui? Comenta DATA que a gente confere a sua. Vem pro Donna." |
 
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 3 s] Vem ver como ficou, uma hora antes de abrir a porta.
+[3 a 9 s] Aqui é a entrada. É onde a família espera e onde a gente segura o tempo certo antes de abrir.
+[9 a 15 s] Essa é a mesa [CAMPO dos noivos ou da debutante]. Cada detalhe dela foi conferido antes de todo mundo chegar.
+[15 a 21 s] A pista fica esperando a hora certa. Quando ela abre, a festa vira outra.
+[21 a 27 s] E aqui o doce espera o brinde, no lugar certo e na hora certa.
+[27 a 31 s] (silêncio)
+[31 a 39 s] Salão pronto, roteiro na mão e equipe no lugar. No Donna é tudo em um lugar só.
+[39 a 45 s] Imagina a sua festa aqui? Comenta DATA que a gente confere a sua. Vem pro Donna.
+```
 **Capa:** `VEM VER COMO FICOU` · quadro: salão pronto da porta.
-**Edição:** um plano contínuo por ponto (gimbal ou mão firme), sem transição giratória.
+**Edição:** um plano contínuo por ponto (gimbal ou mão firme), sem transição giratória; nome do ponto na tela.
+
+**CTA:** Comenta DATA · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
-Tour pelo salão pronto, 1 hora antes da festa em [CAMPO local], Vila Velha.
+Tour pelo salão pronto, uma hora antes da festa em [CAMPO local], Vila Velha.
 
-Cada canto foi pensado para um momento: a espera da entrada, a mesa, a pista e o brinde.
+Cada canto foi pensado para um momento: a espera da entrada, a mesa, a pista e o brinde. No Donna é tudo em um lugar só.
 
-Imagina a sua aqui? Comenta DATA que a gente te chama no direct.
+Imagina a sua aqui? Comenta DATA que a gente te chama no direct. Vem pro Donna.
 
 #cerimonialvilavelha #casamentovilavelha #15anosvilavelha #noivases
 ```
@@ -444,41 +545,79 @@ Imagina a sua aqui? Comenta DATA que a gente te chama no direct.
 ---
 
 ### RC3 · "Ela conta" (da cobertura 3)
-Semana 3, domingo, 18h · ~30 s · Pilar: prova · Funil: meio · Evidência B
+Semana 3, domingo, 18h · ~38 s · Formato: depoimento + fechamento da equipe · Pilar: prova · Funil: meio · Evidência B
 
-**Só existe se a cliente der depoimento real, espontâneo e autorizado.** Nenhuma fala é roteirizada. Pergunta que pode ser feita: "Como foi viver o dia?" A resposta é dela.
+**Só existe se a cliente der depoimento real, espontâneo e autorizado.** A fala dela não é roteirizada. Pergunta que pode ser feita: "Como foi viver o dia?" A resposta é dela. Só o fechamento é da equipe.
+
+**Gancho escolhido:** a frase mais forte dela, em close, sem introdução.
+Por quê: prova vinda de quem viveu vale mais que qualquer fala da marca. A equipe só assina no fim.
 
 | Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
 |---|---|---|---|---|
-| 0 a 2 s | Abertura | A frase mais forte dela, em close | [CAMPO trecho real da fala dela] | (fala dela) |
-| 2 a 18 s | Ação principal | Depoimento intercalado com cortes da festa | legenda da fala | (fala dela) |
-| 18 a 24 s | Reação em silêncio | Ela na festa, rindo ou abraçando a família | (sem texto) | (silêncio) |
-| 24 a 30 s | Fechamento | Salão | Chama no WhatsApp | (sem fala) |
+| 0 a 3 s | Abertura | A frase mais forte dela, em close | [CAMPO trecho real da fala dela] | (fala dela) |
+| 3 a 20 s | Ação | Depoimento intercalado com cortes da festa | legenda da fala | (fala dela) |
+| 20 a 25 s | Silêncio | Ela na festa, rindo ou abraçando a família | (sem texto) | (silêncio) |
+| 25 a 33 s | Fechamento | Rosto da cerimonialista ou off | É PARA ISSO QUE A GENTE EXISTE | "Ouvir isso é o que faz a gente cuidar de cada detalhe, do roteiro ao último brinde, tudo em um lugar só." |
+| 33 a 38 s | CTA | Salão | CHAMA NO WHATSAPP · VEM PRO DONNA | "Quer ser a próxima? Chama a gente no WhatsApp pelo link da bio. Vem pro Donna." |
+
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 3 s] (fala dela)
+[3 a 20 s] (fala dela)
+[20 a 25 s] (silêncio)
+[25 a 33 s] Ouvir isso é o que faz a gente cuidar de cada detalhe, do roteiro ao último brinde, tudo em um lugar só.
+[33 a 38 s] Quer ser a próxima? Chama a gente no WhatsApp pelo link da bio. Vem pro Donna.
+```
+
+**CTA:** WhatsApp da bio · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
 [CAMPO Casamento ou 15 anos] em Vila Velha, contado por quem viveu o dia.
 
-Quer conferir se a sua data está livre? Chama no WhatsApp pelo link da bio.
+Do roteiro ao último brinde, tudo em um lugar só.
+
+Quer ser a próxima? Chama no WhatsApp pelo link da bio. Vem pro Donna.
 
 #casamentovilavelha #cerimonialvilavelha #noivases #15anosvilavelha
 ```
-**Plano B sem autorização:** Reel "Antes da porta abrir", bastidor da equipe na cobertura 3 (mesma estrutura do R1, sem fala de cliente), com "Comenta DATA".
+**Plano B sem autorização:** Reel "Antes da porta abrir", bastidor da equipe na cobertura 3 (mesma estrutura e falas do R1, sem fala de cliente), com "Comenta DATA. Vem pro Donna."
 
 ---
 
 ### RC4 · "A família inteira" (da cobertura 4)
-Semana 4, domingo, 18h · ~22 s · Pilar: emoção · Funil: topo · Evidência A
+Semana 4, domingo, 18h · ~30 s · Formato: emoção da família + narração curta no fim · Pilar: emoção · Funil: topo · Evidência A
 
-Mesma construção do RC1, com o foco na família: pais, avós, irmãos.
-Abertura (0 a 2 s): o abraço ou a reação de família mais forte, texto "QUANDO A FAMÍLIA VIU" [CAMPO conforme a cena]. Ação (2 a 12 s): cortes da festa. Reação em silêncio (12 a 18 s): olhares da família. Fechamento (18 a 22 s): salão e "Comenta DATA".
+**Gancho escolhido:** o abraço ou a reação de família mais forte, texto "QUANDO A FAMÍLIA VIU" [CAMPO conforme a cena].
+Por quê: mesma construção do RC1, com o foco em pais, avós e irmãos. A narração liga a emoção da família ao cuidado do Donna.
+
+| Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
+|---|---|---|---|---|
+| 0 a 2 s | Abertura | O abraço ou a reação de família mais forte | QUANDO A FAMÍLIA VIU | (áudio do momento) |
+| 2 a 12 s | Ação | Cortes da festa | [CAMPO local], Vila Velha | (áudio ambiente + música) |
+| 12 a 17 s | Silêncio | Olhares da família | (sem texto) | (silêncio) |
+| 17 a 25 s | Narração | Salão, equipe ao fundo | A FESTA É DE QUEM CELEBRA | Off: "A festa é de quem celebra. O momento é da família inteira. E enquanto eles vivem isso, a gente cuida de tudo, em um lugar só." |
+| 25 a 30 s | CTA | Festa acontecendo | COMENTA DATA · VEM PRO DONNA | Off: "Quer o seu assim? Comenta DATA. Vem pro Donna." |
+
+**Fala completa (para ler no teleprompter):**
+```
+[0 a 2 s] (áudio do momento)
+[2 a 12 s] (áudio ambiente + música)
+[12 a 17 s] (silêncio)
+[17 a 25 s] A festa é de quem celebra. O momento é da família inteira. E enquanto eles vivem isso, a gente cuida de tudo, em um lugar só.
+[25 a 30 s] Quer o seu assim? Comenta DATA. Vem pro Donna.
+```
 **Capa:** `QUANDO A FAMÍLIA VIU`.
+
+**CTA:** Comenta DATA · fechamento sempre com "Vem pro Donna".
 
 **Legenda pronta:**
 ```
 [CAMPO Casamento ou 15 anos] em [CAMPO local], Vila Velha. A festa é de quem celebra, o momento é da família inteira.
 
-Quer o seu assim? Comenta DATA que a gente te chama no direct.
+Enquanto eles vivem, a gente cuida de tudo, em um lugar só.
+
+Quer o seu assim? Comenta DATA que a gente te chama no direct. Vem pro Donna.
 
 #casamentovilavelha #15anosvilavelha #cerimonialvilavelha #noivases
 ```
@@ -508,7 +647,7 @@ Ficou noiva e não sabe por onde começar o casamento em Vila Velha? Começa pel
 
 Data e convidados primeiro. Depois orçamento, espaço e cerimonial, fornecedores e roteiro. Quando a ordem inverte, a conta costuma subir.
 
-Salva para revisar com seu noivo.
+Salva para revisar com seu noivo. Vem pro Donna.
 
 #noivases #casamentovilavelha #cerimonialvilavelha #casamentoes
 ```
@@ -524,7 +663,7 @@ Agenda de casamento e 15 anos em Vila Velha [CONFIRMAR COM A DONNA anos que pode
 
 Na primeira mensagem, manda tipo de evento, data, local e número de convidados. Assim a gente confere sua data mais rápido.
 
-Chama no WhatsApp pelo link da bio.
+Chama no WhatsApp pelo link da bio. Vem pro Donna.
 
 #cerimonialvilavelha #casamentovilavelha #15anosvilavelha #noivases
 ```
@@ -550,7 +689,7 @@ Orçamento de cerimonial em Vila Velha sai mais rápido quando a primeira mensag
 
 Tipo de evento, data, local, convidados e o que já está fechado. Com isso a gente já entende como pode ajudar.
 
-Comenta DATA que a gente te chama no direct.
+Comenta DATA que a gente te chama no direct. Vem pro Donna.
 
 #cerimonialvilavelha #casamentovilavelha #15anosvilavelha #cerimonialistaes
 ```
@@ -576,7 +715,7 @@ Cerimonial de casamento em Vila Velha não é tudo igual, e a escolha muda o seu
 
 O formato certo depende do que você já fechou e de quanto tempo tem até a data.
 
-Comenta DATA que a gente te explica no direct qual faz sentido para o seu evento.
+Comenta DATA que a gente te explica no direct qual faz sentido para o seu evento. Vem pro Donna.
 
 #cerimonialvilavelha #casamentovilavelha #noivases #cerimonialistaes
 ```
@@ -592,7 +731,7 @@ O Baile do Donna nos Embalos dos Anos 80 virou assunto em Vila Velha por meses.
 
 Teve pista cheia, figurino caprichado e muita gente comentando até hoje.
 
-Quem você levaria para a próxima edição? Marca aqui.
+Quem você levaria para a próxima edição? Marca aqui. Vem pro Donna.
 
 #bailedodonna #festavilavelha #vilavelhaes
 ```
@@ -607,7 +746,7 @@ Salão de casamento em [CAMPO local], Vila Velha, do vazio ao brinde.
 
 A foto bonita é o final. Antes dela teve montagem, roteiro revisado e equipe conferindo cada horário.
 
-Manda para quem vai casar.
+Manda para quem vai casar. Vem pro Donna.
 
 #casamentovilavelha #cerimonialvilavelha #noivases #decoracaocasamentoes
 ```
@@ -617,7 +756,7 @@ Slides: capa "5 momentos que *ninguém esquece*" · entrada · cerimônia ou hom
 ```
 [CAMPO Casamento ou 15 anos] em Vila Velha em 5 momentos: entrada, homenagem, valsa, brinde e pista.
 
-Qual foi o seu preferido? Marca quem vai viver isso em breve.
+Qual foi o seu preferido? Marca quem vai viver isso em breve. Vem pro Donna.
 
 #casamentovilavelha #15anosvilavelha #cerimonialvilavelha #noivases
 ```
@@ -629,7 +768,7 @@ Antes e depois de uma festa em [CAMPO local], Vila Velha.
 
 Entre uma foto e outra tem horário de montagem, fornecedor alinhado e equipe atenta.
 
-Salva para lembrar disso quando for montar a sua.
+Salva para lembrar disso quando for montar a sua. Vem pro Donna.
 
 #cerimonialvilavelha #casamentovilavelha #15anosvilavelha #decoracaocasamentoes
 ```
@@ -641,7 +780,7 @@ Um mês de casamento e 15 anos em Vila Velha, do bastidor ao brinde.
 
 Obrigada a cada família que confiou o dia à equipe Donna.
 
-Quer a sua data aqui? Comenta DATA que a gente te chama no direct.
+Quer a sua data aqui? Comenta DATA que a gente te chama no direct. Vem pro Donna.
 
 #cerimonialvilavelha #casamentovilavelha #15anosvilavelha #noivases
 ```
@@ -965,7 +1104,8 @@ Repetir: [ ] · Mudar: [ ] · Preciso da Donna: [ ]
 14. Se aprova um "a partir de" para a resposta de "quanto custa".
 15. Se aprova a hashtag própria #bailedodonna.
 16. Escolha da bio (1, 2 ou 3) e do nome do perfil.
-17. Data de início do plano (sugestão: 04/01/2027).
+17. Data de início do plano (está em 15/12/2026; Donna confirma se vale).
+18. O que entra no "tudo em um lugar só": a lista exata do que o Donna oferece, para citar na fala e na legenda.
 
 ---
 

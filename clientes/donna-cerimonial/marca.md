@@ -13,3 +13,9 @@ nada de preço, pacote, capacidade, agenda, vaga, prêmio, depoimento ou anos de
 nunca expor cliente, criança, fornecedor ou imprevisto real; depoimento só real e autorizado.
 
 Plano em uso: `plano-mensal-01.md` (base: análise de concorrentes de 15/12/2026).
+
+## Posicionamento e bordão
+
+- O Donna é o cerimonial que resolve tudo em um lugar só. Na fala: "no Donna", no masculino.
+- Bordão: **"Vem pro Donna"**. Fecha todo CTA como assinatura, depois da ação pedida, nunca no lugar dela.
+- O que entra no "tudo": [CONFIRMAR COM A DONNA] (confirmação nº 18). Até lá, não listar serviço.

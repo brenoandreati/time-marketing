@@ -6,6 +6,7 @@ const src=h.slice(h.indexOf('const WPP'),h.indexOf('/* ---------- Estado'));
 const slSrc=h.slice(h.indexOf('const SL={'),h.indexOf('/* ---------- Planejamento de stories'));
 eval(src.replace(/const /g,'var ')+slSrc.replace('const SL','var SL'));
 
+const LOGO='data:image/png;base64,'+fs.readFileSync(ROOT+'/logo-donna.png').toString('base64');
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SEG=new Date(2026,11,14),INI=new Date(2026,11,15);
 const dt=p=>{const d=new Date(2026,11,14+p.o);return d<INI?INI:d};
@@ -105,8 +106,8 @@ section{page-break-before:always}section.nb{page-break-before:auto}
 table{width:100%;border-collapse:collapse;font-size:9.5pt}td,th{border-bottom:1px solid #e6dcc6;padding:1.8mm 1.5mm;text-align:left;vertical-align:top}th{color:#7d7461;font-size:8.5pt}
 .chk{display:inline-block;width:3.5mm;height:3.5mm;border:1px solid #9c7428;border-radius:.7mm;margin-right:1.5mm;vertical-align:-.5mm}
 </style></head><body>
-<div class="cover"><div class="wm gold">Donna</div><div class="sub gold">Cerimonial &amp; Eventos</div>${ORN}
-<h1>Planejamento de Instagram</h1><p>De 15 de dezembro de 2026 a 12 de janeiro de 2027</p><p>Documento para a sua aprovação</p><div class="bord gold">Vem pro Donna</div></div>
+<div class="cover"><img src="${LOGO}" alt="Donna Cerimonial &amp; Eventos" style="width:105mm;height:auto">
+<h1>Planejamento de Instagram</h1><p>De 15 de dezembro de 2026 a 12 de janeiro de 2027</p><p>Documento para a sua aprovação</p><svg viewBox="0 0 300 60" style="width:80mm;height:auto;margin-top:12mm"><defs><linearGradient id="gdb" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="112"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".45" stop-color="#d4af5a"/><stop offset="1" stop-color="#9c7428"/></linearGradient></defs><text x="150" y="44" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="url(#gdb)">Vem pro Donna</text></svg></div>
 
 <section class="nb"><p class="kick">Resumo em 1 minuto</p><h2>O que vamos fazer neste mês</h2>
 <p>O objetivo do mês é um só: <b>transformar quem vê o Instagram em conversa no WhatsApp</b>, para você conferir a data e mandar orçamento. Seguidor é consequência.</p>

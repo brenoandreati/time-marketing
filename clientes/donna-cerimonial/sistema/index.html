@@ -592,9 +592,11 @@ const AMOSTRA={capa:{tpl:'capa',kicker:'Guia da noiva',titulo:'Ficou noiva? Come
 const REGRAS_VIS=['Foto real do Donna sempre que existir. As fotos de banco (Pexels) que já vêm nas peças são ilustrativas: servem para dica e capa, nunca como se fossem evento, equipe ou cliente da Donna.','Dourado sobre preto. Em cima de foto, só com a película escura do modelo Capa.','Um título curto por slide. Texto de apoio em até 3 linhas.','Um CTA por peça, no último slide.','Sem neon, glitch, brilho exagerado ou fonte nova fora das três da marca.','Nenhum preço, pacote, vaga, data ou número sem confirmação da Donna. Campo [entre colchetes] avisa e não deve ir ao ar.','Story: topo e base ficam livres porque a interface do Instagram cobre. Os modelos já respeitam essa margem.','Sem travessão nem dois hífens no texto da arte, igual à legenda.'];
 
 /* Slides iniciais de cada peça, tirados do roteiro do plano */
-const FOTOS={"P1":["29734252","28353120","6963925","29624022","4238353","4101413","35760245"],"P2":["17668838"],"CC1":["13834493","19024676","1128783","36028895","31254023","34474711","36723523"],"CC2":["15964956","40479999","8815315","28123410","8459371","34458014","28123406"],"P3":["35603053","12730973","28353121","9439453","35546907","811572","4921398"],"CC3":["37669413","","","","","","","2306279"],"P4":["41041822","12689019","6192334","6964363","19793038","3602931"],"P5":["6626980"],"CC4":["38661371","35546897","38701673","40705378","","","40436483"]};
+const FOTOS={"P1":["29734252","28353120","6963925","29624022","4238353","4101413","35760245"],"P2":["17668838"],"CC1":["13834493","19024676","1128783","36028895","31254023","34474711","36723523"],"CC2":["15964956","40479999","8815315","28123410","8459371","34458014","28123406"],"P3":["35603053","12730973","28353121","9439453","35546907","811572","4921398"],"CC3":["37669413","19569865","16120257","4661635","17119950","12242087","15964967","2306279"],"P4":["41041822","12689019","6192334","6964363","19793038","3602931"],"P5":["6626980"],"CC4":["38661371","35546897","38701673","40705378","9899429","17315412","40436483"],"R1":["8459411"],"R2":["34351971"],"RC1":["18519015"],"RC2":["28976226"],"R3":["6964107"],"R4":["30870953"],"RC3":["8459313"],"R5":["6665039"],"RC4":["7938097"]};
 // Fotos ilustrativas (Pexels, uso livre). Carrossel de bastidor (CC) precisa trocar pela foto real antes de postar.
 const ILUSTR=id=>/^px:/.test(id||'');
+const POOL_ST=["29624022", "36028895", "13834493", "1128783", "37669413", "16120257", "28976226", "15964956", "28123410", "8459371", "40705378", "41041822", "17668838", "31254023", "35546897", "4101413"];
+
 const SL={
 P1:[['capa','Guia da noiva','Ficou noiva? Começa por aqui','Os 5 primeiros passos, na ordem certa.'],['texto','Passo 1','Data e número de convidados',''],['texto','Passo 2','Orçamento e prioridades','As 3 coisas que mais importam para vocês.'],['texto','Passo 3','Espaço e cerimonial',''],['texto','Passo 4','Fornecedores principais','Pergunte o horário de montagem.'],['texto','Passo 5','Roteiro do dia com horário',''],['cta','Vem pro Donna','Salva para revisar com seu noivo','']],
 P2:[['capa','Agenda Donna','Sua data está livre?','Manda tipo de evento, data, local e convidados no WhatsApp.']],
@@ -668,6 +670,7 @@ function storyDef(d){
     sl.push({tpl:cta?'cta':k==='texto'||k==='problema'?'capa':'texto',kicker:cta?'Vem pro Donna':k==='texto'?'':k==='problema'?'':m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),titulo:m[2].replace(/\.$/,''),texto:''});
   });
   if(!sl.length)sl.push({tpl:'capa',kicker:'',titulo:T.t,texto:''});
+  const n0=Math.round(d/864e5);sl.forEach((s,k)=>s.foto='px:'+POOL_ST[(n0*5+k)%POOL_ST.length]);
   return{fmt:'story',slides:sl};
 }
 function pecaDef(p){const F=FOTOS[p.c]||[];return{fmt:p.f==='Reel'?'story':'feed',slides:(SL[p.c]||[['capa','',p.cap||p.t,'']]).map(([tpl,kicker,titulo,texto],j)=>Object.assign({tpl,kicker,titulo,texto},F[j]?{foto:'px:'+F[j]}:{}))}}
@@ -737,7 +740,7 @@ async function baixar(R,a,idx){
   toast(idx.length>1?idx.length+' artes baixadas.':'Arte baixada.');
 }
 const artSave=(R,a)=>{const d=st(R.col,R.id);d.arte=a;save(R.col,R.id,d)};
-const avisosArte=(a,R)=>{const e=[];a.slides.forEach((s,j)=>{if(ILUSTR(s.foto)&&/^CC/.test(R.id))e.push(`Slide ${j+1}: foto ilustrativa, troque pela foto real do evento`);const t=[s.kicker,s.titulo,s.texto].join(' ');if(/\[[^\]]+\]/.test(t))e.push(`Slide ${j+1}: campo [entre colchetes] para confirmar`);if(/[—–]|--/.test(t))e.push(`Slide ${j+1}: tem travessão`)});return e};
+const avisosArte=(a,R)=>{const e=[];a.slides.forEach((s,j)=>{if(ILUSTR(s.foto)&&/^(CC|RC)/.test(R.id))e.push(`Slide ${j+1}: foto ilustrativa, troque pela foto real do evento`);const t=[s.kicker,s.titulo,s.texto].join(' ');if(/\[[^\]]+\]/.test(t))e.push(`Slide ${j+1}: campo [entre colchetes] para confirmar`);if(/[—–]|--/.test(t))e.push(`Slide ${j+1}: tem travessão`)});return e};
 
 /* ---------- Telas novas ---------- */
 V.estudio=arg=>{

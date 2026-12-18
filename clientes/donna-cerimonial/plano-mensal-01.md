@@ -157,7 +157,7 @@ Funil: **Topo** = alcance · **Meio** = confiança · **Fundo** = conversa no Wh
 | Dia | Hora | Peça | Formato | Pilar | Tema | Funil | CTA |
 |---|---|---|---|---|---|---|---|
 | Seg | 12h | P2 | Estático | Oferta | Sua data está livre? | Fundo | WhatsApp da bio |
-| Ter | 19h | CC1 | Carrossel | Bastidor | Do salão vazio ao brinde (C1) | Meio | Manda para quem vai casar |
+| Ter | 19h | CC1 | Carrossel | Bastidor | Do bastidor ao sim (C1) | Meio | Manda para quem vai casar |
 | Qui | 19h | R3 | Reel | Educação | 3 erros que encarecem seu casamento | Meio | Salva |
 | Sáb | ao vivo | C2 | Stories + captação | Emoção | Cobertura 2 [CAMPO] | Topo | Caixinha |
 | Dom | 18h | RC2 | Reel | Bastidor | Tour narrado do salão pronto (C2) | Topo | Comenta DATA |
@@ -739,12 +739,12 @@ Quem você levaria para a próxima edição? Marca aqui. Vem pro Donna.
 
 ### Carrosséis de cobertura (reaproveitamento)
 
-**CC1 · "Do salão vazio ao brinde"** (cobertura 1) · Semana 2, terça, 19h · CTA: mandar para quem vai casar
-Slides: 1 capa "Do salão vazio *ao brinde*" (salão vazio) · 2 montagem · 3 detalhe sendo ajustado · 4 salão pronto · 5 momento-chave autorizado · 6 família autorizada · 7 "Manda para quem vai casar".
+**CC1 · "Do bastidor ao sim"** (cobertura 1) · Semana 2, terça, 19h · CTA: mandar para quem vai casar
+Slides: 1 capa "Do bastidor *ao sim*" (noiva esperando a hora de entrar) · 2 chegada no horário · 3 o detalhe que ninguém vê (lapela) · 4 a música na hora certa · 5 o sim · 6 depois do sim · 7 "Manda para quem vai casar".
 ```
-Salão de casamento em [CAMPO local], Vila Velha, do vazio ao brinde.
+Casamento em [CAMPO local], Vila Velha, do bastidor ao sim.
 
-A foto bonita é o final. Antes dela teve montagem, roteiro revisado e equipe conferindo cada horário.
+A foto bonita é o final. Antes dela teve chegada no horário, lapela ajustada, música no tempo certo e equipe conferindo cada passo.
 
 Manda para quem vai casar. Vem pro Donna.
 
@@ -752,9 +752,9 @@ Manda para quem vai casar. Vem pro Donna.
 ```
 
 **CC2 · "5 momentos da festa"** (cobertura 2) · Semana 3, terça, 19h · CTA: marcar quem vai casar
-Slides: capa "5 momentos que *ninguém esquece*" · entrada · cerimônia ou homenagem · valsa · brinde · pista · fim "Marca quem vai viver isso em breve".
+Slides: capa "5 momentos que *ninguém esquece*" · entrada · o sim · valsa · pista · saída · fim "Marca quem vai viver isso em breve".
 ```
-[CAMPO Casamento ou 15 anos] em Vila Velha em 5 momentos: entrada, homenagem, valsa, brinde e pista.
+[CAMPO Casamento ou 15 anos] em Vila Velha em 5 momentos: entrada, o sim, valsa, pista e saída.
 
 Qual foi o seu preferido? Marca quem vai viver isso em breve. Vem pro Donna.
 
@@ -762,11 +762,11 @@ Qual foi o seu preferido? Marca quem vai viver isso em breve. Vem pro Donna.
 ```
 
 **CC3 · "Antes e depois"** (cobertura 3) · Semana 4, terça, 19h · CTA: salvar
-Slides em pares: espaço vazio e pronto, mesa vazia e posta, pista apagada e cheia; fim "Salva para lembrar que todo detalhe tem um roteiro".
+Capa "O mesmo espaço, vazio e em festa". Slides em pares: jardim vazio e jardim aceso, salão esperando e salão em festa, pista vazia e pista cheia (fotos de dias diferentes no mesmo espaço; não dizer que é a mesma festa); fim "Salva para lembrar que todo detalhe tem um roteiro".
 ```
-Antes e depois de uma festa em [CAMPO local], Vila Velha.
+O mesmo espaço em Vila Velha, vazio e em festa.
 
-Entre uma foto e outra tem horário de montagem, fornecedor alinhado e equipe atenta.
+Entre o silêncio e a pista cheia tem horário de montagem, fornecedor alinhado e equipe atenta.
 
 Salva para lembrar disso quando for montar a sua. Vem pro Donna.
 
@@ -774,7 +774,7 @@ Salva para lembrar disso quando for montar a sua. Vem pro Donna.
 ```
 
 **CC4 · "Melhores momentos do mês"** (cobertura 4 + resumo) · terça seguinte, 19h · CTA: Comenta DATA
-Slides: emoção · bastidor · salão pronto · depoimento autorizado (se houver) · equipe · fim "Sua data pode ser a próxima. Comenta DATA".
+Slides: emoção · bastidor · mesa pronta · música ao vivo · equipe · fim "Sua data pode ser a próxima. Comenta DATA".
 ```
 Um mês de casamento e 15 anos em Vila Velha, do bastidor ao brinde.
 

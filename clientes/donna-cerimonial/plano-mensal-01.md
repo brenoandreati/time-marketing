@@ -176,9 +176,9 @@ Funil: **Topo** = alcance · **Meio** = confiança · **Fundo** = conversa no Wh
 
 | Dia | Hora | Peça | Formato | Pilar | Tema | Funil | CTA |
 |---|---|---|---|---|---|---|---|
-| Seg | 19h | R5 | Reel | Bastidor | Kit que salva o dia | Meio | Comenta CHECKLIST* |
+| Seg | 19h | R5 | Reel | Bastidor | Quem te responde no WhatsApp | Fundo | WhatsApp da bio |
 | Ter | 19h | CC3 | Carrossel | Prova | Antes e depois (C3) | Meio | Salva |
-| Qua | 19h | P4 | Carrossel | Oferta | Cerimonial do dia ou assessoria completa? | Fundo | Comenta DATA |
+| Qua | 19h | P4 | Carrossel | Oferta | Sinais de que você precisa de cerimonial | Fundo | Comenta DATA |
 | Sex | 19h | P5 | Estático | Comunidade | Baile do Donna: quem você levaria? | Topo | Marca quem iria |
 | Sáb | ao vivo | C4 | Stories + captação | Emoção | Cobertura 4, a mais completa [CAMPO] | Topo | Caixinha |
 | Dom | 18h | RC4 | Reel | Emoção | A família inteira (C4) | Topo | Comenta DATA |
@@ -403,53 +403,28 @@ Você é do time que decide tudo de primeira ou muda de ideia no caminho? Conta 
 
 ---
 
-### R5 · "Kit que salva o dia"
-Semana 4, segunda, 19h · ~40 s · Formato: mãos + rosto · Pilar: bastidor · Funil: meio · Evidência C (formato comum no nicho, sem dado da região)
+### R5 · "Quem te responde no WhatsApp"
+Fundo de funil · CTA: WhatsApp da bio · Troca do Reel do kit a pedido da Donna. Gravado pela Cecília, que atende o WhatsApp. Não prometer tempo de resposta.
 
-Itens do kit: [CONFIRMAR COM A DONNA os itens reais]. Mostrar só o que existe.
-
-**Gancho escolhido:** objeto + promessa. Kit abrindo, "KIT QUE SALVA O DIA".
-Alternativas: 1) "O que tem na bolsa de uma cerimonialista." 2) "Isso aqui vai comigo em todo casamento e 15 anos."
-Por quê: objeto concreto, curiosidade visual, fácil de salvar. A virada tira o foco do objeto e coloca na equipe do Donna.
-
-| Tempo | Bloco | Imagem / ação | Texto na tela | Fala |
-|---|---|---|---|---|
-| 0 a 3 s | Abertura | Kit abrindo em cima da mesa, de cima | KIT QUE SALVA O DIA | "Isso aqui vai comigo em todo casamento e 15 anos." |
-| 3 a 18 s | Ação | Um item real por corte, mão tirando do kit | [CAMPO item 1] · [CAMPO item 2] · [CAMPO item 3] · [CAMPO item 4] | "[CAMPO item 1] para [CAMPO uso]. [CAMPO item 2] para [CAMPO uso]. [CAMPO item 3] para [CAMPO uso]. [CAMPO item 4] para [CAMPO uso]." |
-| 18 a 26 s | Virada | Rosto | MAS NÃO É SÓ O KIT | "Só que kit nenhum resolve sozinho. O que salva o dia é roteiro revisado e equipe atenta do começo ao fim." |
-| 26 a 28 s | Silêncio | Kit fechando, equipe passando ao fundo | (sem texto) | (silêncio) |
-| 28 a 35 s | Posicionamento | Rosto | TUDO EM UM LUGAR SÓ | "No Donna, o kit, o roteiro e a equipe estão juntos. É tudo em um lugar só, para você só aproveitar." |
-| 35 a 40 s | CTA | Rosto, sorrindo | COMENTA CHECKLIST · VEM PRO DONNA | "Comenta CHECKLIST que a gente te manda o que olhar antes de fechar. Vem pro Donna." |
-
-**Fala completa (para ler no teleprompter):**
-```
-[0 a 3 s] Isso aqui vai comigo em todo casamento e 15 anos.
-[3 a 18 s] [CAMPO item 1] para [CAMPO uso]. [CAMPO item 2] para [CAMPO uso]. [CAMPO item 3] para [CAMPO uso]. [CAMPO item 4] para [CAMPO uso].
-[18 a 26 s] Só que kit nenhum resolve sozinho. O que salva o dia é roteiro revisado e equipe atenta do começo ao fim.
-[26 a 28 s] (silêncio)
-[28 a 35 s] No Donna, o kit, o roteiro e a equipe estão juntos. É tudo em um lugar só, para você só aproveitar.
-[35 a 40 s] Comenta CHECKLIST que a gente te manda o que olhar antes de fechar. Vem pro Donna.
-```
-**Takes:** kit abrindo (de cima, 3 vezes); cada item em close com mão; rosto com a virada e o fechamento; kit fechando.
-**Capa:** `KIT QUE SALVA O DIA` · quadro: kit aberto de cima.
-**Edição:** corte por item no tempo da música, item nomeado na tela.
-
-**CTA:** Comenta CHECKLIST (sem checklist aprovado: DATA) · fechamento sempre com "Vem pro Donna".
+| Tempo | Cena | Texto na tela | Fala |
+|---|---|---|---|
+| 0 a 3 s | Cecília com o celular, olhando para a câmera | QUEM TE RESPONDE NO WHATSAPP | "Sabe quem lê a sua mensagem quando você chama o Donna no WhatsApp? Sou eu." |
+| 3 a 12 s | Cecília andando no salão | CECÍLIA · EQUIPE DONNA | "Eu sou a Cecília. Sou eu que respondo quem chama a gente, seja casamento ou 15 anos." |
+| 12 a 24 s | Mão digitando, tela sem nome de cliente | TIPO · DATA · LOCAL · CONVIDADOS | "Pra eu te ajudar mais rápido, manda logo na primeira mensagem: tipo de evento, data, local e número de convidados." |
+| 24 a 27 s | Salão pronto, câmera devagar | (sem texto) | (silêncio) |
+| 27 a 34 s | Rosto | TUDO EM UM LUGAR SÓ | "A partir daí, a gente organiza tudo junto com você, em um lugar só." |
+| 34 a 38 s | Rosto, sorrindo | CHAMA NO WHATSAPP · VEM PRO DONNA | "Chama no WhatsApp pelo link da bio. Vem pro Donna." |
 
 **Legenda pronta:**
 ```
-Cerimonial em Vila Velha também é estar pronta para o que ninguém planejou.
+Quando você chama o Donna no WhatsApp, quem lê sua mensagem é a Cecília.
 
-O kit ajuda. O que segura o dia é roteiro revisado e equipe atenta do começo ao fim. No Donna é tudo em um lugar só.
+Pra ela conferir sua data mais rápido, manda logo na primeira mensagem o tipo de evento, a data, o local e o número de convidados.
 
-Comenta CHECKLIST que a gente te manda no direct o que olhar antes de fechar. Vem pro Donna.
+Chama no WhatsApp pelo link da bio. Vem pro Donna.
 
-#cerimonialistaes #cerimonialvilavelha #casamentovilavelha #15anosvilavelha
+#cerimonialvilavelha #casamentovilavelha #15anosvilavelha #noivases
 ```
-Sem checklist aprovado: fala e legenda trocam o CTA por "Comenta DATA que a gente confere a sua. Vem pro Donna."
-**Checklist de gravação:** fundo limpo · luz de cima, sem sombra da mão · só itens confirmados · nenhuma marca de produto em destaque sem motivo.
-
----
 
 ### RC1 · "O momento que parou a festa" (da cobertura 1)
 Semana 1, domingo, 18h · ~30 s · Formato: emoção da cobertura + narração curta no fim · Pilar: emoção · Funil: topo · Evidência A
@@ -694,28 +669,26 @@ Comenta DATA que a gente te chama no direct. Vem pro Donna.
 #cerimonialvilavelha #casamentovilavelha #15anosvilavelha #cerimonialistaes
 ```
 
-### P4 · Carrossel "Cerimonial do dia ou assessoria completa?"
-Semana 4, quarta, 19h · Pilar: oferta · Funil: fundo · CTA: Comenta DATA
+### P4 · Carrossel "Sinais de que você precisa de cerimonial"
+Fundo de funil · CTA: Comenta DATA · Troca do post "Cerimonial do dia ou assessoria completa?" a pedido da Donna (sem detalhar pacote).
 
-**Só publicar depois que a Donna confirmar quais formatos vende e o nome de cada um.** [CONFIRMAR COM A DONNA]
-
-| Slide | Texto | Direção visual |
+| Slide | Texto | Foto |
 |---|---|---|
-| 1 (capa) | Cerimonial do dia ou assessoria completa? *Qual faz sentido para você* | duas fotos lado a lado |
-| 2 | Coordenador do espaço não é seu cerimonial · Ele cuida do espaço. O cerimonial cuida de você e do seu roteiro. | salão |
-| 3 | Cerimonial do dia · [CONFIRMAR COM A DONNA o que inclui] | foto do dia |
-| 4 | Assessoria completa · [CONFIRMAR COM A DONNA o que inclui] | planejamento, reunião |
-| 5 | Faz mais sentido o do dia se... · [CAMPO critério aprovado] | fundo liso |
-| 6 | Faz mais sentido a completa se... · [CAMPO critério aprovado] | fundo liso |
-| 7 (fim) | Ficou na dúvida? Comenta DATA | rosto da equipe |
+| 1 (capa) | Sinais de que você precisa de cerimonial · *Se marcar 2 ou mais, vai até o fim.* | noiva na fonte |
+| 2 | Sinal 1 · Você está resolvendo tudo sozinha · *E não quer fazer isso no dia da festa.* | maquiagem da noiva |
+| 3 | Sinal 2 · São muitos fornecedores para alinhar · *Cada um com seu horário de montagem.* | DJ |
+| 4 | Sinal 3 · A família quer curtir, não trabalhar | família em volta do bolo |
+| 5 | Sinal 4 · A entrada precisa sair na hora certa · *Música, porta e fotógrafo no mesmo tempo.* | lapela do noivo |
+| 6 | Sinal 5 · Você quer viver o dia sem olhar o relógio | beijo dos noivos |
+| 7 | Marcou 2 ou mais? Comenta DATA. | equipe |
 
 **Legenda pronta:**
 ```
-Cerimonial de casamento em Vila Velha não é tudo igual, e a escolha muda o seu dia.
+Cerimonial em Vila Velha serve para você e sua família viverem o dia enquanto alguém cuida do roteiro, dos horários e dos fornecedores.
 
-O formato certo depende do que você já fechou e de quanto tempo tem até a data.
+Se você se viu em 2 ou mais desses sinais, vale conversar antes de fechar o resto.
 
-Comenta DATA que a gente te explica no direct qual faz sentido para o seu evento. Vem pro Donna.
+Comenta DATA que a gente te chama no direct. Vem pro Donna.
 
 #cerimonialvilavelha #casamentovilavelha #noivases #cerimonialistaes
 ```
@@ -742,7 +715,7 @@ Quem você levaria para a próxima edição? Marca aqui. Vem pro Donna.
 **CC1 · "Do bastidor ao sim"** (cobertura 1) · Semana 2, terça, 19h · CTA: mandar para quem vai casar
 Slides: 1 capa "Do bastidor *ao sim*" (noiva esperando a hora de entrar) · 2 chegada no horário · 3 o detalhe que ninguém vê (lapela) · 4 a música na hora certa · 5 o sim · 6 depois do sim · 7 "Manda para quem vai casar".
 ```
-Casamento em [CAMPO local], Vila Velha, do bastidor ao sim.
+Casamento em Vila Velha, do bastidor ao sim.
 
 A foto bonita é o final. Antes dela teve chegada no horário, lapela ajustada, música no tempo certo e equipe conferindo cada passo.
 
@@ -754,7 +727,7 @@ Manda para quem vai casar. Vem pro Donna.
 **CC2 · "5 momentos da festa"** (cobertura 2) · Semana 3, terça, 19h · CTA: marcar quem vai casar
 Slides: capa "5 momentos que *ninguém esquece*" · entrada · o sim · valsa · pista · saída · fim "Marca quem vai viver isso em breve".
 ```
-[CAMPO Casamento ou 15 anos] em Vila Velha em 5 momentos: entrada, o sim, valsa, pista e saída.
+Casamento em Vila Velha em 5 momentos: entrada, o sim, valsa, pista e saída.
 
 Qual foi o seu preferido? Marca quem vai viver isso em breve. Vem pro Donna.
 

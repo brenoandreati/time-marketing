@@ -14,6 +14,12 @@ nunca expor cliente, criança, fornecedor ou imprevisto real; depoimento só rea
 
 Plano em uso: `plano-mensal-01.md` (base: análise de concorrentes de 15/12/2026).
 
+## Fotos (regra fixa)
+
+- Só foto real da Donna, de evento autorizado. Nunca banco de imagem (Pexels, Unsplash e afins), nem como ilustração.
+- As fotos reais ficam no banco "Fotos reais da Donna", na tela Estúdio do sistema. Ele distribui as fotos nas artes e cada slide pode trocar a foto e ajustar zoom, enquadramento e película.
+- Sem foto real disponível: a arte sai no fundo preto ou com o espaço "Foto real e autorizada aqui". Nunca preencher com foto de terceiros.
+
 ## Posicionamento e bordão
 
 - O Donna é o cerimonial que resolve tudo em um lugar só. Na fala: "no Donna", no masculino.

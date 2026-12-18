@@ -757,10 +757,51 @@ function bancoBox(){const B=BANCO();
   </div>`}
 const bancoSave=fotos=>save('config','banco',{...st('config','banco'),fotos});
 
+/* ---------- Pacote do mês (ZIP para agendar) ---------- */
+// ZIP sem compressão (as artes já são JPG): cabeçalho local + diretório central + CRC32
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipBlob(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const w=(n,b)=>{const a=new Uint8Array(b);let v=n;for(let i=0;i<b;i++){a[i]=v&255;v=Math.floor(v/256)}return a};
+  for(const f of files){const nm=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data,cr=crc32(data);
+    const loc=[w(0x04034b50,4),w(20,2),w(0x0800,2),w(0,2),w(0,2),w(0x21,2),w(cr,4),w(data.length,4),w(data.length,4),w(nm.length,2),w(0,2),nm];
+    parts.push(...loc,data);cen.push(w(0x02014b50,4),w(20,2),w(20,2),w(0x0800,2),w(0,2),w(0,2),w(0x21,2),w(cr,4),w(data.length,4),w(data.length,4),w(nm.length,2),w(0,2),w(0,2),w(0,2),w(0,2),w(0,4),w(off,4),nm);
+    off+=loc.reduce((a,x)=>a+x.length,0)+data.length}
+  const cl=cen.reduce((a,x)=>a+x.length,0);
+  return new Blob([...parts,...cen,w(0x06054b50,4),w(0,2),w(0,2),w(files.length,2),w(files.length,2),w(cl,4),w(off,4),w(0,2)],{type:'application/zip'})}
+const loadImg=src=>new Promise(r=>{if(!src)return r();const im=IMG[src]||(IMG[src]=new Image());if(im.complete&&im.naturalWidth)return r();im.addEventListener('load',()=>r(),{once:true});im.addEventListener('error',()=>r(),{once:true});if(!im.src)im.src=src});
+function pendPacote(p,a){const e=[],s=stP(p);
+  if(!['Aprovado','Agendado'].includes(s))e.push(`Status "${s}": falta aprovar no sistema`);
+  a.slides.forEach((x,j)=>{if(/\[[^\]]+\]/.test([x.kicker,x.titulo,x.texto].join(' ')))e.push(`Slide ${j+1} tem campo [entre colchetes]`);if(x.tpl==='foto'&&!x.foto)e.push(`Slide ${j+1} está sem foto`)});
+  if(/\[[^\]]+\]/.test(legP(p)))e.push('A legenda tem campo [entre colchetes]');
+  CONF.filter(c=>c[2]&&p.dep.includes(c[0])&&!confOk(c[0])).forEach(c=>e.push(`Confirmação #${c[0]} pendente: ${c[1]}`));
+  if(p.f==='Reel')e.push('Reel: falta colocar o vídeo editado (video.mp4) nesta pasta');
+  return e}
+async function baixarPacote(){
+  const L=P.filter(p=>!isC(p)&&stP(p)!=='Postado').sort((a,b)=>dataP(a)-dataP(b));if(!L.length){toast('Nada para empacotar.');return}
+  toast('Montando o pacote, pode levar um minuto…');
+  const files=[],linhas=[['data','horario','codigo','formato','titulo','pasta','situacao','o que falta']],q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  for(const p of L){const R=refOf(p.c.toLowerCase()),a=arteOf(R),dt=fd(dataP(p)),fmt=p.f==='Estático'?'estatico':p.f.toLowerCase();
+    const pe=pendPacote(p,a),pronto=pe.every(x=>x.startsWith('Reel:'));
+    const dir=(pronto?'':'pendentes/')+`${dt}_${p.c}_${fmt}/`;
+    await Promise.all(a.slides.map(s=>loadImg(fotoSrc(s.foto))));
+    for(let j=0;j<a.slides.length;j++){paint(OFF,a.slides[j],a.fmt,j,a.slides.length);
+      const b=await new Promise(r=>OFF.toBlob(r,'image/jpeg',.93));files.push({name:dir+(p.f==='Reel'?'capa':String(j+1).padStart(2,'0'))+(p.f==='Reel'&&a.slides.length>1?'-'+(j+1):'')+'.jpg',data:new Uint8Array(await b.arrayBuffer())})}
+    files.push({name:dir+'legenda.txt',data:legP(p)});
+    files.push({name:dir+'info.txt',data:[`${p.c} · ${p.t}`,`Data: ${br(dataP(p))} (${DIAS[(dataP(p).getDay()+6)%7]})`,`Horário sugerido: ${p.h||'a definir'}`,`Formato: ${p.f}${p.f==='Carrossel'?` (${a.slides.length} slides, postar na ordem 01, 02…)`:''}`,`CTA: ${p.cta||''}`,'',pe.length?'O que falta antes de agendar:\n- '+pe.join('\n- '):'Pronto para agendar.'].join('\n')});
+    if(p.rt)files.push({name:dir+'roteiro.txt',data:p.rt.map(r=>`${r[0]} · ${r[1]}\nCena: ${r[2]}\nTela: ${r[3]}\nFala: ${r[4]}`).join('\n\n')});
+    linhas.push([dt,p.h||'',p.c,p.f,p.t,dir,pronto?'pronto':'pendente',pe.join(' | ')])}
+  files.unshift({name:'cronograma.csv',data:'\ufeff'+linhas.map(l=>l.map(q).join(';')).join('\n')},
+    {name:'LEIA-ME.txt',data:`Pacote de posts da Donna Cerimonial & Eventos (@donnacerimonial.eventos)\nGerado em ${br(today())}.\n\n1. cronograma.csv tem uma linha por post: data, horário, formato e pasta.\n2. Cada pasta é um post: artes numeradas na ordem (01.jpg, 02.jpg…), legenda.txt pronta para colar e info.txt com horário e o que falta.\n3. Reels: a pasta tem capa, legenda e roteiro. Coloque o vídeo editado (video.mp4) na pasta antes de agendar.\n4. A pasta "pendentes" NÃO deve ser agendada: cada info.txt diz o que falta (aprovação, confirmação da Donna, foto real).\n5. Não altere legenda, data ou CTA sem falar com o Breno.`});
+  const blob=zipBlob(files),name=`donna-pacote-${fd(today())}.zip`;
+  if(DL==='local'){const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+  else{try{await DL.save({filename:name,data:blob})}catch(e){toast('Download cancelado.');return}}
+  const np=linhas.filter(l=>l[6]==='pendente').length;toast(`Pacote baixado: ${L.length-np} prontos, ${np} pendentes.`)}
+
 /* ---------- Telas novas ---------- */
 V.estudio=arg=>{
   if(!arg){const L=P.filter(p=>!isC(p)).sort((a,b)=>dataP(a)-dataP(b));
-    return `<div class="head"><div><h2>Estúdio de artes</h2><p>Carrosséis, posts e capas de Reel já no modelo da Donna. Abra a peça, ajuste o texto, envie a foto e baixe o PNG.</p></div><a class="back" href="#identidade">Ver a identidade →</a></div>
+    return `<div class="head"><div><h2>Estúdio de artes</h2><p>Carrosséis, posts e capas de Reel já no modelo da Donna. Abra a peça, ajuste o texto, envie a foto e baixe o PNG.</p></div><div class="acts" style="margin:0">${DL?'<button class="pri" id="pacote">Baixar pacote do mês (ZIP)</button>':''}<a class="back" href="#identidade">Ver a identidade →</a></div></div>
     <div class="tpls">${L.map(p=>{const d=S.pecas[p.c]||{},n=(d.arte||pecaDef(p)).slides.length;return `<a class="pv" href="#estudio-${p.c.toLowerCase()}"><canvas data-pv="${p.c.toLowerCase()}" aria-hidden="true"></canvas><span><span class="code">${p.c}</span> ${esc(p.t)}</span><span class="muted">${brl(dataP(p))} · ${p.f} · ${n} ${n===1?'arte':'slides'}</span>${d.arte?pill('Editada','p-ok'):''}</a>`}).join('')}</div>
     <div class="gap"></div>${bancoBox()}<div class="gap"></div><p class="muted">Arte de story: abra o dia em <a href="#stories">Stories</a> e toque em "Criar as artes deste dia".</p>`}
   const R=refOf(arg);if(!R)return empty('Arte não encontrada','Volte para o <a href="#estudio">Estúdio</a>.');
@@ -845,6 +886,7 @@ $('#main').addEventListener('click',async e=>{
   if(b.id==='lcancel'){V.leads.novo=false;render();return}
   if(b.dataset.ldel){if(V.leads.del===b.dataset.ldel){V.leads.del=null;remove('leads',b.dataset.ldel);toast('Lead excluído.')}else{V.leads.del=b.dataset.ldel;render()}return}
   if(b.dataset.fdel){remove('forn',b.dataset.fdel);return}
+  if(b.id==='pacote'){b.disabled=true;baixarPacote().catch(e=>toast('Não deu para montar o pacote: '+(e&&e.message||e))).finally(()=>{b.disabled=false});return}
   if(b.dataset.bdel){const id=b.dataset.bdel;if(V.estudio.bdel!==id){V.estudio.bdel=id;render();return}V.estudio.bdel=null;bancoSave(BANCO().filter(f=>f.id!==id));toast('Foto tirada do banco.');return}
   const A=curArt();
   if(A){const{R,a}=A,i=V.estudio.i||0;

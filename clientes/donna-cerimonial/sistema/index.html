@@ -600,6 +600,9 @@ const REGRAS_VIS=['Só foto real da Donna, de evento autorizado. Nada de banco d
 const ILUSTR=id=>/^px:/.test(id||'');
 const BANCO=()=>((S.config.banco||{}).fotos||[]).filter(f=>f&&f.id);
 const fotoSrc=id=>!id||ILUSTR(id)?null:id.startsWith('local:')?LOCALIMG[id]:'/_blob/'+encodeURIComponent(id);
+// Foto sugerida por slide (nome do arquivo no banco). null = fica sem foto de propósito (ex.: depoimento só com a foto real da pessoa).
+const SUG={"P1":["06-casamento-03","01-salao-pronto-03","03-detalhes-01","01-salao-pronto-04","03-detalhes-07","05-equipe-01","06-casamento-05"],"P2":["01-salao-pronto-07"],"CC1":["01-salao-pronto-05","05-equipe-02","04-bastidor-01","01-salao-pronto-02","06-casamento-04","06-casamento-06","03-detalhes-06"],"CC2":["06-casamento-06","06-casamento-04","01-salao-pronto-03","06-casamento-03","03-detalhes-06","06-casamento-01","01-salao-pronto-01"],"P3":["09-preparativos-02","07-15-anos-02","01-salao-pronto-06","01-salao-pronto-04","01-salao-pronto-03","03-detalhes-04","03-detalhes-05"],"CC3":["01-salao-pronto-02","02-antes-depois-par3-antes","02-antes-depois-par3-depois","02-antes-depois-par2-antes","02-antes-depois-par2-depois","02-antes-depois-par1-antes","02-antes-depois-par1-depois","01-salao-pronto-06"],"P4":["05-equipe-03","01-salao-pronto-05","04-bastidor-01","09-preparativos-01","06-casamento-02","05-equipe-01"],"P5":["10-baile-anos-80-01"],"CC4":["01-salao-pronto-07","08-emocao-familia-02","04-bastidor-02","01-salao-pronto-01",null,"05-equipe-02","06-casamento-05"],"R1":["09-preparativos-02"],"R2":["05-equipe-01"],"RC1":["06-casamento-04"],"R3":["03-detalhes-01"],"RC2":["01-salao-pronto-03"],"R4":["01-salao-pronto-06"],"RC3":[null],"R5":["04-bastidor-01"],"RC4":["08-emocao-familia-01"]};
+const bancoDe=id=>BANCO().find(f=>f.id===id);
 const hashS=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 
 const SL={
@@ -682,7 +685,9 @@ function refOf(a){
   if(/^s-\d{4}-\d\d-\d\d$/.test(a)){const id=a.slice(2),d=pd(id);return{col:'stories',id,nome:'Stories de '+DIAS[(d.getDay()+6)%7]+' '+br(d),fix:'story',def:()=>storyDef(d),back:'#stories',arq:'stories-'+id}}
   const p=P.find(x=>x.c.toLowerCase()===a&&!isC(x));return p?{col:'pecas',id:p.c,p,nome:p.c+' · '+p.t,def:()=>pecaDef(p),back:'#peca-'+a,arq:p.c.toLowerCase()}:null;
 }
-const arteOf=R=>{const sv=(S[R.col][R.id]||{}).arte,a=sv?JSON.parse(JSON.stringify(sv)):R.def(),B=BANCO(),h=hashS(R.id);a.slides.forEach((s,j)=>{if(ILUSTR(s.foto))delete s.foto;if(!('foto'in s)&&B.length)s.foto=B[(h+j)%B.length].id});return a};
+const arteOf=R=>{const sv=(S[R.col][R.id]||{}).arte,a=sv?JSON.parse(JSON.stringify(sv)):R.def(),B=BANCO(),h=hashS(R.id);const sg=SUG[R.id],liv=B.filter(f=>f.aut!==false);a.slides.forEach((s,j)=>{if(ILUSTR(s.foto))delete s.foto;if('foto'in s)return;
+  if(sg){const nm=sg[j],f=nm&&B.find(x=>x.nome===nm);if(f)s.foto=f.id;else if(j>=sg.length&&liv.length)s.foto=liv[(h+j)%liv.length].id}
+  else if(liv.length)s.foto=liv[(h+j)%liv.length].id});return a};
 
 /* ---------- Desenho das artes (canvas) ---------- */
 const IMG={},LOCALIMG={},OFF=document.createElement('canvas');
@@ -746,14 +751,14 @@ async function baixar(R,a,idx){
   toast(idx.length>1?idx.length+' artes baixadas.':'Arte baixada.');
 }
 const artSave=(R,a)=>{const d=st(R.col,R.id);d.arte=a;save(R.col,R.id,d)};
-const avisosArte=(a,R)=>{const e=[];a.slides.forEach((s,j)=>{const t=[s.kicker,s.titulo,s.texto].join(' ');if(/\[[^\]]+\]/.test(t))e.push(`Slide ${j+1}: campo [entre colchetes] para confirmar`);if(/[—–]|--/.test(t))e.push(`Slide ${j+1}: tem travessão`)});return e};
+const avisosArte=(a,R)=>{const e=[];a.slides.forEach((s,j)=>{const bf=bancoDe(s.foto);if(bf&&bf.aut===false)e.push(`Slide ${j+1}: foto com criança ou convidado em destaque, precisa de autorização`);if(bf&&bf.cred)e.push(`Slide ${j+1}: foto de ${bf.cred}, creditar na legenda`);const t=[s.kicker,s.titulo,s.texto].join(' ');if(/\[[^\]]+\]/.test(t))e.push(`Slide ${j+1}: campo [entre colchetes] para confirmar`);if(/[—–]|--/.test(t))e.push(`Slide ${j+1}: tem travessão`)});return e};
 
 /* ---------- Banco de fotos reais da Donna ---------- */
 function bancoBox(){const B=BANCO();
   return `<div class="box" id="banco"><h3>Fotos reais da Donna (${B.length})</h3>
   <p class="muted" style="margin:0 0 10px">Suba aqui as fotos reais e autorizadas dos eventos da Donna. O sistema distribui essas fotos em todas as artes que ainda não têm foto escolhida. Só foto real: nada de banco de imagem.</p>
   ${AS?`<label for="b_up">Enviar fotos (pode escolher várias)</label><input id="b_up" type="file" accept="image/*" multiple>`:'<p class="muted">Envio de foto disponível para quem edita o sistema.</p>'}
-  ${B.length?`<div class="bgrid">${B.map(f=>`<figure><img src="${esc(fotoSrc(f.id)||'')}" alt="${esc(f.nome||'Foto da Donna')}" loading="lazy"><button data-bdel="${esc(f.id)}" aria-label="Tirar ${esc(f.nome||'foto')} do banco">${V.estudio.bdel===f.id?'Confirmar':'Tirar'}</button></figure>`).join('')}</div>`:'<p class="muted" style="margin:10px 0 0">Nenhuma foto ainda. Enquanto não tiver, as artes saem no fundo preto e os slides de foto mostram "Foto real e autorizada aqui".</p>'}
+  ${B.length?`<div class="bgrid">${B.map(f=>`<figure><img src="${esc(fotoSrc(f.id)||'')}" alt="${esc(f.nome||'Foto da Donna')}" loading="lazy"><span class="muted" style="font-size:12px;line-height:1.3">${esc(f.nome||'')}${f.aut===false?'<br><b style="color:var(--warn)">Precisa autorização</b>':''}${f.cred?'<br>Crédito '+esc(f.cred):''}</span><button data-bdel="${esc(f.id)}" aria-label="Tirar ${esc(f.nome||'foto')} do banco">${V.estudio.bdel===f.id?'Confirmar':'Tirar'}</button></figure>`).join('')}</div>`:'<p class="muted" style="margin:10px 0 0">Nenhuma foto ainda. Enquanto não tiver, as artes saem no fundo preto e os slides de foto mostram "Foto real e autorizada aqui".</p>'}
   </div>`}
 const bancoSave=fotos=>save('config','banco',{...st('config','banco'),fotos});
 
@@ -772,7 +777,7 @@ function zipBlob(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
 const loadImg=src=>new Promise(r=>{if(!src)return r();const im=IMG[src]||(IMG[src]=new Image());if(im.complete&&im.naturalWidth)return r();im.addEventListener('load',()=>r(),{once:true});im.addEventListener('error',()=>r(),{once:true});if(!im.src)im.src=src});
 function pendPacote(p,a){const e=[],s=stP(p);
   if(!['Aprovado','Agendado'].includes(s))e.push(`Status "${s}": falta aprovar no sistema`);
-  a.slides.forEach((x,j)=>{if(/\[[^\]]+\]/.test([x.kicker,x.titulo,x.texto].join(' ')))e.push(`Slide ${j+1} tem campo [entre colchetes]`);if(x.tpl==='foto'&&!x.foto)e.push(`Slide ${j+1} está sem foto`)});
+  a.slides.forEach((x,j)=>{const bf=bancoDe(x.foto);if(bf&&bf.aut===false)e.push(`Slide ${j+1}: foto precisa de autorização (criança ou convidado em destaque)`);if(/\[[^\]]+\]/.test([x.kicker,x.titulo,x.texto].join(' ')))e.push(`Slide ${j+1} tem campo [entre colchetes]`);if(x.tpl==='foto'&&!x.foto)e.push(`Slide ${j+1} está sem foto`)});
   if(/\[[^\]]+\]/.test(legP(p)))e.push('A legenda tem campo [entre colchetes]');
   CONF.filter(c=>c[2]&&p.dep.includes(c[0])&&!confOk(c[0])).forEach(c=>e.push(`Confirmação #${c[0]} pendente: ${c[1]}`));
   if(p.f==='Reel')e.push('Reel: falta colocar o vídeo editado (video.mp4) nesta pasta');
@@ -788,7 +793,7 @@ async function baixarPacote(){
     for(let j=0;j<a.slides.length;j++){paint(OFF,a.slides[j],a.fmt,j,a.slides.length);
       const b=await new Promise(r=>OFF.toBlob(r,'image/jpeg',.93));files.push({name:dir+(p.f==='Reel'?'capa':String(j+1).padStart(2,'0'))+(p.f==='Reel'&&a.slides.length>1?'-'+(j+1):'')+'.jpg',data:new Uint8Array(await b.arrayBuffer())})}
     files.push({name:dir+'legenda.txt',data:legP(p)});
-    files.push({name:dir+'info.txt',data:[`${p.c} · ${p.t}`,`Data: ${br(dataP(p))} (${DIAS[(dataP(p).getDay()+6)%7]})`,`Horário sugerido: ${p.h||'a definir'}`,`Formato: ${p.f}${p.f==='Carrossel'?` (${a.slides.length} slides, postar na ordem 01, 02…)`:''}`,`CTA: ${p.cta||''}`,'',pe.length?'O que falta antes de agendar:\n- '+pe.join('\n- '):'Pronto para agendar.'].join('\n')});
+    files.push({name:dir+'info.txt',data:[`${p.c} · ${p.t}`,`Data: ${br(dataP(p))} (${DIAS[(dataP(p).getDay()+6)%7]})`,`Horário sugerido: ${p.h||'a definir'}`,`Formato: ${p.f}${p.f==='Carrossel'?` (${a.slides.length} slides, postar na ordem 01, 02…)`:''}`,`CTA: ${p.cta||''}`,...[...new Set(a.slides.map(s=>bancoDe(s.foto)?.cred).filter(Boolean))].map(c=>`Crédito da foto: ${c} (citar na legenda)`),'',pe.length?'O que falta antes de agendar:\n- '+pe.join('\n- '):'Pronto para agendar.'].join('\n')});
     if(p.rt)files.push({name:dir+'roteiro.txt',data:p.rt.map(r=>`${r[0]} · ${r[1]}\nCena: ${r[2]}\nTela: ${r[3]}\nFala: ${r[4]}`).join('\n\n')});
     linhas.push([dt,p.h||'',p.c,p.f,p.t,dir,pronto?'pronto':'pendente',pe.join(' | ')])}
   files.unshift({name:'cronograma.csv',data:'\ufeff'+linhas.map(l=>l.map(q).join(';')).join('\n')},

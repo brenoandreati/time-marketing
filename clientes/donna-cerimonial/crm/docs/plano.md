@@ -80,9 +80,18 @@ Ao fim de cada bloco:
 | `mattpocock-skills:tdd` | 2 a 4 | Testes da API escritos antes do código |
 | `code-review` | ao fim de cada bloco | Revisão de bugs |
 
-As skills "taste" e "UI UX Pro Max" que você pediu **não estão instaladas** nesta sessão. Para instalar, é preciso adicionar as duas ao Claude Code. Até lá, `impeccable`, `frontend-design` e `hallmark` cobrem a mesma função.
+| `ui-ux-pro-max` | 2, 3 e 5 | Checklist de UX (acessibilidade, toque, formulários, navegação). Instalada em `.claude/skills/ui-ux-pro-max` |
+| `design-taste-frontend` (Taste Skill) | 2, 3 e 5 | Revisão anti-genérico das telas e dos textos (`taste-copywriting`). Instalada com `ferramentas/instalar-taste-skill.sh` (fica fora do repo, ~120 MB) |
 
-## Dúvidas para você
+As paletas prontas dessas skills não substituem a identidade do Donna: a marca manda na cor e na fonte.
+
+## Decisões (aprovadas em 21/12/2026)
+
+- Cores: identidade do Donna (preto, creme e dourado).
+- Código: pasta `clientes/donna-cerimonial/crm` deste repositório; vai para repositório próprio antes de publicar.
+- Contatos antigos: começa vazio (sem resposta explícita; seguida a recomendação).
+
+## Dúvidas que foram feitas
 
 1. **Cores do CRM.**
    - **(a) Recomendo:** a identidade do Donna (preto, creme e dourado, com a logo), a mesma do sistema de conteúdo. A versão é clara para o dia a dia e tem modo escuro.

@@ -1,0 +1,312 @@
+'use strict';
+// CRM Donna: telas em JavaScript puro. Os dados vêm da API em /api.
+(() => {
+const ETAPAS = [['novo', 'Novo contato'], ['atendimento', 'Em atendimento'], ['orcamento', 'Orçamento enviado'], ['visita', 'Visita agendada'],
+  ['fechado', 'Contrato fechado'], ['realizado', 'Evento realizado'], ['perdido', 'Perdido']];
+const NOME_ETAPA = Object.fromEntries(ETAPAS);
+const TIPOS = ['Casamento', '15 anos', 'Bodas', 'Corporativo', 'Outro'];
+const ORIGENS = ['Instagram', 'WhatsApp', 'Indicação', 'Google', 'Outro'];
+
+const $ = (s, el = document) => el.querySelector(s);
+const tela = $('#tela');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const brl = (centavos) => (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const dia = (d) => d ? new Date(d.length === 10 ? d + 'T12:00' : d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+const quando = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+const telVisivel = (t) => {
+  if (!t) return '';
+  const m = String(t).match(/^55(\d{2})(\d{4,5})(\d{4})$/);
+  return m ? `(${m[1]}) ${m[2]}-${m[3]}` : '+' + t;
+};
+const opts = (lista, sel) => lista.map((o) => {
+  const [v, t] = Array.isArray(o) ? o : [o, o];
+  return `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(t)}</option>`;
+}).join('');
+const etapaTag = (e) => `<span class="etapa e-${esc(e)}">${esc(NOME_ETAPA[e])}</span>`;
+const icone = (id) => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+let eu = null, equipe = [];
+
+// ---------- API ----------
+class ErroApi extends Error { constructor(msg, status) { super(msg); this.status = status; } }
+async function api(caminho, { metodo = 'GET', dados } = {}) {
+  let r;
+  try {
+    r = await fetch('/api' + caminho, {
+      method: metodo, credentials: 'same-origin',
+      headers: dados ? { 'Content-Type': 'application/json' } : {},
+      body: dados ? JSON.stringify(dados) : undefined,
+    });
+  } catch {
+    throw new ErroApi('Sem conexão. Confira a internet e tente de novo.', 0);
+  }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && caminho !== '/login') { mostrarLogin(); throw new ErroApi(j.erro || 'Entre de novo.', 401); }
+  if (!r.ok) throw new ErroApi(j.erro || 'Algo deu errado. Tente de novo.', r.status);
+  return j;
+}
+
+// ---------- Avisos ----------
+function avisar(msg, { ruim = false, desfazer } = {}) {
+  const el = document.createElement('div');
+  el.className = 'aviso' + (ruim ? ' ruim' : '');
+  el.innerHTML = `<span>${esc(msg)}</span>`;
+  if (desfazer) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'Desfazer';
+    b.onclick = () => { el.remove(); desfazer(); };
+    el.append(b);
+  }
+  $('#avisos').append(el);
+  setTimeout(() => el.remove(), desfazer ? 7000 : 4000);
+}
+
+// ---------- Login ----------
+function mostrarLogin() {
+  eu = null;
+  $('#carregando').hidden = true; $('#app').hidden = true; $('#login').hidden = false;
+  $('#l-email').focus();
+}
+$('#form-login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const erro = $('#l-erro'), btn = e.submitter || $('#form-login .pri');
+  erro.hidden = true; btn.disabled = true; btn.textContent = 'Entrando…';
+  try {
+    await api('/login', { metodo: 'POST', dados: { email: $('#l-email').value, senha: $('#l-senha').value } });
+    $('#l-senha').value = '';
+    await iniciar();
+  } catch (x) {
+    erro.textContent = x.message; erro.hidden = false;
+  } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
+});
+const sair = async () => { await api('/logout', { metodo: 'POST' }).catch(() => {}); mostrarLogin(); };
+$('#sair').onclick = sair;
+document.addEventListener('click', (e) => { if (e.target.closest('[data-sair]')) sair(); });
+
+// ---------- Rotas ----------
+const ROTAS = [
+  [/^#\/funil$/, telaFunil], [/^#\/clientes$/, telaClientes], [/^#\/contato\/novo$/, () => telaFicha(null)],
+  [/^#\/contato\/(\d+)$/, (m) => telaFicha(+m[1])], [/^#\/painel$/, () => emBreve('Painel', 'Os números do mês chegam na Fase 3.')],
+  [/^#\/agenda$/, () => emBreve('Agenda', 'Visitas e eventos em ordem de data chegam na Fase 3. Por enquanto, marque a visita na ficha do contato.')],
+  [/^#\/atendimento$/, () => emBreve('Atendimento', 'A caixa de entrada do WhatsApp chega na Fase 4, quando o robô for ligado ao CRM.')],
+];
+function rota() {
+  if (!eu) return;
+  const h = location.hash || '#/funil';
+  const r = ROTAS.find(([re]) => re.test(h));
+  if (!r) { location.replace('#/funil'); return; }
+  const secao = h.split('/')[1] === 'contato' ? 'clientes' : h.split('/')[1];
+  document.querySelectorAll('.menu a').forEach((a) => (a.hash === '#/' + secao ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  r[1](h.match(r[0]));
+  tela.focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', rota);
+
+function emBreve(titulo, texto) {
+  document.title = titulo + ' · CRM Donna';
+  tela.innerHTML = `<div class="topo"><h1>${esc(titulo)}</h1></div>
+    <div class="vazio"><strong>Em construção</strong><p class="dica">${esc(texto)}</p></div>`;
+}
+
+function falhou(x, tentar) {
+  tela.innerHTML = `<div class="vazio"><strong>Não consegui carregar</strong><p class="dica">${esc(x.message)}</p><button type="button" class="pri">Tentar de novo</button></div>`;
+  $('.vazio button', tela).onclick = tentar;
+}
+
+// ---------- Funil ----------
+let etapaMovel = 'novo';
+async function telaFunil() {
+  document.title = 'Funil · CRM Donna';
+  tela.innerHTML = `<div class="topo"><div><h1>Funil</h1><p class="sub" id="f-total">&nbsp;</p></div>
+    <div class="acoes"><button type="button" class="fantasma sair-movel" data-sair>${icone('sair')}Sair</button><a class="botao pri" href="#/contato/novo">${icone('mais')}Novo contato</a></div></div>
+    <div class="cards">${'<div class="esqueleto"></div>'.repeat(4)}</div>`;
+  let leads;
+  try { ({ leads } = await api('/leads')); } catch (x) { if (x.status !== 401) falhou(x, telaFunil); return; }
+  if (location.hash !== '#/funil' && location.hash !== '') return;
+  desenharFunil(leads);
+}
+
+function cardLead(l) {
+  return `<article class="card" draggable="true" data-id="${l.id}">
+    <a class="nome" href="#/contato/${l.id}">${esc(l.nome)}</a>
+    <div class="linha"><span class="tipo">${esc(l.tipo_evento)}</span>${l.data_evento ? `<span class="meta">${esc(dia(l.data_evento))}</span>` : ''}${l.valor_contrato ? `<span class="meta">${esc(brl(l.valor_contrato))}</span>` : ''}</div>
+    <select aria-label="Mover ${esc(l.nome)} para outra etapa" data-mover>${opts(ETAPAS, l.etapa)}</select>
+  </article>`;
+}
+
+function desenharFunil(leads) {
+  const por = Object.fromEntries(ETAPAS.map(([k]) => [k, leads.filter((l) => l.etapa === k)]));
+  const ativos = leads.filter((l) => l.etapa !== 'perdido').length;
+  $('#f-total').textContent = leads.length ? `${ativos} ${ativos === 1 ? 'contato ativo' : 'contatos ativos'}` : '';
+  const topo = $('.topo', tela).outerHTML;
+  if (!leads.length) {
+    tela.innerHTML = topo + `<div class="vazio"><strong>Nenhum contato ainda</strong>
+      <p class="dica">Cadastre quem chamou no Instagram ou no WhatsApp. Cada contato vira um card aqui, na etapa em que estiver.</p>
+      <a class="botao pri" href="#/contato/novo">${icone('mais')}Cadastrar o primeiro contato</a></div>`;
+    return;
+  }
+  const coluna = ([k, t]) => `<section class="coluna" data-etapa="${k}" aria-label="${esc(t)}">
+      <h2>${etapaTag(k)}<span class="n">${por[k].length}</span></h2>
+      <div class="cards">${por[k].map(cardLead).join('') || '<p class="vazio-col">Nenhum contato nesta etapa.</p>'}</div></section>`;
+  tela.innerHTML = topo + `
+    <div class="abas-etapa" role="group" aria-label="Escolher etapa">${ETAPAS.map(([k, t]) => `<button type="button" data-aba="${k}" aria-pressed="${k === etapaMovel}">${esc(t)} · ${por[k].length}</button>`).join('')}</div>
+    <div class="quadro desktop">${ETAPAS.map(coluna).join('')}</div>
+    <div class="lista-movel">${coluna(ETAPAS.find(([k]) => k === etapaMovel))}</div>`;
+
+  tela.querySelectorAll('[data-aba]').forEach((b) => b.onclick = () => { etapaMovel = b.dataset.aba; desenharFunil(leads); $(`[data-aba="${etapaMovel}"]`, tela).focus(); });
+
+  const mover = async (id, etapa) => {
+    const l = leads.find((x) => x.id === id);
+    if (!l || l.etapa === etapa) return;
+    const antes = l.etapa;
+    l.etapa = etapa; desenharFunil(leads);
+    try {
+      await api('/leads/' + id, { metodo: 'PATCH', dados: { etapa } });
+      avisar(`${l.nome} foi para ${NOME_ETAPA[etapa]}.`, { desfazer: () => mover(id, antes) });
+    } catch (x) {
+      l.etapa = antes; desenharFunil(leads);
+      if (x.status !== 401) avisar('Não consegui mover. ' + x.message, { ruim: true });
+    }
+  };
+  tela.querySelectorAll('[data-mover]').forEach((sel) => sel.onchange = () => mover(+sel.closest('.card').dataset.id, sel.value));
+  const quadro = $('.quadro', tela);
+  quadro.addEventListener('dragstart', (e) => { const c = e.target.closest('.card'); if (c) { e.dataTransfer.setData('text/plain', c.dataset.id); c.classList.add('arrastando'); } });
+  quadro.addEventListener('dragend', (e) => e.target.closest?.('.card')?.classList.remove('arrastando'));
+  quadro.addEventListener('dragover', (e) => { const col = e.target.closest('.coluna'); if (col) { e.preventDefault(); quadro.querySelectorAll('.alvo').forEach((c) => c !== col && c.classList.remove('alvo')); col.classList.add('alvo'); } });
+  quadro.addEventListener('dragleave', (e) => { if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget)) quadro.querySelectorAll('.alvo').forEach((c) => c.classList.remove('alvo')); });
+  quadro.addEventListener('drop', (e) => { const col = e.target.closest('.coluna'); if (col) { e.preventDefault(); mover(+e.dataTransfer.getData('text/plain'), col.dataset.etapa); } });
+}
+
+// ---------- Clientes ----------
+let filtro = { q: '', tipo: '' };
+async function telaClientes() {
+  document.title = 'Clientes · CRM Donna';
+  tela.innerHTML = `<div class="topo"><div><h1>Clientes</h1><p class="sub" id="c-total">&nbsp;</p></div>
+    <a class="botao pri" href="#/contato/novo">${icone('mais')}Novo contato</a></div>
+    <div class="ferramentas">
+      <label class="busca"><span class="sprite">Buscar</span>${icone('busca')}<input id="c-busca" type="search" placeholder="Buscar por nome ou telefone" value="${esc(filtro.q)}" autocomplete="off"></label>
+      <select id="c-tipo" aria-label="Filtrar por tipo de evento"><option value="">Todos os eventos</option>${opts(TIPOS, filtro.tipo)}</select>
+    </div><div id="c-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
+  let t;
+  $('#c-busca').oninput = (e) => { clearTimeout(t); t = setTimeout(() => { filtro.q = e.target.value.trim(); carregarClientes(); }, 250); };
+  $('#c-tipo').onchange = (e) => { filtro.tipo = e.target.value; carregarClientes(); };
+  carregarClientes();
+}
+async function carregarClientes() {
+  const p = new URLSearchParams();
+  if (filtro.q) p.set('q', filtro.q);
+  if (filtro.tipo) p.set('tipo', filtro.tipo);
+  let leads;
+  try { ({ leads } = await api('/leads?' + p)); } catch (x) { if (x.status !== 401) { $('#c-lista').innerHTML = `<p class="erro">${esc(x.message)}</p>`; } return; }
+  const caixa = $('#c-lista');
+  if (!caixa) return;
+  const filtrando = filtro.q || filtro.tipo;
+  $('#c-total').textContent = leads.length ? `${leads.length} ${leads.length === 1 ? 'contato' : 'contatos'}${filtrando ? ' encontrados' : ''}` : '';
+  if (!leads.length) {
+    caixa.innerHTML = filtrando
+      ? `<div class="vazio"><strong>Ninguém encontrado</strong><p class="dica">Confira a grafia ou busque só pelos últimos números do telefone.</p></div>`
+      : `<div class="vazio"><strong>Nenhum contato ainda</strong><p class="dica">Todo contato cadastrado aparece aqui, com busca por nome e telefone.</p><a class="botao pri" href="#/contato/novo">${icone('mais')}Cadastrar contato</a></div>`;
+    return;
+  }
+  caixa.innerHTML = `<table class="tabela"><thead><tr><th>Nome</th><th>Evento</th><th>Data</th><th>Etapa</th><th class="num">Valor</th></tr></thead><tbody>
+    ${leads.map((l) => `<tr><td><a class="nome" href="#/contato/${l.id}">${esc(l.nome)}</a>${l.telefone ? `<div class="meta">${esc(telVisivel(l.telefone))}</div>` : ''}</td>
+      <td>${esc(l.tipo_evento)}</td><td>${esc(dia(l.data_evento))}</td><td>${etapaTag(l.etapa)}</td><td class="num">${l.valor_contrato ? esc(brl(l.valor_contrato)) : ''}</td></tr>`).join('')}
+    </tbody></table>`;
+}
+
+// ---------- Ficha ----------
+async function telaFicha(id) {
+  document.title = (id ? 'Contato' : 'Novo contato') + ' · CRM Donna';
+  let l = { nome: '', tipo_evento: 'Casamento', etapa: 'novo', origem: 'Instagram', historico: [] };
+  if (id) {
+    tela.innerHTML = '<div class="esqueleto"></div>';
+    try { ({ lead: l } = await api('/leads/' + id)); } catch (x) {
+      if (x.status === 404) tela.innerHTML = `<div class="vazio"><strong>Contato não encontrado</strong><p class="dica">Ele pode ter sido excluído.</p><a class="botao" href="#/clientes">Ver todos os contatos</a></div>`;
+      else if (x.status !== 401) falhou(x, () => telaFicha(id));
+      return;
+    }
+    document.title = l.nome + ' · CRM Donna';
+  }
+  const wa = l.telefone ? `https://wa.me/${encodeURIComponent(l.telefone)}` : '';
+  const podeExcluir = id && eu.papel === 'admin';
+  tela.innerHTML = `
+    <a class="voltar" href="#/funil">${icone('voltar')}Funil</a>
+    <div class="topo"><div><h1>${id ? esc(l.nome) : 'Novo contato'}</h1>${id ? `<p class="sub">${etapaTag(l.etapa)} · criado em ${esc(dia(l.criado_em.slice(0, 10)))}</p>` : ''}</div>
+      ${wa ? `<a class="botao" href="${esc(wa)}" target="_blank" rel="noopener">${icone('atendimento')}Abrir no WhatsApp</a>` : ''}</div>
+    <div class="ficha">
+      <form id="ficha" class="form" novalidate>
+        <fieldset><legend>Contato</legend>
+          <label>Nome<input name="nome" required maxlength="120" value="${esc(l.nome)}" autocomplete="off"></label>
+          <label>WhatsApp com DDD<input name="telefone" inputmode="tel" placeholder="27 99999-0000" value="${esc(telVisivel(l.telefone))}"></label>
+          <label>Origem<select name="origem">${opts(ORIGENS, l.origem)}</select></label>
+          <label>Responsável<select name="responsavel_id"><option value="">Ninguém ainda</option>${opts(equipe.map((u) => [String(u.id), u.nome]), String(l.responsavel_id ?? ''))}</select></label>
+        </fieldset>
+        <fieldset><legend>Evento</legend>
+          <label>Tipo de evento<select name="tipo_evento">${opts(TIPOS, l.tipo_evento)}</select></label>
+          <label>Data do evento<input name="data_evento" type="date" value="${esc(l.data_evento)}"></label>
+          <label>Convidados<input name="convidados" type="number" min="0" inputmode="numeric" value="${esc(l.convidados)}"></label>
+          <label>Valor do contrato (R$)<input name="valor_contrato" type="number" min="0" step="0.01" inputmode="decimal" value="${l.valor_contrato != null ? l.valor_contrato / 100 : ''}"></label>
+        </fieldset>
+        <fieldset><legend>Andamento</legend>
+          <label>Etapa<select name="etapa">${opts(ETAPAS, l.etapa)}</select></label>
+          <label>Visita ao espaço<input name="visita_em" type="datetime-local" value="${esc(l.visita_em)}"></label>
+          <label class="cheio">Anotações<textarea name="notas" maxlength="5000">${esc(l.notas)}</textarea></label>
+        </fieldset>
+        <p id="ficha-erro" class="erro" role="alert" hidden></p>
+        <div class="acoes">
+          ${podeExcluir ? `<button type="button" class="perigo" id="excluir">${icone('lixo')}Excluir</button>` : ''}
+          <div class="direita"><a class="botao" href="#/funil">Cancelar</a><button class="pri" type="submit">${id ? 'Salvar' : 'Cadastrar'}</button></div>
+        </div>
+      </form>
+      ${id ? `<aside class="lado"><section class="painel-lado"><h2>Histórico</h2>
+        ${l.historico.length ? `<ol class="hist">${l.historico.map((h) => `<li><span>${h.autor ? `<b>${esc(h.autor)}</b> ` : ''}${esc(h.acao)}</span><time datetime="${esc(h.criado_em)}">${esc(quando(h.criado_em))}</time></li>`).join('')}</ol>` : '<p class="dica">Nada registrado ainda.</p>'}
+        </section><section class="painel-lado"><h2>Conversa</h2><p class="dica">As mensagens do WhatsApp aparecem aqui a partir da Fase 4.</p></section></aside>` : ''}
+    </div>`;
+
+  const form = $('#ficha');
+  if (!id) form.nome.focus();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const erro = $('#ficha-erro'), btn = e.submitter;
+    erro.hidden = true;
+    form.nome.removeAttribute('aria-invalid');
+    if (!form.nome.value.trim()) { form.nome.setAttribute('aria-invalid', 'true'); erro.textContent = 'Informe o nome.'; erro.hidden = false; form.nome.focus(); return; }
+    const dados = Object.fromEntries(new FormData(form));
+    dados.responsavel_id = dados.responsavel_id || null;
+    btn.disabled = true;
+    try {
+      const r = await api(id ? '/leads/' + id : '/leads', { metodo: id ? 'PATCH' : 'POST', dados });
+      avisar(id ? 'Ficha salva.' : `${r.lead.nome} cadastrado em ${NOME_ETAPA[r.lead.etapa]}.`);
+      if (id) telaFicha(id); else location.hash = '#/contato/' + r.lead.id;
+    } catch (x) {
+      if (x.status !== 401) { erro.textContent = x.message; erro.hidden = false; erro.scrollIntoView({ block: 'nearest' }); }
+    } finally { btn.disabled = false; }
+  });
+  const ex = $('#excluir');
+  if (ex) ex.onclick = async () => {
+    if (!ex.classList.contains('confirmar')) {
+      ex.classList.add('confirmar'); ex.lastChild.textContent = 'Confirmar exclusão';
+      setTimeout(() => { if (ex.isConnected) { ex.classList.remove('confirmar'); ex.lastChild.textContent = 'Excluir'; } }, 5000);
+      return;
+    }
+    ex.disabled = true;
+    try { await api('/leads/' + id, { metodo: 'DELETE' }); avisar(`${l.nome} foi excluído.`); location.hash = '#/funil'; }
+    catch (x) { ex.disabled = false; if (x.status !== 401) avisar(x.message, { ruim: true }); }
+  };
+}
+
+// ---------- Início ----------
+async function iniciar() {
+  try {
+    ({ user: eu, equipe } = await api('/me'));
+  } catch (x) {
+    if (x.status !== 401) { $('#carregando').textContent = x.message; }
+    return;
+  }
+  $('#quem-nome').textContent = eu.nome;
+  $('#carregando').hidden = true; $('#login').hidden = true; $('#app').hidden = false;
+  rota();
+}
+iniciar();
+})();

@@ -1,0 +1,23 @@
+{
+  "name": "donna-crm",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "migrar": "wrangler d1 migrations apply donna-crm --local",
+    "usuario": "node scripts/criar-usuario.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "lucide-static": "^1.94.0",
+    "wrangler": "^4.176.2"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Donna Cerimonial</title>
+<meta name="claude:search" content="CRM para um cerimonial de casamentos e festas de 15 anos. A equipe cadastra contatos, move cada um pelo funil de vendas até o contrato, guarda a ficha com data do evento, convidados e valor, vê a agenda de visitas e eventos e um painel com os números do mês. Parecido com um quadro kanban de vendas, estilo Pipedrive ou Trello.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170d12);--ink:light-dark(#241419,#f3e7eb);--mut:light-dark(#76616a,#b49ea8);--wine:light-dark(#5a1a32,#3a1020);--rose:light-dark(#f8e4ea,#2a1820);--line:light-dark(#ecd6dd,#3b2630);--acc:light-dark(#c2185b,#f06292);--card:light-dark(#fff,#21141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.small{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--wine);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:18px 0}
+header h1{font-size:clamp(28px,5vw,40px)}
+nav{display:flex;gap:4px;overflow-x:auto;width:100%;margin-top:8px}
+nav a{color:#f3d6df;text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500}
+nav a[aria-current=page]{color:#fff;border-color:#f48fb1}
+#status{font-size:13px;color:#f3d6df}
+</style>
+<header>
+  <div class="wrap">
+    <div><h1>Donna Cerimonial</h1><div id="status">Carregando dados…</div></div>
+    <button class="pri" id="novo" type="button">+ Novo contato</button>
+    <nav aria-label="Seções">
+      <a href="#painel">Painel</a><a href="#funil">Funil</a><a href="#clientes">Clientes</a><a href="#agenda">Agenda</a><a href="#whatsapp">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding-block:24px 48px}
+section[hidden]{display:none}
+section h2{font-size:32px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--rose);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:32px;font-family:"DM Serif Display",serif;font-weight:400}
+.bars div{display:grid;grid-template-columns:8.5em 1fr 2.5em;gap:8px;align-items:center;margin:6px 0}
+.bars i{display:block;height:14px;background:var(--acc);border-radius:7px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.col{flex:0 0 260px;background:var(--rose);border-radius:14px;padding:10px;scroll-snap-align:start;min-height:200px}
+.col h3{margin:4px 6px 10px;font-size:15px;display:flex;justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.card b{display:block;cursor:pointer}
+.card select{width:100%;margin-top:8px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--rose);color:var(--wine);margin-right:4px}
+:root[data-theme=dark] .tag{color:#f8bbd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#f8bbd0}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);flex:1 1 200px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:500}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--rose)}
+.ag{list-style:none;padding:0;margin:0}
+.ag li{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ag time{font-weight:700;color:var(--acc)}
+.empty{color:var(--mut);padding:16px 0}
+.wa{color:var(--acc);font-weight:700}
+</style>
+<main class="wrap">
+  <section id="s-painel">
+    <h2>Painel</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="cols">
+      <div><h3>Contatos por etapa</h3><div class="bars" id="bars"></div></div>
+      <div><h3>Próximos compromissos</h3><ul class="ag" id="prox"></ul></div>
+    </div>
+  </section>
+
+  <section id="s-funil" hidden>
+    <h2>Funil de vendas</h2>
+    <p class="small">No computador, arraste os cards entre as colunas. No celular, troque a etapa no seletor do card.</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section id="s-clientes" hidden>
+    <h2>Clientes e contatos</h2>
+    <div class="tools">
+      <input id="busca" type="search" placeholder="Buscar por nome ou telefone" aria-label="Buscar">
+      <select id="ftipo" aria-label="Filtrar por tipo"><option value="">Todos os eventos</option></select>
+    </div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>Evento</th><th>Data</th><th>Etapa</th><th>Valor</th></tr></thead><tbody id="lista"></tbody></table></div>
+  </section>
+
+  <section id="s-agenda" hidden>
+    <h2>Agenda</h2>
+    <p class="small">Visitas ao espaço e datas de evento, puxadas das fichas.</p>
+    <ul class="ag" id="agenda"></ul>
+  </section>
+
+  <section id="s-whatsapp" hidden>
+    <h2>WhatsApp</h2>
+    <p>Por enquanto, o botão "Abrir conversa" em cada ficha abre o WhatsApp com o número da cliente. A caixa de entrada com as mensagens vai aparecer aqui quando o robô da Meta for ligado ao CRM.</p>
+    <div class="kpi"><b id="semResposta">0</b>contatos novos esperando o primeiro atendimento</div>
+    <ul class="ag" id="fila"></ul>
+  </section>
+</main>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+dialog h2{grid-column:1/-1;font-size:28px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+label input,label select,label textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.full{grid-column:1/-1}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts .del{margin-right:auto;color:var(--acc)}
+</style>
+<dialog id="dlg">
+  <form id="form">
+    <h2 id="dlgTitulo">Novo contato</h2>
+    <label>Nome<input id="f-nome" required autocomplete="off"></label>
+    <label>WhatsApp (com DDD)<input id="f-tel" inputmode="tel" placeholder="27 99999-9999"></label>
+    <label>Tipo de evento<select id="f-tipo"></select></label>
+    <label>Data do evento<input id="f-dataEvento" type="date"></label>
+    <label>Convidados<input id="f-convidados" type="number" min="0" inputmode="numeric"></label>
+    <label>Valor do contrato (R$)<input id="f-valor" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Etapa<select id="f-etapa"></select></label>
+    <label>Origem<select id="f-origem"></select></label>
+    <label class="full">Visita ao espaço<input id="f-visita" type="datetime-local"></label>
+    <label class="full">Anotações<textarea id="f-notas" rows="3"></textarea></label>
+    <div class="acts">
+      <button type="button" class="del" id="excluir">Excluir</button>
+      <a class="wa" id="abrirWa" target="_blank" rel="noopener" href="#" style="align-self:center">Abrir conversa</a>
+      <button type="button" id="cancelar">Cancelar</button>
+      <button class="pri" type="submit">Salvar</button>
+    </div>
+    <p class="small full" id="confirmaDel" hidden>Clique em Excluir de novo para apagar este contato de vez.</p>
+  </form>
+</dialog>
+
+<script>
+{
+const ETAPAS=[['novo','Novo contato'],['atendimento','Em atendimento'],['orcamento','Orçamento enviado'],['visita','Visita agendada'],['fechado','Contrato fechado'],['realizado','Evento realizado'],['perdido','Perdido']];
+const TIPOS=['Casamento','15 anos','Bodas','Corporativo','Outro'];
+const ORIGENS=['Instagram','WhatsApp','Indicação','Google','Outro'];
+const nomeEtapa=Object.fromEntries(ETAPAS);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const dataBR=d=>d?new Date(d.length===10?d+'T12:00':d).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}):'';
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const opts=(arr,sel)=>arr.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t)}</option>`}).join('');
+const telLimpo=t=>{const d=String(t||'').replace(/\D/g,'');return d.length>=10&&d.length<=11?'55'+d:d};
+
+let leads=[],db=null,editando=null;
+$('f-tipo').innerHTML=opts(TIPOS);$('f-etapa').innerHTML=opts(ETAPAS);$('f-origem').innerHTML=opts(ORIGENS);
+$('ftipo').innerHTML+=opts(TIPOS);
+
+function render(){
+  const ativos=leads.filter(l=>l.etapa!=='perdido');
+  const fechados=leads.filter(l=>l.etapa==='fechado'||l.etapa==='realizado');
+  const mes=hoje().slice(0,7);
+  const novosMes=leads.filter(l=>(l.criadoEm||'').startsWith(mes)).length;
+  const conv=leads.length?Math.round(fechados.length/leads.length*100):0;
+  $('kpis').innerHTML=[['Contatos ativos',ativos.length],['Novos este mês',novosMes],['Contratos fechados',fechados.length],['Conversão',conv+'%'],['Em contratos',brl(fechados.reduce((s,l)=>s+(+l.valor||0),0))]]
+    .map(([t,v])=>`<div class="kpi"><b>${esc(v)}</b>${t}</div>`).join('');
+  const max=Math.max(1,...ETAPAS.map(([k])=>leads.filter(l=>l.etapa===k).length));
+  $('bars').innerHTML=ETAPAS.map(([k,t])=>{const n=leads.filter(l=>l.etapa===k).length;return `<div><span>${t}</span><i style="width:${n/max*100}%"></i><b>${n}</b></div>`}).join('');
+
+  const busca=$('busca').value.toLowerCase(),ft=$('ftipo').value;
+  const vis=leads.filter(l=>(!ft||l.tipo===ft)&&(!busca||(l.nome+' '+l.tel).toLowerCase().includes(busca)));
+  $('lista').innerHTML=vis.map(l=>`<tr data-id="${esc(l.id)}"><td>${esc(l.nome)}</td><td>${esc(l.tipo)}</td><td>${esc(dataBR(l.dataEvento))}</td><td>${esc(nomeEtapa[l.etapa])}</td><td>${l.valor?esc(brl(l.valor)):''}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum contato encontrado.</td></tr>';
+
+  $('board').innerHTML=ETAPAS.map(([k,t])=>{const cs=leads.filter(l=>l.etapa===k);return `<div class="col" data-etapa="${k}"><h3>${t}<span>${cs.length}</span></h3>${cs.map(l=>`<div class="card" draggable="true" data-id="${esc(l.id)}"><b data-abrir>${esc(l.nome)}</b><span class="tag">${esc(l.tipo)}</span><span class="small">${esc(dataBR(l.dataEvento))}</span><select aria-label="Etapa de ${esc(l.nome)}" data-mover>${opts(ETAPAS,l.etapa)}</select></div>`).join('')}</div>`}).join('');
+
+  const h=hoje();
+  const itens=[];
+  for(const l of leads){
+    if(l.visita&&l.visita.slice(0,10)>=h)itens.push([l.visita,'Visita',l]);
+    if(l.dataEvento&&l.dataEvento>=h&&l.etapa!=='perdido')itens.push([l.dataEvento,'Evento',l]);
+  }
+  itens.sort((a,b)=>a[0].localeCompare(b[0]));
+  const li=([d,tp,l])=>`<li><time>${esc(dataBR(d))}${d.length>10?'<br>'+esc(d.slice(11,16)):''}</time><div><b>${tp}: ${esc(l.nome)}</b><br><span class="small">${esc(l.tipo)}${l.convidados?' · '+esc(l.convidados)+' convidados':''}</span></div></li>`;
+  $('agenda').innerHTML=itens.map(li).join('')||'<li class="empty">Nada agendado ainda.</li>';
+  $('prox').innerHTML=itens.slice(0,5).map(li).join('')||'<li class="empty">Nada agendado ainda.</li>';
+
+  const fila=leads.filter(l=>l.etapa==='novo');
+  $('semResposta').textContent=fila.length;
+  $('fila').innerHTML=fila.map(l=>`<li><time>${esc(dataBR(l.criadoEm))}</time><div><b>${esc(l.nome)}</b><br>${l.tel?`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${esc(telLimpo(l.tel))}">Responder no WhatsApp</a> <span class="small">${esc(l.tel)}</span>`:'<span class="small">Sem telefone</span>'}</div></li>`).join('');
+}
+
+async function salvar(l){
+  if(!db){leads=[...leads.filter(x=>x.id!==l.id),l];render();return}
+  const{id,...dados}=l;
+  try{await db.doc('leads/'+id).set(dados)}catch(e){$('status').textContent='Não consegui salvar. Confira sua conexão e tente de novo.';throw e}
+}
+async function mover(id,etapa){
+  const l=leads.find(x=>x.id===id);
+  if(!l||l.etapa===etapa)return;
+  await salvar({...l,etapa});
+}
+
+function abrir(l){
+  editando=l?.id||null;
+  $('dlgTitulo').textContent=l?l.nome:'Novo contato';
+  const v=l||{tipo:'Casamento',etapa:'novo',origem:'Instagram'};
+  for(const k of['nome','tel','tipo','dataEvento','convidados','valor','etapa','origem','visita','notas'])$('f-'+k).value=v[k]??'';
+  $('excluir').hidden=!l;$('confirmaDel').hidden=true;
+  const t=telLimpo(v.tel);$('abrirWa').hidden=!t;$('abrirWa').href='https://wa.me/'+t;
+  $('dlg').showModal();
+}
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const l={id:editando||('l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6))};
+  for(const k of['nome','tel','tipo','dataEvento','convidados','valor','etapa','origem','visita','notas'])l[k]=$('f-'+k).value.trim();
+  l.nome=l.nome.slice(0,120);
+  const antigo=leads.find(x=>x.id===editando);
+  l.criadoEm=antigo?.criadoEm||hoje();
+  try{await salvar(l);$('dlg').close()}catch{}
+});
+$('cancelar').onclick=()=>$('dlg').close();
+$('excluir').onclick=async()=>{
+  if($('confirmaDel').hidden){$('confirmaDel').hidden=false;return}
+  if(db){try{await db.doc('leads/'+editando).delete()}catch{$('status').textContent='Não consegui excluir.';return}}
+  else{leads=leads.filter(x=>x.id!==editando);render()}
+  $('dlg').close();
+};
+$('novo').onclick=()=>abrir(null);
+$('busca').oninput=render;$('ftipo').onchange=render;
+$('lista').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)abrir(leads.find(l=>l.id===tr.dataset.id))};
+document.addEventListener('click',e=>{if(e.target.closest('[data-abrir]'))abrir(leads.find(l=>l.id===e.target.closest('.card').dataset.id))});
+$('board').addEventListener('change',e=>{if(e.target.matches('[data-mover]'))mover(e.target.closest('.card').dataset.id,e.target.value)});
+$('board').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(c)e.dataTransfer.setData('text/plain',c.dataset.id)});
+$('board').addEventListener('dragover',e=>{if(e.target.closest('.col'))e.preventDefault()});
+$('board').addEventListener('drop',e=>{const col=e.target.closest('.col');if(col){e.preventDefault();mover(e.dataTransfer.getData('text/plain'),col.dataset.etapa)}});
+
+const telas=['painel','funil','clientes','agenda','whatsapp'];
+function rota(){
+  const t=telas.includes(location.hash.slice(1))?location.hash.slice(1):'painel';
+  for(const s of telas)$('s-'+s).hidden=s!==t;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',rota);rota();render();
+
+addEventListener('claude:export',e=>e.detail.setRows('#lista',leads.map(l=>({Nome:l.nome,WhatsApp:l.tel,Evento:l.tipo,Data:l.dataEvento,Convidados:l.convidados,Valor:l.valor,Etapa:nomeEtapa[l.etapa],Origem:l.origem,Visita:l.visita,'Anotações':l.notas}))));
+
+const timer=setTimeout(()=>{if(!db)$('status').textContent='Sem conexão com o banco: o que você cadastrar agora não fica salvo.'},10000);
+(async()=>{
+  db=await window.claude?.use?.('db')??null;
+  if(!db){clearTimeout(timer);$('status').textContent='Modo de teste: entre no claude.ai para salvar os dados.';return}
+  db.collection('leads').onSnapshot(snap=>{
+    clearTimeout(timer);
+    leads=snap.docs.map(d=>({id:d.id,...d.data()}));
+    $('status').textContent=leads.length+' contatos'+(snap.metadata?.fromCache?' (sincronizando…)':'');
+    render();
+  },err=>{clearTimeout(timer);$('status').textContent='Não consegui carregar os dados agora.'});
+})();
+}
+</script>
+</body>
+</html>

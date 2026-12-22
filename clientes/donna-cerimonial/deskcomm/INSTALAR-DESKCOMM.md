@@ -2,7 +2,10 @@
 
 > **Como usar este arquivo:** crie uma pasta vazia no seu computador (ex.: `Documentos/deskcomm-donna`),
 > coloque este arquivo dentro, abra o Claude Code nessa pasta e escreva:
-> **"Leia o INSTALAR-DESKCOMM.md e siga as fases, uma de cada vez."**
+> **"Leia o CONTEXTO-CRM-DONNA.md e o INSTALAR-DESKCOMM.md e siga as fases, uma de cada vez."**
+>
+> Se você recebeu o pacote ZIP, descompacte tudo na pasta: ele traz também o CRM que já foi
+> construído para o Donna (`crm-donna/`) e o código do robô atual (`robo-atual/`).
 
 ---
 

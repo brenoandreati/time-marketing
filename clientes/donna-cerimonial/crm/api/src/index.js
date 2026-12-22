@@ -1,6 +1,10 @@
 // Worker do CRM: API em /api/*. As telas vêm de /web (Workers Assets).
 import { login, logout, sessao } from './auth.js';
 import * as leads from './leads.js';
+import * as wa from './whatsapp.js';
+
+// O CRM continua funcionando mesmo se o banco do robô falhar.
+const semFalhar = (p, padrao) => p.catch((e) => { console.error('whatsapp:', e); return padrao; });
 
 const SEGURANCA = {
   'X-Content-Type-Options': 'nosniff',
@@ -49,7 +53,9 @@ async function rotear(req, env, url) {
   if (p === '/api/me' && m === 'GET') {
     return json({ user: { id: s.id, nome: s.nome, email: s.email, papel: s.papel }, equipe: await leads.equipe(env, ws) });
   }
+  if (p === '/api/conversas' && m === 'GET') return json({ conversas: await semFalhar(wa.conversas(env, ws), []) });
   if (p === '/api/leads' && m === 'GET') {
+    await semFalhar(wa.sincronizar(env, ws));
     const q = url.searchParams;
     return json({ leads: await leads.listar(env, ws, { q: q.get('q'), tipo: q.get('tipo'), etapa: q.get('etapa') }) });
   }
@@ -60,7 +66,8 @@ async function rotear(req, env, url) {
     const id = Number(mm[1]);
     if (m === 'GET') {
       const l = await leads.obter(env, ws, id);
-      return l ? json({ lead: l }) : erro(404, 'Contato não encontrado.');
+      if (!l) return erro(404, 'Contato não encontrado.');
+      return json({ lead: { ...l, conversa: await semFalhar(wa.conversaDoLead(env, ws, l), null) } });
     }
     if (m === 'PATCH') {
       const l = await leads.atualizar(env, s, id, await corpo(req));
@@ -70,6 +77,20 @@ async function rotear(req, env, url) {
       if (s.papel !== 'admin') return erro(403, 'Só quem é administrador pode excluir contatos.');
       return (await leads.excluir(env, s, id)) ? json({ ok: true }) : erro(404, 'Contato não encontrado.');
     }
+  }
+  const ma = p.match(/^\/api\/leads\/(\d{1,12})\/(responder|robo)$/);
+  if (ma && m === 'POST') {
+    const l = await leads.obter(env, ws, Number(ma[1]));
+    if (!l) return erro(404, 'Contato não encontrado.');
+    if (!l.wa_id || ws !== wa.WS_DO_ROBO) return erro(400, 'Este contato ainda não conversou pelo WhatsApp.');
+    const b = await corpo(req);
+    if (ma[2] === 'responder') await wa.responder(env, l.wa_id, b.texto);
+    else {
+      await wa.robo(env, l.wa_id, b.ativo);
+      await env.DB.prepare('INSERT INTO historico (workspace_id, lead_id, user_id, acao) VALUES (?, ?, ?, ?)')
+        .bind(ws, l.id, s.id, b.ativo ? 'devolveu a conversa ao robô' : 'assumiu a conversa (robô pausado)').run();
+    }
+    return json({ ok: true });
   }
   return erro(404, 'Rota não encontrada.');
 }
@@ -83,6 +104,7 @@ export default {
       return await rotear(req, env, url);
     } catch (e) {
       if (e instanceof leads.ErroValidacao) return erro(400, e.message);
+      if (e instanceof wa.ErroRobo) return erro(e.status, e.message);
       console.error(e);
       return erro(500, 'Algo deu errado do nosso lado. Tente de novo.');
     }

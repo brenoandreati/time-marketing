@@ -1,0 +1,9 @@
+name = "donna-whatsapp"
+main = "index.js"
+compatibility_date = "2026-12-01"
+[vars]
+PAINEL_SENHA = "senha-local"
+[[d1_databases]]
+binding = "DB"
+database_name = "donna-whatsapp"
+database_id = "84891129-bf41-47ca-8f9d-86cd5d31b516"

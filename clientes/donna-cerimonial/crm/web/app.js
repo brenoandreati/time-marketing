@@ -25,7 +25,7 @@ const opts = (lista, sel) => lista.map((o) => {
 const etapaTag = (e) => `<span class="etapa e-${esc(e)}">${esc(NOME_ETAPA[e])}</span>`;
 const icone = (id) => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
-let eu = null, equipe = [];
+let eu = null, equipe = [], pulso = null;
 
 // ---------- API ----------
 class ErroApi extends Error { constructor(msg, status) { super(msg); this.status = status; } }
@@ -88,7 +88,7 @@ const ROTAS = [
   [/^#\/funil$/, telaFunil], [/^#\/clientes$/, telaClientes], [/^#\/contato\/novo$/, () => telaFicha(null)],
   [/^#\/contato\/(\d+)$/, (m) => telaFicha(+m[1])], [/^#\/painel$/, () => emBreve('Painel', 'Os números do mês chegam na Fase 3.')],
   [/^#\/agenda$/, () => emBreve('Agenda', 'Visitas e eventos em ordem de data chegam na Fase 3. Por enquanto, marque a visita na ficha do contato.')],
-  [/^#\/atendimento$/, () => emBreve('Atendimento', 'A caixa de entrada do WhatsApp chega na Fase 4, quando o robô for ligado ao CRM.')],
+  [/^#\/atendimento$/, telaAtendimento],
 ];
 function rota() {
   if (!eu) return;
@@ -97,6 +97,7 @@ function rota() {
   if (!r) { location.replace('#/funil'); return; }
   const secao = h.split('/')[1] === 'contato' ? 'clientes' : h.split('/')[1];
   document.querySelectorAll('.menu a').forEach((a) => (a.hash === '#/' + secao ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  clearInterval(pulso); pulso = null;
   r[1](h.match(r[0]));
   tela.focus({ preventScroll: true });
   scrollTo(0, 0);
@@ -259,11 +260,12 @@ async function telaFicha(id) {
           <div class="direita"><a class="botao" href="#/funil">Cancelar</a><button class="pri" type="submit">${id ? 'Salvar' : 'Cadastrar'}</button></div>
         </div>
       </form>
-      ${id ? `<aside class="lado"><section class="painel-lado"><h2>Histórico</h2>
+      ${id ? `<aside class="lado"><section class="painel-lado" id="conversa"></section><section class="painel-lado"><h2>Histórico</h2>
         ${l.historico.length ? `<ol class="hist">${l.historico.map((h) => `<li><span>${h.autor ? `<b>${esc(h.autor)}</b> ` : ''}${esc(h.acao)}</span><time datetime="${esc(h.criado_em)}">${esc(quando(h.criado_em))}</time></li>`).join('')}</ol>` : '<p class="dica">Nada registrado ainda.</p>'}
-        </section><section class="painel-lado"><h2>Conversa</h2><p class="dica">As mensagens do WhatsApp aparecem aqui a partir da Fase 4.</p></section></aside>` : ''}
+        </section></aside>` : ''}
     </div>`;
 
+  if (id) iniciarConversa(id, l);
   const form = $('#ficha');
   if (!id) form.nome.focus();
   form.addEventListener('submit', async (e) => {
@@ -296,6 +298,110 @@ async function telaFicha(id) {
   };
 }
 
+// ---------- WhatsApp ----------
+const AUTOR = { cliente: 'Cliente', robo: 'Robô', equipe: 'Equipe', sistema: 'Aviso do robô' };
+const horaMsg = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+function iniciarConversa(id, l) {
+  const caixa = $('#conversa');
+  if (!l.conversa) {
+    caixa.innerHTML = `<h2>Conversa no WhatsApp</h2><p class="dica">${l.wa_id ? 'Não consegui carregar a conversa agora.' : 'Este contato ainda não mandou mensagem para o WhatsApp do Donna. Quando mandar, a conversa aparece aqui.'}</p>`;
+    return;
+  }
+  caixa.innerHTML = `<h2>Conversa no WhatsApp</h2>
+    <p class="estado-conv" id="conv-estado"></p>
+    <div class="msgs" id="conv-msgs" tabindex="0" aria-label="Mensagens"></div>
+    <form id="conv-form" class="responder">
+      <label for="conv-texto">Responder pelo CRM</label>
+      <textarea id="conv-texto" rows="3" maxlength="4000" placeholder="Escreva a resposta"></textarea>
+      <p id="conv-erro" class="erro" role="alert" hidden></p>
+      <div class="acoes"><button type="button" id="conv-robo"></button><button class="pri direita-btn" type="submit">Enviar</button></div>
+    </form>`;
+  let conv = l.conversa, ultimo = -1;
+  const desenhar = () => {
+    const est = [];
+    est.push(conv.janela_aberta ? '<span class="ok">Janela de 24h aberta</span>' : '<span class="alerta">Janela de 24h fechada</span>');
+    est.push(conv.robo_pausado ? 'Robô pausado: a equipe está atendendo' : 'Robô respondendo');
+    if (!conv.ligado) est.push('<span class="alerta">Envio pelo CRM ainda não ligado</span>');
+    $('#conv-estado').innerHTML = est.join(' · ');
+    const fim = conv.mensagens.at(-1)?.id ?? 0;
+    if (fim !== ultimo) {
+      const box = $('#conv-msgs');
+      box.innerHTML = conv.mensagens.map((m) => `<div class="msg ${m.direcao === 'entrada' ? 'dele' : 'nossa'} a-${esc(m.autor)}">
+        <span class="quem-msg">${esc(AUTOR[m.autor] || m.autor)}</span><p>${esc(m.texto) || '<i>(mensagem sem texto)</i>'}</p>
+        <time datetime="${esc(m.em)}">${esc(horaMsg(m.em))}</time>${m.erro ? `<span class="falhou">Não entregue: ${esc(m.erro)}</span>` : ''}</div>`).join('') || '<p class="dica">Sem mensagens.</p>';
+      box.scrollTop = box.scrollHeight;
+      ultimo = fim;
+    }
+    const bt = $('#conv-robo');
+    bt.textContent = conv.robo_pausado ? 'Devolver ao robô' : 'Assumir conversa';
+    const fechada = !conv.janela_aberta;
+    $('#conv-texto').disabled = fechada || !conv.ligado;
+    $('#conv-form .pri').disabled = fechada || !conv.ligado;
+    $('#conv-texto').placeholder = fechada ? 'Passou de 24h desde a última mensagem do cliente. O WhatsApp só deixa responder com um modelo aprovado pela Meta.' : 'Escreva a resposta';
+    bt.disabled = !conv.ligado;
+  };
+  const recarregar = async () => {
+    try { const r = await api('/leads/' + id); if (r.lead.conversa && $('#conversa')) { conv = r.lead.conversa; desenhar(); } } catch {}
+  };
+  desenhar();
+  pulso = setInterval(recarregar, 15000);
+  const mostrarErro = (msg) => { const e = $('#conv-erro'); e.textContent = msg; e.hidden = !msg; };
+  $('#conv-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const t = $('#conv-texto'), btn = e.submitter;
+    if (!t.value.trim()) { mostrarErro('Escreva a mensagem antes de enviar.'); return; }
+    mostrarErro(''); btn.disabled = true; btn.textContent = 'Enviando…';
+    try { await api(`/leads/${id}/responder`, { metodo: 'POST', dados: { texto: t.value } }); t.value = ''; avisar('Mensagem enviada. O robô fica pausado por 24h neste contato.'); await recarregar(); }
+    catch (x) { if (x.status !== 401) mostrarErro(x.message); }
+    finally { btn.textContent = 'Enviar'; desenhar(); }
+  });
+  $('#conv-robo').onclick = async () => {
+    const ativo = conv.robo_pausado;
+    $('#conv-robo').disabled = true;
+    try { await api(`/leads/${id}/robo`, { metodo: 'POST', dados: { ativo } }); avisar(ativo ? 'Conversa devolvida ao robô.' : 'Você assumiu a conversa. O robô parou de responder este contato.'); await recarregar(); }
+    catch (x) { if (x.status !== 401) mostrarErro(x.message); desenhar(); }
+  };
+}
+
+let filtroConv = 'sem';
+async function telaAtendimento() {
+  document.title = 'Atendimento · CRM Donna';
+  tela.innerHTML = `<div class="topo"><div><h1>Atendimento</h1><p class="sub">Conversas do WhatsApp, as mais recentes primeiro.</p></div></div>
+    <div class="abas-etapa visivel" role="group" aria-label="Filtrar conversas">
+      <button type="button" data-f="sem" aria-pressed="${filtroConv === 'sem'}">Esperando resposta</button><button type="button" data-f="todas" aria-pressed="${filtroConv === 'todas'}">Todas</button></div>
+    <div id="a-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
+  tela.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { filtroConv = b.dataset.f; telaAtendimento(); });
+  const carregar = async () => {
+    let conversas;
+    try { ({ conversas } = await api('/conversas')); } catch (x) { if (x.status !== 401 && $('#a-lista')) $('#a-lista').innerHTML = `<p class="erro">${esc(x.message)}</p>`; return; }
+    contador(conversas);
+    const caixa = $('#a-lista');
+    if (!caixa) return;
+    const sem = conversas.filter((c) => c.sem_resposta);
+    tela.querySelector('[data-f="sem"]').textContent = `Esperando resposta · ${sem.length}`;
+    const lista = filtroConv === 'sem' ? sem : conversas;
+    if (!lista.length) {
+      caixa.innerHTML = `<div class="vazio"><strong>${filtroConv === 'sem' ? 'Ninguém esperando resposta' : 'Nenhuma conversa ainda'}</strong><p class="dica">${filtroConv === 'sem' ? 'Quando alguém mandar mensagem e o robô passar para a equipe, aparece aqui.' : 'Quando alguém mandar mensagem para o WhatsApp do Donna, a conversa aparece aqui e o contato entra no funil.'}</p></div>`;
+      return;
+    }
+    caixa.innerHTML = `<ul class="conversas">${lista.map((c) => `<li><a href="#/contato/${c.lead_id}">
+      <span class="c-topo"><b>${esc(c.nome)}</b><time datetime="${esc(c.ultima_em)}">${esc(quando(c.ultima_em))}</time></span>
+      <span class="c-texto">${c.ultima_autor !== 'cliente' ? esc(AUTOR[c.ultima_autor] || '') + ': ' : ''}${esc(c.ultima)}</span>
+      <span class="c-tags">${c.sem_resposta ? '<span class="selo">Esperando resposta</span>' : ''}${c.robo_pausado ? '<span class="selo neutro">Robô pausado</span>' : ''}${etapaTag(c.etapa)}</span></a></li>`).join('')}</ul>`;
+  };
+  await carregar();
+  pulso = setInterval(carregar, 20000);
+}
+
+function contador(conversas) {
+  const n = conversas.filter((c) => c.sem_resposta).length;
+  const el = $('#cont-atend');
+  el.textContent = n; el.hidden = !n;
+  el.setAttribute('aria-label', `${n} esperando resposta`);
+}
+const atualizarContador = () => api('/conversas').then((r) => contador(r.conversas)).catch(() => {});
+
 // ---------- Início ----------
 async function iniciar() {
   try {
@@ -307,6 +413,8 @@ async function iniciar() {
   $('#quem-nome').textContent = eu.nome;
   $('#carregando').hidden = true; $('#login').hidden = true; $('#app').hidden = false;
   rota();
+  atualizarContador();
+  setInterval(atualizarContador, 60000);
 }
 iniciar();
 })();

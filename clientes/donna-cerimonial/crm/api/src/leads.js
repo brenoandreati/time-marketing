@@ -90,7 +90,7 @@ export function validar(body, parcial) {
   return out;
 }
 
-const COLS = `id, nome, telefone, tipo_evento, data_evento, convidados, valor_contrato, etapa, origem, visita_em, notas,
+const COLS = `id, nome, telefone, wa_id, tipo_evento, data_evento, convidados, valor_contrato, etapa, origem, visita_em, notas,
   responsavel_id, robo_pausado, criado_em, atualizado_em`;
 
 // shortcut: devolve até 500 contatos de uma vez; paginar quando passar disso.
@@ -98,9 +98,10 @@ export async function listar(env, ws, { q, tipo, etapa }) {
   const where = ['workspace_id = ?'];
   const args = [ws];
   if (q) {
-    where.push("(nome LIKE ? ESCAPE '\\' OR telefone LIKE ? ESCAPE '\\')");
     const like = '%' + String(q).slice(0, 80).replace(/[\\%_]/g, (c) => '\\' + c) + '%';
-    args.push(like, '%' + (String(q).replace(/\D/g, '') || '\u0000') + '%');
+    const digitos = String(q).replace(/\D/g, '').slice(0, 15);
+    if (digitos) { where.push("(nome LIKE ? ESCAPE '\\' OR telefone LIKE ?)"); args.push(like, '%' + digitos + '%'); }
+    else { where.push("nome LIKE ? ESCAPE '\\'"); args.push(like); }
   }
   if (tipo && TIPOS.includes(tipo)) { where.push('tipo_evento = ?'); args.push(tipo); }
   if (etapa && etapa in ETAPAS) { where.push('etapa = ?'); args.push(etapa); }

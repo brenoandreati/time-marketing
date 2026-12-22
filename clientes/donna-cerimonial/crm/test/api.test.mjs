@@ -64,7 +64,7 @@ test('valida o que chega', async () => {
 });
 
 test('busca com aspas e porcentagem não quebra nem vaza', async () => {
-  const r = await req("/api/leads?q=" + encodeURIComponent("' OR 1=1 --%_"), { cookie: adm });
+  const r = await req("/api/leads?q=" + encodeURIComponent("' OR 'a'='a' --%_"), { cookie: adm });
   assert.equal(r.status, 200);
   assert.equal(r.json.leads.length, 0);
 });

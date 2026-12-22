@@ -14,3 +14,14 @@ binding = "DB"
 database_name = "donna-crm"
 database_id = "local-dev" # trocar pelo id real na Fase 6
 migrations_dir = "db/migrations"
+
+# Banco do robô donna-whatsapp (só leitura de conversas e contatos). O CRM não cria tabelas nele.
+[[d1_databases]]
+binding = "BOT_DB"
+database_name = "donna-whatsapp"
+database_id = "84891129-bf41-47ca-8f9d-86cd5d31b516"
+
+# O próprio robô envia as respostas e liga/desliga o atendimento automático (sem passar pela internet).
+[[services]]
+binding = "BOT"
+service = "donna-whatsapp"

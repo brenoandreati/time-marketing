@@ -2,6 +2,7 @@
 import { login, logout, sessao } from './auth.js';
 import * as leads from './leads.js';
 import * as wa from './whatsapp.js';
+import * as tarefas from './tarefas.js';
 
 // O CRM continua funcionando mesmo se o banco do robô falhar.
 const semFalhar = (p, padrao) => p.catch((e) => { console.error('whatsapp:', e); return padrao; });
@@ -77,6 +78,20 @@ async function rotear(req, env, url) {
       if (s.papel !== 'admin') return erro(403, 'Só quem é administrador pode excluir contatos.');
       return (await leads.excluir(env, s, id)) ? json({ ok: true }) : erro(404, 'Contato não encontrado.');
     }
+  }
+  if (p === '/api/tarefas' && m === 'GET') return json({ tarefas: await tarefas.abertas(env, ws) });
+  const mt = p.match(/^\/api\/tarefas\/(\d{1,12})$/);
+  if (mt) {
+    const id = Number(mt[1]);
+    let ok = null;
+    if (m === 'PATCH') ok = await tarefas.marcar(env, s, id, (await corpo(req)).feita);
+    if (m === 'DELETE') ok = await tarefas.excluir(env, s, id);
+    if (ok !== null) return ok ? json({ ok: true }) : erro(404, 'Tarefa não encontrada.');
+  }
+  const ml = p.match(/^\/api\/leads\/(\d{1,12})\/tarefas$/);
+  if (ml && m === 'POST') {
+    const id = await tarefas.criar(env, s, Number(ml[1]), await corpo(req));
+    return id ? json({ id }, 201) : erro(404, 'Contato não encontrado.');
   }
   const ma = p.match(/^\/api\/leads\/(\d{1,12})\/(responder|robo)$/);
   if (ma && m === 'POST') {

@@ -23,7 +23,7 @@ o CRM continua preto, creme e dourado do Donna.
 
 ## Blocos
 
-**B1. Funil completo e tarefas** (maior ganho no dia a dia)
+**B1. Funil completo e tarefas** (maior ganho no dia a dia) — **feito em 24/12/2026, ver `b1.md`**
 - Card do funil: nome, tipo e data do evento, valor, responsável, origem, próxima tarefa.
 - Marcar **Ganho** ou **Perdido** (com motivo: preço, data ocupada, fechou com outro, sumiu).
 - **Tarefas**: "ligar", "mandar proposta", "visita" com data e responsável; tela "Hoje" com o que vence hoje e o que atrasou.

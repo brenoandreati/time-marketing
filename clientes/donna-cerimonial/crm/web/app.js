@@ -6,6 +6,8 @@ const ETAPAS = [['novo', 'Novo contato'], ['atendimento', 'Em atendimento'], ['o
 const NOME_ETAPA = Object.fromEntries(ETAPAS);
 const TIPOS = ['Casamento', '15 anos', 'Bodas', 'Corporativo', 'Outro'];
 const ORIGENS = ['Instagram', 'WhatsApp', 'Indicação', 'Google', 'Outro'];
+const MOTIVOS = ['Preço', 'Data ocupada', 'Fechou com outro', 'Parou de responder', 'Desistiu do evento', 'Outro'];
+const SUGESTOES = ['Ligar', 'Mandar proposta', 'Confirmar visita', 'Cobrar retorno'];
 
 const $ = (s, el = document) => el.querySelector(s);
 const tela = $('#tela');
@@ -23,6 +25,18 @@ const opts = (lista, sel) => lista.map((o) => {
   return `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(t)}</option>`;
 }).join('');
 const etapaTag = (e) => `<span class="etapa e-${esc(e)}">${esc(NOME_ETAPA[e])}</span>`;
+// Datas de tarefa: AAAA-MM-DD no fuso do aparelho.
+const isoDia = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const hojeISO = () => isoDia(new Date());
+const amanhaISO = () => { const d = new Date(); d.setDate(d.getDate() + 1); return isoDia(d); };
+const prazo = (v) => {
+  const h = hojeISO();
+  if (v < h) return `<span class="prazo atrasada">Atrasada · ${esc(dia(v))}</span>`;
+  if (v === h) return '<span class="prazo hoje">Hoje</span>';
+  return `<span class="prazo">${esc(v === amanhaISO() ? 'Amanhã' : dia(v))}</span>`;
+};
+const primeiroNome = (id) => (equipe.find((u) => u.id === id)?.nome || '').split(' ')[0];
+const chips = (lista, max = 10) => lista?.length ? `<span class="chips">${lista.slice(0, max).map((e) => `<span class="chip">${esc(e)}</span>`).join('')}${lista.length > max ? `<span class="chip">+${lista.length - max}</span>` : ''}</span>` : '';
 const icone = (id) => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 let eu = null, equipe = [], pulso = null;
@@ -86,13 +100,13 @@ document.addEventListener('click', (e) => { if (e.target.closest('[data-sair]'))
 // ---------- Rotas ----------
 const ROTAS = [
   [/^#\/funil$/, telaFunil], [/^#\/clientes$/, telaClientes], [/^#\/contato\/novo$/, () => telaFicha(null)],
-  [/^#\/contato\/(\d+)$/, (m) => telaFicha(+m[1])], [/^#\/painel$/, () => emBreve('Painel', 'Os números do mês chegam na Fase 3.')],
+  [/^#\/contato\/(\d+)$/, (m) => telaFicha(+m[1])], [/^#\/painel$/, telaHoje],
   [/^#\/agenda$/, () => emBreve('Agenda', 'Visitas e eventos em ordem de data chegam na Fase 3. Por enquanto, marque a visita na ficha do contato.')],
   [/^#\/atendimento$/, telaAtendimento],
 ];
 function rota() {
   if (!eu) return;
-  const h = location.hash || '#/funil';
+  const h = location.hash || '#/painel';
   const r = ROTAS.find(([re]) => re.test(h));
   if (!r) { location.replace('#/funil'); return; }
   const secao = h.split('/')[1] === 'contato' ? 'clientes' : h.split('/')[1];
@@ -132,6 +146,9 @@ function cardLead(l) {
   return `<article class="card" draggable="true" data-id="${l.id}">
     <a class="nome" href="#/contato/${l.id}">${esc(l.nome)}</a>
     <div class="linha"><span class="tipo">${esc(l.tipo_evento)}</span>${l.data_evento ? `<span class="meta">${esc(dia(l.data_evento))}</span>` : ''}${l.valor_contrato ? `<span class="meta">${esc(brl(l.valor_contrato))}</span>` : ''}</div>
+    <div class="linha meta">${esc(l.origem)}${l.responsavel_id ? ` · ${esc(primeiroNome(l.responsavel_id))}` : ''}${l.motivo_perda ? ` · ${esc(l.motivo_perda)}` : ''}</div>
+    ${l.proxima_tarefa ? `<div class="tarefa-card">${prazo(l.proxima_tarefa_em)}<span>${esc(l.proxima_tarefa)}</span></div>` : (['fechado', 'realizado', 'perdido'].includes(l.etapa) ? '' : '<div class="tarefa-card sem">Sem tarefa marcada</div>')}
+    ${chips(l.etiquetas, 3)}
     <select aria-label="Mover ${esc(l.nome)} para outra etapa" data-mover>${opts(ETAPAS, l.etapa)}</select>
   </article>`;
 }
@@ -186,7 +203,7 @@ async function telaClientes() {
   tela.innerHTML = `<div class="topo"><div><h1>Clientes</h1><p class="sub" id="c-total">&nbsp;</p></div>
     <a class="botao pri" href="#/contato/novo">${icone('mais')}Novo contato</a></div>
     <div class="ferramentas">
-      <label class="busca"><span class="sprite">Buscar</span>${icone('busca')}<input id="c-busca" type="search" placeholder="Buscar por nome ou telefone" value="${esc(filtro.q)}" autocomplete="off"></label>
+      <label class="busca"><span class="sprite">Buscar</span>${icone('busca')}<input id="c-busca" type="search" placeholder="Buscar por nome, telefone ou etiqueta" value="${esc(filtro.q)}" autocomplete="off"></label>
       <select id="c-tipo" aria-label="Filtrar por tipo de evento"><option value="">Todos os eventos</option>${opts(TIPOS, filtro.tipo)}</select>
     </div><div id="c-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
   let t;
@@ -211,7 +228,7 @@ async function carregarClientes() {
     return;
   }
   caixa.innerHTML = `<table class="tabela"><thead><tr><th>Nome</th><th>Evento</th><th>Data</th><th>Etapa</th><th class="num">Valor</th></tr></thead><tbody>
-    ${leads.map((l) => `<tr><td><a class="nome" href="#/contato/${l.id}">${esc(l.nome)}</a>${l.telefone ? `<div class="meta">${esc(telVisivel(l.telefone))}</div>` : ''}</td>
+    ${leads.map((l) => `<tr><td><a class="nome" href="#/contato/${l.id}">${esc(l.nome)}</a>${l.telefone ? `<div class="meta">${esc(telVisivel(l.telefone))}</div>` : ''}${chips(l.etiquetas, 4)}</td>
       <td>${esc(l.tipo_evento)}</td><td>${esc(dia(l.data_evento))}</td><td>${etapaTag(l.etapa)}</td><td class="num">${l.valor_contrato ? esc(brl(l.valor_contrato)) : ''}</td></tr>`).join('')}
     </tbody></table>`;
 }
@@ -219,7 +236,7 @@ async function carregarClientes() {
 // ---------- Ficha ----------
 async function telaFicha(id) {
   document.title = (id ? 'Contato' : 'Novo contato') + ' · CRM Donna';
-  let l = { nome: '', tipo_evento: 'Casamento', etapa: 'novo', origem: 'Instagram', historico: [] };
+  let l = { nome: '', tipo_evento: 'Casamento', etapa: 'novo', origem: 'Instagram', historico: [], tarefas: [], etiquetas: [] };
   if (id) {
     tela.innerHTML = '<div class="esqueleto"></div>';
     try { ({ lead: l } = await api('/leads/' + id)); } catch (x) {
@@ -234,13 +251,21 @@ async function telaFicha(id) {
   tela.innerHTML = `
     <a class="voltar" href="#/funil">${icone('voltar')}Funil</a>
     <div class="topo"><div><h1>${id ? esc(l.nome) : 'Novo contato'}</h1>${id ? `<p class="sub">${etapaTag(l.etapa)} · criado em ${esc(dia(l.criado_em.slice(0, 10)))}</p>` : ''}</div>
-      ${wa ? `<a class="botao" href="${esc(wa)}" target="_blank" rel="noopener">${icone('atendimento')}Abrir no WhatsApp</a>` : ''}</div>
+      <div class="acoes">${id && !['fechado', 'realizado', 'perdido'].includes(l.etapa) ? '<button type="button" class="ganho" id="ganho">Ganho</button><button type="button" id="perdeu">Perdido</button>' : ''}
+      ${id && l.etapa === 'perdido' ? `<span class="sub">Motivo: ${esc(l.motivo_perda || 'não informado')}</span><button type="button" id="reabrir">Reabrir</button>` : ''}
+      ${wa ? `<a class="botao" href="${esc(wa)}" target="_blank" rel="noopener">${icone('atendimento')}Abrir no WhatsApp</a>` : ''}</div></div>
+    <dialog id="d-perda" aria-labelledby="d-perda-t"><form method="dialog" class="form">
+      <h2 id="d-perda-t">Por que não fechou?</h2>
+      <label>Motivo<select id="d-motivo">${opts(MOTIVOS)}</select></label>
+      <div class="acoes"><button value="cancelar" type="submit">Cancelar</button><button class="pri" value="ok" type="submit">Marcar como perdido</button></div>
+    </form></dialog>
     <div class="ficha">
       <form id="ficha" class="form" novalidate>
         <fieldset><legend>Contato</legend>
           <label>Nome<input name="nome" required maxlength="120" value="${esc(l.nome)}" autocomplete="off"></label>
           <label>WhatsApp com DDD<input name="telefone" inputmode="tel" placeholder="27 99999-0000" value="${esc(telVisivel(l.telefone))}"></label>
           <label>Origem<select name="origem">${opts(ORIGENS, l.origem)}</select></label>
+          <label class="cheio">Etiquetas<input name="etiquetas" maxlength="400" placeholder="Ex.: indicação, orçamento enviado" value="${esc(l.etiquetas.join(', '))}"><span class="dica">Separe por vírgula.</span></label>
           <label>Responsável<select name="responsavel_id"><option value="">Ninguém ainda</option>${opts(equipe.map((u) => [String(u.id), u.nome]), String(l.responsavel_id ?? ''))}</select></label>
         </fieldset>
         <fieldset><legend>Evento</legend>
@@ -251,6 +276,7 @@ async function telaFicha(id) {
         </fieldset>
         <fieldset><legend>Andamento</legend>
           <label>Etapa<select name="etapa">${opts(ETAPAS, l.etapa)}</select></label>
+          <label>Motivo da perda<select name="motivo_perda"><option value="">—</option>${opts(MOTIVOS, l.motivo_perda)}</select></label>
           <label>Visita ao espaço<input name="visita_em" type="datetime-local" value="${esc(l.visita_em)}"></label>
           <label class="cheio">Anotações<textarea name="notas" maxlength="5000">${esc(l.notas)}</textarea></label>
         </fieldset>
@@ -260,12 +286,21 @@ async function telaFicha(id) {
           <div class="direita"><a class="botao" href="#/funil">Cancelar</a><button class="pri" type="submit">${id ? 'Salvar' : 'Cadastrar'}</button></div>
         </div>
       </form>
-      ${id ? `<aside class="lado"><section class="painel-lado" id="conversa"></section><section class="painel-lado"><h2>Histórico</h2>
+      ${id ? `<aside class="lado"><section class="painel-lado" id="tarefas"></section><section class="painel-lado" id="conversa"></section><section class="painel-lado"><h2>Histórico</h2>
         ${l.historico.length ? `<ol class="hist">${l.historico.map((h) => `<li><span>${h.autor ? `<b>${esc(h.autor)}</b> ` : ''}${esc(h.acao)}</span><time datetime="${esc(h.criado_em)}">${esc(quando(h.criado_em))}</time></li>`).join('')}</ol>` : '<p class="dica">Nada registrado ainda.</p>'}
         </section></aside>` : ''}
     </div>`;
 
-  if (id) iniciarConversa(id, l);
+  if (id) { iniciarConversa(id, l); tarefasDaFicha(id, l.tarefas); }
+  const etapaRapida = async (dados, msg) => {
+    try { await api('/leads/' + id, { metodo: 'PATCH', dados }); avisar(msg); telaFicha(id); }
+    catch (x) { if (x.status !== 401) avisar(x.message, { ruim: true }); }
+  };
+  if ($('#ganho')) $('#ganho').onclick = () => etapaRapida({ etapa: 'fechado' }, `${l.nome} foi para Contrato fechado.`);
+  if ($('#reabrir')) $('#reabrir').onclick = () => etapaRapida({ etapa: 'atendimento' }, `${l.nome} voltou para Em atendimento.`);
+  const dlg = $('#d-perda');
+  if ($('#perdeu')) $('#perdeu').onclick = () => dlg.showModal();
+  dlg.onclose = () => { if (dlg.returnValue === 'ok') etapaRapida({ etapa: 'perdido', motivo_perda: $('#d-motivo').value }, `${l.nome} marcado como perdido.`); };
   const form = $('#ficha');
   if (!id) form.nome.focus();
   form.addEventListener('submit', async (e) => {
@@ -296,6 +331,85 @@ async function telaFicha(id) {
     try { await api('/leads/' + id, { metodo: 'DELETE' }); avisar(`${l.nome} foi excluído.`); location.hash = '#/funil'; }
     catch (x) { ex.disabled = false; if (x.status !== 401) avisar(x.message, { ruim: true }); }
   };
+}
+
+// ---------- Tarefas ----------
+const itemTarefa = (t, comContato) => `<li class="tarefa${t.feita_em ? ' feita' : ''}">
+  <label class="marcar"><input type="checkbox" data-tarefa="${t.id}"${t.feita_em ? ' checked' : ''}><span class="sprite">Concluir</span></label>
+  <span class="t-corpo"><span class="t-titulo">${esc(t.titulo)}</span>
+    <span class="t-meta">${t.feita_em ? 'Feita' : prazo(t.vence_em)}${comContato ? ` · <a href="#/contato/${t.lead_id}">${esc(t.lead_nome)}</a>` : ''}${t.responsavel ? ` · ${esc(t.responsavel.split(' ')[0])}` : ''}</span></span>
+  ${comContato ? '' : `<button type="button" class="fantasma mini" data-apagar="${t.id}" aria-label="Apagar tarefa ${esc(t.titulo)}">${icone('lixo')}</button>`}</li>`;
+
+function ligarTarefas(caixa, depois) {
+  caixa.querySelectorAll('[data-tarefa]').forEach((c) => c.onchange = async () => {
+    c.disabled = true;
+    try { await api('/tarefas/' + c.dataset.tarefa, { metodo: 'PATCH', dados: { feita: c.checked } }); if (c.checked) avisar('Tarefa concluída.', { desfazer: async () => { await api('/tarefas/' + c.dataset.tarefa, { metodo: 'PATCH', dados: { feita: false } }).catch(() => {}); depois(); } }); depois(); }
+    catch (x) { c.checked = !c.checked; c.disabled = false; if (x.status !== 401) avisar(x.message, { ruim: true }); }
+  });
+  caixa.querySelectorAll('[data-apagar]').forEach((b) => b.onclick = async () => {
+    try { await api('/tarefas/' + b.dataset.apagar, { metodo: 'DELETE' }); avisar('Tarefa apagada.'); depois(); }
+    catch (x) { if (x.status !== 401) avisar(x.message, { ruim: true }); }
+  });
+}
+
+function tarefasDaFicha(id, tarefas) {
+  const caixa = $('#tarefas');
+  const abertas = tarefas.filter((t) => !t.feita_em), feitas = tarefas.filter((t) => t.feita_em).slice(0, 5);
+  caixa.innerHTML = `<h2>Tarefas</h2>
+    ${abertas.length ? `<ul class="tarefas">${abertas.map((t) => itemTarefa(t)).join('')}</ul>` : '<p class="dica">Nenhuma tarefa aberta. Marque o próximo passo para não esquecer.</p>'}
+    <form id="t-form" class="nova-tarefa">
+      <div class="sugestoes" role="group" aria-label="Sugestões">${SUGESTOES.map((x) => `<button type="button" class="fantasma mini" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <label>O que fazer<input id="t-titulo" maxlength="200" placeholder="Ex.: mandar proposta" autocomplete="off"></label>
+      <div class="duas"><label>Quando<input id="t-data" type="date" value="${amanhaISO()}"></label>
+      <label>Quem<select id="t-resp">${opts(equipe.map((u) => [String(u.id), u.nome]), String(eu.id))}</select></label></div>
+      <p id="t-erro" class="erro" role="alert" hidden></p>
+      <button class="pri" type="submit">${icone('mais')}Adicionar tarefa</button>
+    </form>
+    ${feitas.length ? `<details><summary>Feitas (${feitas.length})</summary><ul class="tarefas">${feitas.map((t) => itemTarefa(t)).join('')}</ul></details>` : ''}`;
+  const recarregar = async () => { try { const r = await api('/leads/' + id); if ($('#tarefas')) tarefasDaFicha(id, r.lead.tarefas); } catch {} };
+  ligarTarefas(caixa, recarregar);
+  caixa.querySelectorAll('[data-sug]').forEach((b) => b.onclick = () => { $('#t-titulo').value = b.dataset.sug; $('#t-titulo').focus(); });
+  $('#t-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const erro = $('#t-erro'), btn = e.submitter;
+    erro.hidden = true; btn.disabled = true;
+    try { await api(`/leads/${id}/tarefas`, { metodo: 'POST', dados: { titulo: $('#t-titulo').value, vence_em: $('#t-data').value, responsavel_id: $('#t-resp').value } }); avisar('Tarefa marcada.'); await recarregar(); }
+    catch (x) { if (x.status !== 401) { erro.textContent = x.message; erro.hidden = false; } btn.disabled = false; }
+  });
+}
+
+let filtroHoje = 'minhas';
+async function telaHoje() {
+  document.title = 'Hoje · CRM Donna';
+  tela.innerHTML = `<div class="topo"><div><h1>Hoje</h1><p class="sub">${esc(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
+    <div class="acoes"><button type="button" class="fantasma sair-movel" data-sair>${icone('sair')}Sair</button></div></div>
+    <div id="h-espera"></div>
+    <div class="abas-etapa visivel" role="group" aria-label="Filtrar tarefas">
+      <button type="button" data-h="minhas" aria-pressed="${filtroHoje === 'minhas'}">Minhas tarefas</button><button type="button" data-h="todas" aria-pressed="${filtroHoje === 'todas'}">Da equipe toda</button></div>
+    <div id="h-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
+  tela.querySelectorAll('[data-h]').forEach((b) => b.onclick = () => { filtroHoje = b.dataset.h; telaHoje(); });
+  api('/conversas').then(({ conversas }) => {
+    const n = conversas.filter((c) => c.sem_resposta).length;
+    if (n && $('#h-espera')) $('#h-espera').innerHTML = `<a class="alerta-caixa" href="#/atendimento"><b>${n} ${n === 1 ? 'pessoa esperando' : 'pessoas esperando'} resposta no WhatsApp</b><span>Abrir Atendimento</span></a>`;
+  }).catch(() => {});
+  const carregar = async () => {
+    let tarefas;
+    try { ({ tarefas } = await api('/tarefas')); } catch (x) { if (x.status !== 401 && $('#h-lista')) $('#h-lista').innerHTML = `<p class="erro">${esc(x.message)}</p>`; return; }
+    const caixa = $('#h-lista');
+    if (!caixa) return;
+    if (filtroHoje === 'minhas') tarefas = tarefas.filter((t) => t.responsavel_id === eu.id);
+    const h = hojeISO(), semana = (() => { const d = new Date(); d.setDate(d.getDate() + 7); return isoDia(d); })();
+    const grupos = [['Atrasadas', tarefas.filter((t) => t.vence_em < h)], ['Para hoje', tarefas.filter((t) => t.vence_em === h)], ['Próximos 7 dias', tarefas.filter((t) => t.vence_em > h && t.vence_em <= semana)]];
+    const depois = tarefas.filter((t) => t.vence_em > semana).length;
+    if (!grupos.some(([, g]) => g.length)) {
+      caixa.innerHTML = `<div class="vazio"><strong>Nada para fazer agora</strong><p class="dica">${depois ? `Há ${depois} ${depois === 1 ? 'tarefa' : 'tarefas'} para mais adiante.` : 'Abra um contato e marque o próximo passo em Tarefas.'}</p><a class="botao" href="#/funil">Ir para o funil</a></div>`;
+      return;
+    }
+    caixa.innerHTML = grupos.filter(([, g]) => g.length).map(([t, g]) => `<section class="grupo-hoje"><h2>${esc(t)} <span class="n">${g.length}</span></h2><ul class="tarefas">${g.map((x) => itemTarefa(x, true)).join('')}</ul></section>`).join('')
+      + (depois ? `<p class="dica">E mais ${depois} ${depois === 1 ? 'tarefa' : 'tarefas'} para depois de 7 dias.</p>` : '');
+    ligarTarefas(caixa, carregar);
+  };
+  carregar();
 }
 
 // ---------- WhatsApp ----------
@@ -369,7 +483,7 @@ async function telaAtendimento() {
   document.title = 'Atendimento · CRM Donna';
   tela.innerHTML = `<div class="topo"><div><h1>Atendimento</h1><p class="sub">Conversas do WhatsApp, as mais recentes primeiro.</p></div></div>
     <div class="abas-etapa visivel" role="group" aria-label="Filtrar conversas">
-      <button type="button" data-f="sem" aria-pressed="${filtroConv === 'sem'}">Esperando resposta</button><button type="button" data-f="todas" aria-pressed="${filtroConv === 'todas'}">Todas</button></div>
+      <button type="button" data-f="sem" aria-pressed="${filtroConv === 'sem'}">Esperando resposta</button><button type="button" data-f="minhas" aria-pressed="${filtroConv === 'minhas'}">Minhas</button><button type="button" data-f="todas" aria-pressed="${filtroConv === 'todas'}">Todas</button></div>
     <div id="a-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
   tela.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { filtroConv = b.dataset.f; telaAtendimento(); });
   const carregar = async () => {
@@ -380,9 +494,9 @@ async function telaAtendimento() {
     if (!caixa) return;
     const sem = conversas.filter((c) => c.sem_resposta);
     tela.querySelector('[data-f="sem"]').textContent = `Esperando resposta · ${sem.length}`;
-    const lista = filtroConv === 'sem' ? sem : conversas;
+    const lista = filtroConv === 'sem' ? sem : filtroConv === 'minhas' ? conversas.filter((c) => c.responsavel_id === eu.id) : conversas;
     if (!lista.length) {
-      caixa.innerHTML = `<div class="vazio"><strong>${filtroConv === 'sem' ? 'Ninguém esperando resposta' : 'Nenhuma conversa ainda'}</strong><p class="dica">${filtroConv === 'sem' ? 'Quando alguém mandar mensagem e o robô passar para a equipe, aparece aqui.' : 'Quando alguém mandar mensagem para o WhatsApp do Donna, a conversa aparece aqui e o contato entra no funil.'}</p></div>`;
+      caixa.innerHTML = `<div class="vazio"><strong>${filtroConv === 'sem' ? 'Ninguém esperando resposta' : filtroConv === 'minhas' ? 'Nenhuma conversa com você' : 'Nenhuma conversa ainda'}</strong><p class="dica">${filtroConv === 'minhas' ? 'Aparecem aqui os contatos em que você é a responsável. Escolha o responsável na ficha.' : filtroConv === 'sem' ? 'Quando alguém mandar mensagem e o robô passar para a equipe, aparece aqui.' : 'Quando alguém mandar mensagem para o WhatsApp do Donna, a conversa aparece aqui e o contato entra no funil.'}</p></div>`;
       return;
     }
     caixa.innerHTML = `<ul class="conversas">${lista.map((c) => `<li><a href="#/contato/${c.lead_id}">

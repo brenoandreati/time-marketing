@@ -96,12 +96,12 @@ input[aria-invalid=true]{border-color:var(--erro)}
 
 /* Funil */
 .quadro{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;align-items:start}
-.coluna{background:var(--sup2);border-radius:14px;padding:10px;min-height:160px;border:1px solid transparent;transition:border-color .15s,background-color .15s}
+.coluna{min-width:0;background:var(--sup2);border-radius:14px;padding:10px;min-height:160px;border:1px solid transparent;transition:border-color .15s,background-color .15s}
 .coluna.alvo{border-color:var(--ouro-tinta);background:var(--ouro-claro)}
 .coluna h2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9375rem;padding:4px 6px 10px}
 .coluna h2 .n{font-weight:500;color:var(--mut)}
 .cards{display:grid;gap:8px}
-.card{display:grid;gap:6px;padding:12px;border-radius:12px;background:var(--sup);border:1px solid var(--linha);box-shadow:var(--sombra)}
+.card{min-width:0;overflow-wrap:anywhere;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px;border-radius:12px;background:var(--sup);border:1px solid var(--linha);box-shadow:var(--sombra)}
 .card[draggable=true]{cursor:grab}
 .card.arrastando{opacity:.5}
 .card a.nome{color:var(--tinta);font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -173,6 +173,42 @@ legend{padding:0 6px;font-weight:700;color:var(--tinta)}
 .selo{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ouro);color:var(--sobre-ouro)}
 .selo.neutro{background:var(--sup2);color:var(--tinta)}
 .abas-etapa.visivel{display:flex}
+
+/* Tarefas, etiquetas, ganho/perdido */
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.chip{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sup2);color:var(--tinta);border:1px solid var(--linha)}
+.tarefa-card{display:flex;gap:8px;align-items:baseline;font-size:.8125rem;color:var(--tinta)}
+.tarefa-card.sem{color:var(--mut);font-style:italic}
+.prazo{font-size:.75rem;font-weight:700;color:var(--mut);white-space:nowrap}
+.prazo.hoje{color:var(--ouro-tinta)}
+.prazo.atrasada{color:var(--erro)}
+.tarefas{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px}
+.tarefa{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px}
+.tarefa:hover{background:var(--sup2)}
+.tarefa.feita .t-titulo{text-decoration:line-through;color:var(--mut)}
+.marcar{display:grid;place-items:center;min-width:44px;min-height:44px;margin:-8px 0 -8px -6px;cursor:pointer}
+.marcar input{width:22px;height:22px;min-height:0;accent-color:var(--ouro-tinta);cursor:pointer}
+.t-corpo{display:grid;gap:2px;flex:1;min-width:0}
+.t-titulo{font-weight:600;color:var(--tinta);overflow-wrap:anywhere}
+.t-meta{font-size:.8125rem;color:var(--mut)}
+.t-meta a{color:var(--ouro-tinta)}
+.mini{min-height:36px;padding:4px 10px;font-size:.8125rem}
+.nova-tarefa{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--linha)}
+.nova-tarefa .duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sugestoes{display:flex;flex-wrap:wrap;gap:6px}
+.sugestoes .mini{border-color:var(--linha-forte)}
+details summary{cursor:pointer;font-size:.875rem;font-weight:600;color:var(--mut);padding:10px 0;min-height:44px}
+.grupo-hoje{margin-bottom:20px}
+.grupo-hoje h2{font-size:1rem;margin:0 0 6px}
+.grupo-hoje h2 .n{color:var(--mut);font-weight:500}
+.grupo-hoje .tarefas{background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:6px;box-shadow:var(--sombra)}
+.alerta-caixa{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 16px;margin-bottom:16px;border-radius:14px;background:var(--ouro-claro);border:1px solid var(--linha-forte);color:var(--tinta);text-decoration:none}
+.alerta-caixa span{color:var(--ouro-tinta);font-weight:600}
+.ganho{border-color:var(--ok);color:var(--ok)}
+dialog{border:1px solid var(--linha-forte);border-radius:16px;background:var(--sup);color:var(--tinta);padding:20px;width:min(420px,calc(100vw - 32px));box-shadow:var(--sombra)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h2{margin:0 0 12px;font-size:1.125rem}
+dialog .acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 
 /* Estados */
 .vazio{padding:32px 20px;border:1px dashed var(--linha-forte);border-radius:14px;text-align:center;color:var(--mut);display:grid;gap:12px;justify-items:center}

@@ -9,7 +9,7 @@
     "dev": "wrangler dev --port 8787",
     "migrar": "wrangler d1 migrations apply donna-crm --local",
     "usuario": "node scripts/criar-usuario.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
   },
   "keywords": [],
   "author": "",

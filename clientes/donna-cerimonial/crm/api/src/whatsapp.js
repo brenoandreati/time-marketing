@@ -67,13 +67,13 @@ export async function conversas(env, ws) {
      FROM contatos c JOIN mensagens m ON m.id = (SELECT MAX(id) FROM mensagens WHERE wa_id = c.wa_id AND autor != 'sistema')
      WHERE c.simulado = 0 AND c.wa_id NOT LIKE 'sim-%' ORDER BY m.criado_em DESC LIMIT 300`,
   ).all();
-  const { results: leads } = await env.DB.prepare('SELECT id, nome, wa_id, etapa FROM leads WHERE workspace_id = ? AND wa_id IS NOT NULL').bind(ws).all();
+  const { results: leads } = await env.DB.prepare('SELECT id, nome, wa_id, etapa, responsavel_id FROM leads WHERE workspace_id = ? AND wa_id IS NOT NULL').bind(ws).all();
   const porWa = new Map(leads.map((l) => [l.wa_id, l]));
   const agora = Date.now();
   return results.filter((c) => porWa.has(c.wa_id)).map((c) => {
     const l = porWa.get(c.wa_id);
     return {
-      lead_id: l.id, nome: l.nome, etapa: l.etapa, ultima: textoDa(c.conteudo).slice(0, 140), ultima_autor: c.autor,
+      lead_id: l.id, nome: l.nome, etapa: l.etapa, responsavel_id: l.responsavel_id, ultima: textoDa(c.conteudo).slice(0, 140), ultima_autor: c.autor,
       ultima_em: new Date(c.criado_em).toISOString(), sem_resposta: c.direcao === 'entrada' || !!c.aguardando_humano, ...estado(c, agora),
     };
   });

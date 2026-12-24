@@ -5,11 +5,12 @@ export const ETAPAS = {
 };
 export const TIPOS = ['Casamento', '15 anos', 'Bodas', 'Corporativo', 'Outro'];
 export const ORIGENS = ['Instagram', 'WhatsApp', 'Indicação', 'Google', 'Outro'];
+export const MOTIVOS = ['Preço', 'Data ocupada', 'Fechou com outro', 'Parou de responder', 'Desistiu do evento', 'Outro'];
 
-const CAMPOS = ['nome', 'telefone', 'tipo_evento', 'data_evento', 'convidados', 'valor_contrato', 'etapa', 'origem', 'visita_em', 'notas', 'responsavel_id'];
+const CAMPOS = ['nome', 'telefone', 'tipo_evento', 'data_evento', 'convidados', 'valor_contrato', 'etapa', 'origem', 'visita_em', 'notas', 'responsavel_id', 'motivo_perda', 'etiquetas'];
 const ROTULO = {
   nome: 'nome', telefone: 'WhatsApp', tipo_evento: 'tipo de evento', data_evento: 'data do evento', convidados: 'convidados',
-  valor_contrato: 'valor do contrato', origem: 'origem', visita_em: 'visita', notas: 'anotações', responsavel_id: 'responsável',
+  valor_contrato: 'valor do contrato', origem: 'origem', visita_em: 'visita', notas: 'anotações', responsavel_id: 'responsável', motivo_perda: 'motivo da perda', etiquetas: 'etiquetas',
 };
 
 export class ErroValidacao extends Error {}
@@ -61,6 +62,22 @@ function texto(v, max, rot) {
   return s;
 }
 
+// Aceita lista ou texto separado por vírgula; guarda JSON sem repetidas.
+function etiquetas(v) {
+  if (vazio(v)) return null;
+  const lista = Array.isArray(v) ? v : String(v).split(',');
+  const vistas = new Set(), out = [];
+  for (const e of lista) {
+    const t = String(e).trim().replace(/\s+/g, ' ');
+    if (!t) continue;
+    if (t.length > 30) falha('Cada etiqueta pode ter até 30 caracteres.');
+    if (vistas.has(t.toLowerCase())) continue;
+    vistas.add(t.toLowerCase()); out.push(t);
+  }
+  if (out.length > 10) falha('Use no máximo 10 etiquetas.');
+  return out.length ? JSON.stringify(out) : null;
+}
+
 export function validar(body, parcial) {
   if (!body || typeof body !== 'object') falha('Dados inválidos.');
   const out = {};
@@ -80,6 +97,8 @@ export function validar(body, parcial) {
       case 'valor_contrato': out[k] = centavos(v); break;
       case 'notas': out[k] = texto(v, 5000, 'Anotações'); break;
       case 'responsavel_id': out[k] = inteiro(v, 'responsável', 1e9); break;
+      case 'motivo_perda': if (!vazio(v) && !MOTIVOS.includes(v)) falha('Motivo da perda inválido.'); out[k] = vazio(v) ? null : v; break;
+      case 'etiquetas': out[k] = etiquetas(v); break;
     }
   }
   if (!parcial) {
@@ -91,7 +110,9 @@ export function validar(body, parcial) {
 }
 
 const COLS = `id, nome, telefone, wa_id, tipo_evento, data_evento, convidados, valor_contrato, etapa, origem, visita_em, notas,
-  responsavel_id, robo_pausado, criado_em, atualizado_em`;
+  responsavel_id, robo_pausado, motivo_perda, etiquetas, criado_em, atualizado_em`;
+const saida = (l) => ({ ...l, etiquetas: l.etiquetas ? JSON.parse(l.etiquetas) : [] });
+const ABERTA = 't.workspace_id = leads.workspace_id AND t.lead_id = leads.id AND t.feita_em IS NULL ORDER BY t.vence_em, t.id LIMIT 1';
 
 // shortcut: devolve até 500 contatos de uma vez; paginar quando passar disso.
 export async function listar(env, ws, { q, tipo, etapa }) {
@@ -100,14 +121,16 @@ export async function listar(env, ws, { q, tipo, etapa }) {
   if (q) {
     const like = '%' + String(q).slice(0, 80).replace(/[\\%_]/g, (c) => '\\' + c) + '%';
     const digitos = String(q).replace(/\D/g, '').slice(0, 15);
-    if (digitos) { where.push("(nome LIKE ? ESCAPE '\\' OR telefone LIKE ?)"); args.push(like, '%' + digitos + '%'); }
-    else { where.push("nome LIKE ? ESCAPE '\\'"); args.push(like); }
+    if (digitos) { where.push("(nome LIKE ? ESCAPE '\\' OR etiquetas LIKE ? ESCAPE '\\' OR telefone LIKE ?)"); args.push(like, like, '%' + digitos + '%'); }
+    else { where.push("(nome LIKE ? ESCAPE '\\' OR etiquetas LIKE ? ESCAPE '\\')"); args.push(like, like); }
   }
   if (tipo && TIPOS.includes(tipo)) { where.push('tipo_evento = ?'); args.push(tipo); }
   if (etapa && etapa in ETAPAS) { where.push('etapa = ?'); args.push(etapa); }
-  const { results } = await env.DB.prepare(`SELECT ${COLS} FROM leads WHERE ${where.join(' AND ')} ORDER BY atualizado_em DESC LIMIT 500`)
-    .bind(...args).all();
-  return results;
+  const { results } = await env.DB.prepare(
+    `SELECT ${COLS}, (SELECT t.titulo FROM tarefas t WHERE ${ABERTA}) AS proxima_tarefa, (SELECT t.vence_em FROM tarefas t WHERE ${ABERTA}) AS proxima_tarefa_em
+     FROM leads WHERE ${where.join(' AND ')} ORDER BY atualizado_em DESC LIMIT 500`,
+  ).bind(...args).all();
+  return results.map(saida);
 }
 
 export async function obter(env, ws, id) {
@@ -117,13 +140,17 @@ export async function obter(env, ws, id) {
     `SELECT h.acao, h.criado_em, u.nome AS autor FROM historico h LEFT JOIN users u ON u.id = h.user_id
      WHERE h.workspace_id = ? AND h.lead_id = ? ORDER BY h.criado_em DESC, h.id DESC LIMIT 200`,
   ).bind(ws, id).all();
-  return { ...lead, historico };
+  const { results: tarefas } = await env.DB.prepare(
+    `SELECT t.id, t.titulo, t.vence_em, t.feita_em, t.responsavel_id, u.nome AS responsavel FROM tarefas t LEFT JOIN users u ON u.id = t.responsavel_id
+     WHERE t.workspace_id = ? AND t.lead_id = ? ORDER BY t.feita_em IS NOT NULL, t.vence_em, t.id LIMIT 200`,
+  ).bind(ws, id).all();
+  return { ...saida(lead), historico, tarefas };
 }
 
-const hist = (env, ws, lead, user, acao) =>
+export const hist = (env, ws, lead, user, acao) =>
   env.DB.prepare('INSERT INTO historico (workspace_id, lead_id, user_id, acao) VALUES (?, ?, ?, ?)').bind(ws, lead, user, acao);
 
-async function conferirResponsavel(env, ws, d) {
+export async function conferirResponsavel(env, ws, d) {
   if (d.responsavel_id == null) return;
   const u = await env.DB.prepare('SELECT 1 FROM users WHERE workspace_id = ? AND id = ?').bind(ws, d.responsavel_id).first();
   if (!u) falha('Responsável inválido.');
@@ -145,6 +172,8 @@ export async function atualizar(env, s, id, body) {
   if (!atual) return null;
   const d = validar(body, true);
   await conferirResponsavel(env, s.workspace_id, d);
+  // Saiu de Perdido: o motivo antigo não vale mais.
+  if (d.etapa && d.etapa !== 'perdido' && atual.motivo_perda && !('motivo_perda' in d)) d.motivo_perda = null;
   const mudou = Object.keys(d).filter((k) => d[k] !== atual[k]);
   if (!mudou.length) return obter(env, s.workspace_id, id);
   const passos = [
@@ -154,7 +183,8 @@ export async function atualizar(env, s, id, body) {
     ).bind(...mudou.map((k) => d[k]), s.workspace_id, id),
   ];
   if (mudou.includes('etapa')) passos.push(hist(env, s.workspace_id, id, s.id, `mudou a etapa de ${ETAPAS[atual.etapa]} para ${ETAPAS[d.etapa]}`));
-  const outros = mudou.filter((k) => k !== 'etapa');
+  if (mudou.includes('motivo_perda') && d.motivo_perda) passos.push(hist(env, s.workspace_id, id, s.id, `marcou o motivo da perda: ${d.motivo_perda}`));
+  const outros = mudou.filter((k) => k !== 'etapa' && k !== 'motivo_perda');
   if (outros.length) passos.push(hist(env, s.workspace_id, id, s.id, `editou ${outros.map((k) => ROTULO[k]).join(', ')}`));
   await env.DB.batch(passos);
   return obter(env, s.workspace_id, id);

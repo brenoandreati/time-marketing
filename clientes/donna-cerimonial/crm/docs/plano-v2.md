@@ -34,7 +34,7 @@ o CRM continua preto, creme e dourado do Donna.
 - Painel: contatos no mês, em aberto, ganhos, perdidos, valor fechado, conversão por origem, tempo médio por etapa.
 - Agenda: semana e mês com visitas ao espaço, datas de evento e tarefas.
 
-**B3. Automações simples** (liga/desliga, sem montar fluxo)
+**B3. Automações simples** — **feito em 24/12/2026, ver `b3.md`** (liga/desliga, sem montar fluxo)
 - Mudou para "Visita agendada" → cria tarefa de confirmar a visita no dia anterior.
 - Contato esperando resposta há mais de 2 horas → aviso no Painel.
 - Sem movimento há 7 dias → tarefa "retomar contato".

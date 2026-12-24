@@ -1,3 +1,4 @@
+import * as auto from './automacoes.js';
 // Contatos (leads): validação, CRUD e histórico. Toda consulta filtra por workspace_id.
 export const ETAPAS = {
   novo: 'Novo contato', atendimento: 'Em atendimento', orcamento: 'Orçamento enviado', visita: 'Visita agendada',
@@ -164,6 +165,7 @@ export async function criar(env, s, body) {
     `INSERT INTO leads (workspace_id, ${ks.join(', ')}) VALUES (?, ${ks.map(() => '?').join(', ')}) RETURNING id`,
   ).bind(s.workspace_id, ...ks.map((k) => d[k])).first();
   await hist(env, s.workspace_id, novo.id, s.id, `criou o contato em ${ETAPAS[d.etapa]}`).run();
+  if (d.etapa === 'visita') await auto.aoEntrarEmVisita(env, s.workspace_id, { id: novo.id, ...d }, s.id);
   return obter(env, s.workspace_id, novo.id);
 }
 
@@ -187,6 +189,7 @@ export async function atualizar(env, s, id, body) {
   const outros = mudou.filter((k) => k !== 'etapa' && k !== 'motivo_perda');
   if (outros.length) passos.push(hist(env, s.workspace_id, id, s.id, `editou ${outros.map((k) => ROTULO[k]).join(', ')}`));
   await env.DB.batch(passos);
+  if (d.etapa === 'visita' && atual.etapa !== 'visita') await auto.aoEntrarEmVisita(env, s.workspace_id, { ...atual, ...d }, s.id);
   return obter(env, s.workspace_id, id);
 }
 

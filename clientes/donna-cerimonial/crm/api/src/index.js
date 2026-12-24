@@ -4,6 +4,7 @@ import * as leads from './leads.js';
 import * as wa from './whatsapp.js';
 import * as tarefas from './tarefas.js';
 import * as painel from './painel.js';
+import * as auto from './automacoes.js';
 
 // O CRM continua funcionando mesmo se o banco do robô falhar.
 const semFalhar = (p, padrao) => p.catch((e) => { console.error('whatsapp:', e); return padrao; });
@@ -80,6 +81,12 @@ async function rotear(req, env, url) {
       return (await leads.excluir(env, s, id)) ? json({ ok: true }) : erro(404, 'Contato não encontrado.');
     }
   }
+  if (p === '/api/automacoes' && m === 'GET') return json({ automacoes: await auto.listar(env, ws) });
+  const mauto = p.match(/^\/api\/automacoes\/([a-z0-9_]{1,40})$/);
+  if (mauto && m === 'PUT') {
+    if (s.papel !== 'admin') return erro(403, 'Só quem é administrador liga ou desliga automações.');
+    return (await auto.mudar(env, ws, mauto[1], (await corpo(req)).ativa)) ? json({ automacoes: await auto.listar(env, ws) }) : erro(400, 'Automação inválida.');
+  }
   if (p === '/api/painel' && m === 'GET') return json(await painel.numeros(env, ws, url.searchParams.get('mes')));
   if (p === '/api/agenda' && m === 'GET') {
     const dia = url.searchParams.get('dia');
@@ -117,6 +124,13 @@ async function rotear(req, env, url) {
 }
 
 export default {
+  // Cron diário (wrangler.toml): rotinas das automações em cada equipe.
+  async scheduled(_evento, env) {
+    const { results } = await env.DB.prepare('SELECT id FROM workspaces').all();
+    for (const w of results) {
+      try { await auto.rotinaDiaria(env, w.id); } catch (e) { console.error('automações', w.id, e); }
+    }
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);

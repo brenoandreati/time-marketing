@@ -7,7 +7,7 @@ Especificação: `CRM-Donna-Claude-Code.md`. Plano: `docs/plano.md`. Design: `do
 npm install
 npm run migrar          # cria o banco local
 npm run usuario -- --nome "Seu nome" --email voce@exemplo.com --papel admin
-npm run dev             # abre em http://127.0.0.1:8787
+npm run dev             # abre em http://127.0.0.1:8787 (com robô falso e teste do cron)
 ```
 Testes da API (com o `npm run dev` rodando em outra janela): `npm test`.
 

@@ -256,6 +256,21 @@ dialog .acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 }
 @media (prefers-reduced-motion:reduce){.b-barra{transition:none}}
 
+/* Automações */
+.alerta-caixa.urgente{background:var(--erro-fundo);border-color:var(--erro)}
+.alerta-caixa.urgente b{color:var(--erro)}
+.automacoes{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;max-width:720px}
+.au-item{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px;border-radius:14px;background:var(--sup);border:1px solid var(--linha);box-shadow:var(--sombra);cursor:pointer;color:var(--tinta);font-weight:400}
+.au-txt{display:grid;gap:4px}
+.au-txt b{font-size:1rem}
+.chave{appearance:none;flex:none;width:52px;height:30px;min-height:0;padding:0;border-radius:999px;background:var(--linha-forte);border:0;position:relative;cursor:pointer;transition:background-color .15s}
+.chave::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.3);transition:transform .15s}
+.chave:checked{background:var(--ouro-tinta)}
+.chave:checked::after{transform:translateX(22px)}
+.chave:disabled{opacity:.6;cursor:not-allowed}
+.chave:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.chave,.chave::after{transition:none}}
+
 /* Estados */
 .vazio{padding:32px 20px;border:1px dashed var(--linha-forte);border-radius:14px;text-align:center;color:var(--mut);display:grid;gap:12px;justify-items:center}
 .vazio strong{color:var(--tinta);font-size:1.0625rem}

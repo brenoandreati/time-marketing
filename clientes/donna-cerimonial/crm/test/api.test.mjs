@@ -52,8 +52,8 @@ test('cria, lista, muda etapa e grava histórico', async () => {
   assert.ok(lista.json.leads.some((l) => l.id === id));
   const m = await req('/api/leads/' + id, { metodo: 'PATCH', cookie: at, dados: { etapa: 'visita' } });
   assert.equal(m.json.lead.etapa, 'visita');
-  assert.match(m.json.lead.historico[0].acao, /de Novo contato para Visita agendada/);
-  assert.equal(m.json.lead.historico[0].autor, 'Teste atendente');
+  const mudou = m.json.lead.historico.find((h) => /de Novo contato para Visita agendada/.test(h.acao));
+  assert.equal(mudou?.autor, 'Teste atendente');
 });
 
 test('valida o que chega', async () => {

@@ -101,7 +101,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('[data-sair]'))
 const ROTAS = [
   [/^#\/funil$/, telaFunil], [/^#\/clientes$/, telaClientes], [/^#\/contato\/novo$/, () => telaFicha(null)],
   [/^#\/contato\/(\d+)$/, (m) => telaFicha(+m[1])], [/^#\/painel$/, telaHoje],
-  [/^#\/agenda$/, telaAgenda], [/^#\/numeros$/, telaNumeros],
+  [/^#\/agenda$/, telaAgenda], [/^#\/numeros$/, telaNumeros], [/^#\/automacoes$/, telaAutomacoes],
   [/^#\/atendimento$/, telaAtendimento],
 ];
 function rota() {
@@ -109,7 +109,7 @@ function rota() {
   const h = location.hash || '#/painel';
   const r = ROTAS.find(([re]) => re.test(h));
   if (!r) { location.replace('#/funil'); return; }
-  const secao = { contato: 'clientes', numeros: 'painel' }[h.split('/')[1]] || h.split('/')[1];
+  const secao = { contato: 'clientes', numeros: 'painel', automacoes: 'painel' }[h.split('/')[1]] || h.split('/')[1];
   document.querySelectorAll('.menu a').forEach((a) => (a.hash === '#/' + secao ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   clearInterval(pulso); pulso = null;
   r[1](h.match(r[0]));
@@ -380,11 +380,14 @@ async function telaHoje() {
     <div id="h-espera"></div><div id="h-numeros"></div>
     <div class="abas-etapa visivel" role="group" aria-label="Filtrar tarefas">
       <button type="button" data-h="minhas" aria-pressed="${filtroHoje === 'minhas'}">Minhas tarefas</button><button type="button" data-h="todas" aria-pressed="${filtroHoje === 'todas'}">Da equipe toda</button></div>
-    <div id="h-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
+    <div id="h-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div><p class="ver-mais" id="h-auto"></p>`;
   tela.querySelectorAll('[data-h]').forEach((b) => b.onclick = () => { filtroHoje = b.dataset.h; telaHoje(); });
-  api('/conversas').then(({ conversas }) => {
-    const n = conversas.filter((c) => c.sem_resposta).length;
-    if (n && $('#h-espera')) $('#h-espera').innerHTML = `<a class="alerta-caixa" href="#/atendimento"><b>${n} ${n === 1 ? 'pessoa esperando' : 'pessoas esperando'} resposta no WhatsApp</b><span>Abrir Atendimento</span></a>`;
+  Promise.all([api('/conversas'), api('/automacoes')]).then(([{ conversas }, { automacoes }]) => {
+    const sem = conversas.filter((c) => c.sem_resposta), n = sem.length;
+    const aviso2h = automacoes.find((a) => a.chave === 'espera_2h')?.ativa;
+    const velhas = aviso2h ? sem.filter((c) => Date.now() - Date.parse(c.ultima_em) > 2 * 36e5).length : 0;
+    if (n && $('#h-espera')) $('#h-espera').innerHTML = `<a class="alerta-caixa${velhas ? ' urgente' : ''}" href="#/atendimento"><b>${n} ${n === 1 ? 'pessoa esperando' : 'pessoas esperando'} resposta no WhatsApp${velhas ? ` · ${velhas} há mais de 2 horas` : ''}</b><span>Abrir Atendimento</span></a>`;
+    if ($('#h-auto')) $('#h-auto').innerHTML = `<a href="#/automacoes">Automações: ${automacoes.filter((a) => a.ativa).length} de ${automacoes.length} ligadas</a>`;
   }).catch(() => {});
   api('/painel?mes=' + mesISO(new Date())).then((n) => { if ($('#h-numeros')) $('#h-numeros').innerHTML = blocosNumeros(n, 'Este mês') + '<p class="ver-mais"><a href="#/numeros">Ver os números completos</a></p>'; }).catch(() => {});
   const carregar = async () => {
@@ -453,6 +456,30 @@ async function telaNumeros() {
       ${barras(abertas.filter(([k]) => tempo[k]).map(([k, t]) => [t, tempo[k].dias / maxDias * 100, `${nfmt(tempo[k].dias, tempo[k].dias < 10 ? 1 : 0)} ${tempo[k].dias >= 1 && tempo[k].dias < 2 ? 'dia' : 'dias'}`]), 'Ainda não há mudanças de etapa suficientes para medir.')}</section>
     </div>`;
   pintarBarras(corpo);
+}
+
+// ---------- Automações ----------
+async function telaAutomacoes() {
+  document.title = 'Automações · CRM Donna';
+  const admin = eu.papel === 'admin';
+  tela.innerHTML = `<a class="voltar" href="#/painel">${icone('voltar')}Hoje</a>
+    <div class="topo"><div><h1>Automações</h1><p class="sub">Ajudas que já vêm prontas. Nenhuma manda mensagem para o cliente: só criam tarefas e avisos para a equipe.</p></div></div>
+    <div id="au-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
+  let automacoes;
+  try { ({ automacoes } = await api('/automacoes')); } catch (x) { if (x.status !== 401) falhou(x, telaAutomacoes); return; }
+  const desenhar = () => {
+    $('#au-lista').innerHTML = `<ul class="automacoes">${automacoes.map((a) => `<li><label class="au-item">
+      <span class="au-txt"><b>${esc(a.nome)}</b><span class="dica">${esc(a.descricao)}</span></span>
+      <input type="checkbox" role="switch" class="chave" data-chave="${esc(a.chave)}"${a.ativa ? ' checked' : ''}${admin ? '' : ' disabled'}>
+      </label></li>`).join('')}</ul>${admin ? '' : '<p class="dica">Só quem é administrador liga ou desliga.</p>'}`;
+    tela.querySelectorAll('[data-chave]').forEach((c) => c.onchange = async () => {
+      c.disabled = true;
+      try { ({ automacoes } = await api('/automacoes/' + c.dataset.chave, { metodo: 'PUT', dados: { ativa: c.checked } })); avisar(c.checked ? 'Automação ligada.' : 'Automação desligada.'); }
+      catch (x) { c.checked = !c.checked; if (x.status !== 401) avisar(x.message, { ruim: true }); }
+      desenhar();
+    });
+  };
+  desenhar();
 }
 
 // ---------- Agenda ----------

@@ -6,7 +6,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "dev": "wrangler dev --port 8787",
+    "dev": "wrangler dev -c wrangler.toml -c test/robo-falso/wrangler.toml --port 8787 --test-scheduled",
     "migrar": "wrangler d1 migrations apply donna-crm --local",
     "usuario": "node scripts/criar-usuario.mjs",
     "test": "node --test --test-concurrency=1 test/*.test.mjs"

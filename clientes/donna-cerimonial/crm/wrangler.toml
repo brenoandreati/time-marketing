@@ -12,7 +12,8 @@ run_worker_first = ["/api/*", "/__scheduled"] # /__scheduled só existe no teste
 [[d1_databases]]
 binding = "DB"
 database_name = "donna-crm"
-database_id = "local-dev" # trocar pelo id real na Fase 6
+database_id = "b446ca68-c1d4-44dd-a2a8-709720dffead"
+preview_database_id = "local-dev" # testes locais continuam no banco de teste
 migrations_dir = "db/migrations"
 
 # Banco do robô donna-whatsapp (só leitura de conversas e contatos). O CRM não cria tabelas nele.

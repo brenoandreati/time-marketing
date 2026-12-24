@@ -101,7 +101,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('[data-sair]'))
 const ROTAS = [
   [/^#\/funil$/, telaFunil], [/^#\/clientes$/, telaClientes], [/^#\/contato\/novo$/, () => telaFicha(null)],
   [/^#\/contato\/(\d+)$/, (m) => telaFicha(+m[1])], [/^#\/painel$/, telaHoje],
-  [/^#\/agenda$/, () => emBreve('Agenda', 'Visitas e eventos em ordem de data chegam na Fase 3. Por enquanto, marque a visita na ficha do contato.')],
+  [/^#\/agenda$/, telaAgenda], [/^#\/numeros$/, telaNumeros],
   [/^#\/atendimento$/, telaAtendimento],
 ];
 function rota() {
@@ -109,7 +109,7 @@ function rota() {
   const h = location.hash || '#/painel';
   const r = ROTAS.find(([re]) => re.test(h));
   if (!r) { location.replace('#/funil'); return; }
-  const secao = h.split('/')[1] === 'contato' ? 'clientes' : h.split('/')[1];
+  const secao = { contato: 'clientes', numeros: 'painel' }[h.split('/')[1]] || h.split('/')[1];
   document.querySelectorAll('.menu a').forEach((a) => (a.hash === '#/' + secao ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   clearInterval(pulso); pulso = null;
   r[1](h.match(r[0]));
@@ -117,12 +117,6 @@ function rota() {
   scrollTo(0, 0);
 }
 addEventListener('hashchange', rota);
-
-function emBreve(titulo, texto) {
-  document.title = titulo + ' · CRM Donna';
-  tela.innerHTML = `<div class="topo"><h1>${esc(titulo)}</h1></div>
-    <div class="vazio"><strong>Em construção</strong><p class="dica">${esc(texto)}</p></div>`;
-}
 
 function falhou(x, tentar) {
   tela.innerHTML = `<div class="vazio"><strong>Não consegui carregar</strong><p class="dica">${esc(x.message)}</p><button type="button" class="pri">Tentar de novo</button></div>`;
@@ -383,7 +377,7 @@ async function telaHoje() {
   document.title = 'Hoje · CRM Donna';
   tela.innerHTML = `<div class="topo"><div><h1>Hoje</h1><p class="sub">${esc(new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div>
     <div class="acoes"><button type="button" class="fantasma sair-movel" data-sair>${icone('sair')}Sair</button></div></div>
-    <div id="h-espera"></div>
+    <div id="h-espera"></div><div id="h-numeros"></div>
     <div class="abas-etapa visivel" role="group" aria-label="Filtrar tarefas">
       <button type="button" data-h="minhas" aria-pressed="${filtroHoje === 'minhas'}">Minhas tarefas</button><button type="button" data-h="todas" aria-pressed="${filtroHoje === 'todas'}">Da equipe toda</button></div>
     <div id="h-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
@@ -392,6 +386,7 @@ async function telaHoje() {
     const n = conversas.filter((c) => c.sem_resposta).length;
     if (n && $('#h-espera')) $('#h-espera').innerHTML = `<a class="alerta-caixa" href="#/atendimento"><b>${n} ${n === 1 ? 'pessoa esperando' : 'pessoas esperando'} resposta no WhatsApp</b><span>Abrir Atendimento</span></a>`;
   }).catch(() => {});
+  api('/painel?mes=' + mesISO(new Date())).then((n) => { if ($('#h-numeros')) $('#h-numeros').innerHTML = blocosNumeros(n, 'Este mês') + '<p class="ver-mais"><a href="#/numeros">Ver os números completos</a></p>'; }).catch(() => {});
   const carregar = async () => {
     let tarefas;
     try { ({ tarefas } = await api('/tarefas')); } catch (x) { if (x.status !== 401 && $('#h-lista')) $('#h-lista').innerHTML = `<p class="erro">${esc(x.message)}</p>`; return; }
@@ -410,6 +405,103 @@ async function telaHoje() {
     ligarTarefas(caixa, carregar);
   };
   carregar();
+}
+
+// ---------- Números ----------
+const mesISO = (d) => isoDia(d).slice(0, 7);
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const nomeMes = (m) => cap(new Date(m + '-15T12:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }));
+const somaMes = (m, n) => { const d = new Date(m + '-15T12:00'); d.setMonth(d.getMonth() + n); return mesISO(d); };
+const nfmt = (x, casas = 0) => Number(x).toLocaleString('pt-BR', { maximumFractionDigits: casas, minimumFractionDigits: casas });
+
+const blocosNumeros = (n, titulo) => `<section class="numeros" aria-label="${esc(titulo)}">${titulo === 'Este mês' ? `<h2>${esc(titulo)}</h2>` : ''}<div class="blocos">
+  <div class="bloco"><span class="rot">Contatos novos</span><b>${nfmt(n.novos)}</b></div>
+  <div class="bloco"><span class="rot">Em negociação agora</span><b>${nfmt(n.em_aberto)}</b></div>
+  <div class="bloco"><span class="rot">Contratos fechados</span><b>${nfmt(n.ganhos)}</b>${n.perdidos ? `<span class="dica">${nfmt(n.perdidos)} ${n.perdidos === 1 ? 'perdido' : 'perdidos'}</span>` : ''}</div>
+  <div class="bloco"><span class="rot">Valor fechado</span><b>${esc(brl(n.valor_fechado))}</b></div></div></section>`;
+
+// Barras horizontais de uma cor só: o comprimento vem de data-v (0 a 100) e o valor fica escrito ao lado.
+const barras = (linhas, vazio) => linhas.length ? `<ul class="barras">${linhas.map(([rot, v, txt]) => `<li><span class="b-rot">${esc(rot)}</span>
+  <span class="b-trilho" aria-hidden="true"><span class="b-barra" data-v="${Math.max(0, Math.min(100, v))}"></span></span><span class="b-val">${esc(txt)}</span></li>`).join('')}</ul>` : `<p class="dica">${esc(vazio)}</p>`;
+const pintarBarras = (el) => el.querySelectorAll('.b-barra').forEach((b) => { b.style.width = b.dataset.v + '%'; });
+
+let mesNumeros = null;
+async function telaNumeros() {
+  document.title = 'Números · CRM Donna';
+  mesNumeros ??= mesISO(new Date());
+  tela.innerHTML = `<a class="voltar" href="#/painel">${icone('voltar')}Hoje</a>
+    <div class="topo"><div><h1>Números</h1><p class="sub">Como o funil do Donna está andando.</p></div></div>
+    <div class="mes-nav"><button type="button" class="fantasma" data-m="-1" aria-label="Mês anterior">‹</button><b>${esc(nomeMes(mesNumeros))}</b><button type="button" class="fantasma" data-m="1" aria-label="Próximo mês">›</button></div>
+    <div id="n-corpo">${'<div class="esqueleto"></div>'.repeat(2)}</div>`;
+  tela.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { mesNumeros = somaMes(mesNumeros, +b.dataset.m); telaNumeros(); });
+  let n;
+  try { n = await api('/painel?mes=' + mesNumeros); } catch (x) { if (x.status !== 401) falhou(x, telaNumeros); return; }
+  const corpo = $('#n-corpo');
+  if (!corpo) return;
+  const abertas = ETAPAS.slice(0, 4), maxEtapa = Math.max(1, ...abertas.map(([k]) => n.por_etapa[k] || 0));
+  const maxMot = Math.max(1, ...n.motivos.map((m) => m.n));
+  const tempo = Object.fromEntries(n.tempo_etapa.map((t) => [t.etapa, t]));
+  const maxDias = Math.max(1, ...abertas.map(([k]) => tempo[k]?.dias || 0));
+  corpo.innerHTML = blocosNumeros(n, nomeMes(n.mes)) + `<div class="graficos">
+    <section class="painel-lado"><h2>Funil agora</h2><p class="dica">Quantos contatos estão em cada etapa hoje.</p>
+      ${barras(abertas.map(([k, t]) => [t, (n.por_etapa[k] || 0) / maxEtapa * 100, nfmt(n.por_etapa[k] || 0)]), '')}</section>
+    <section class="painel-lado"><h2>De onde vêm os clientes que fecham</h2><p class="dica">Últimos 12 meses. A barra é a parte que fechou contrato.</p>
+      ${barras(n.origens.map((o) => [o.origem, o.total ? o.ganhos / o.total * 100 : 0, `${nfmt(o.total ? o.ganhos / o.total * 100 : 0)}% · ${o.ganhos} de ${o.total}`]), 'Nenhum contato nos últimos 12 meses.')}</section>
+    <section class="painel-lado"><h2>Por que não fechou</h2><p class="dica">Perdidos em ${esc(nomeMes(n.mes).toLowerCase())}.</p>
+      ${barras(n.motivos.map((m) => [m.motivo, m.n / maxMot * 100, nfmt(m.n)]), 'Nenhum contato perdido neste mês.')}</section>
+    <section class="painel-lado"><h2>Tempo médio em cada etapa</h2><p class="dica">Últimos 12 meses, até o contato mudar de etapa.</p>
+      ${barras(abertas.filter(([k]) => tempo[k]).map(([k, t]) => [t, tempo[k].dias / maxDias * 100, `${nfmt(tempo[k].dias, tempo[k].dias < 10 ? 1 : 0)} ${tempo[k].dias >= 1 && tempo[k].dias < 2 ? 'dia' : 'dias'}`]), 'Ainda não há mudanças de etapa suficientes para medir.')}</section>
+    </div>`;
+  pintarBarras(corpo);
+}
+
+// ---------- Agenda ----------
+let mesAgenda = null;
+async function telaAgenda() {
+  document.title = 'Agenda · CRM Donna';
+  mesAgenda ??= mesISO(new Date());
+  tela.innerHTML = `<div class="topo"><div><h1>Agenda</h1><p class="sub">Visitas, eventos e tarefas por dia.</p></div></div>
+    <form id="ag-data" class="conferir"><label>Conferir se uma data está livre<span class="duas"><input type="date" id="ag-dia" required><button type="submit">Conferir</button></span></label><p id="ag-res" role="status"></p></form>
+    <div class="mes-nav"><button type="button" class="fantasma" data-m="-1" aria-label="Mês anterior">‹</button><b>${esc(nomeMes(mesAgenda))}</b><button type="button" class="fantasma" data-m="1" aria-label="Próximo mês">›</button>
+      ${mesAgenda !== mesISO(new Date()) ? '<button type="button" class="fantasma mini" data-m="0">Voltar para este mês</button>' : ''}</div>
+    <div id="ag-lista">${'<div class="esqueleto"></div>'.repeat(3)}</div>`;
+  tela.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { mesAgenda = +b.dataset.m ? somaMes(mesAgenda, +b.dataset.m) : mesISO(new Date()); telaAgenda(); });
+  $('#ag-data').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = $('#ag-res'), d = $('#ag-dia').value;
+    if (!d) return;
+    try {
+      const { eventos } = await api('/agenda?dia=' + d);
+      const fechados = eventos.filter((x) => ['fechado', 'realizado'].includes(x.etapa));
+      res.innerHTML = !eventos.length ? `<b class="ok">${esc(dia(d))} está livre.</b> Nenhum evento marcado.`
+        : `<b class="${fechados.length ? 'ocupada' : ''}">${fechados.length ? `${esc(dia(d))} já tem contrato fechado.` : `${esc(dia(d))} sem contrato fechado, mas em negociação:`}</b>
+           ${eventos.map((x) => `<a href="#/contato/${x.id}">${esc(x.nome)}</a> (${esc(x.tipo_evento)}, ${esc(NOME_ETAPA[x.etapa])})`).join(' · ')}`;
+    } catch (x) { if (x.status !== 401) res.textContent = x.message; }
+  });
+  let a;
+  try { a = await api('/agenda?mes=' + mesAgenda); } catch (x) { if (x.status !== 401) falhou(x, telaAgenda); return; }
+  const caixa = $('#ag-lista');
+  if (!caixa) return;
+  const dias = {};
+  const por = (d) => (dias[d] ??= { visitas: [], eventos: [], tarefas: [] });
+  a.visitas.forEach((v) => por(v.visita_em.slice(0, 10)).visitas.push(v));
+  a.eventos.forEach((v) => por(v.data_evento).eventos.push(v));
+  a.tarefas.forEach((v) => por(v.vence_em).tarefas.push(v));
+  const chaves = Object.keys(dias).sort();
+  if (!chaves.length) {
+    caixa.innerHTML = `<div class="vazio"><strong>Nada marcado em ${esc(nomeMes(mesAgenda))}</strong><p class="dica">Visitas e datas de evento entram aqui sozinhas quando você preenche a ficha do contato.</p></div>`;
+    return;
+  }
+  const h = hojeISO();
+  caixa.innerHTML = `<ol class="agenda">${chaves.map((d) => {
+    const x = dias[d], fechados = x.eventos.filter((e) => ['fechado', 'realizado'].includes(e.etapa)).length;
+    return `<li class="ag-dia${d === h ? ' hoje' : ''}${d < h ? ' passado' : ''}"><h2><span class="ag-n">${esc(d.slice(8, 10))}</span><span class="ag-sem">${esc(cap(new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long' })))}${d === h ? ' · hoje' : ''}</span>
+      ${fechados > 1 ? `<span class="selo">${fechados} eventos fechados neste dia</span>` : ''}</h2><ul>
+      ${x.eventos.map((e) => `<li class="ag-item evento"><span class="ag-tipo">Evento</span><span><a href="#/contato/${e.id}">${esc(e.nome)}</a> · ${esc(e.tipo_evento)}${e.convidados ? ` · ${nfmt(e.convidados)} convidados` : ''} ${etapaTag(e.etapa)}</span></li>`).join('')}
+      ${x.visitas.map((v) => `<li class="ag-item visita"><span class="ag-tipo">Visita ${esc(v.visita_em.slice(11, 16))}</span><span><a href="#/contato/${v.id}">${esc(v.nome)}</a> · ${esc(v.tipo_evento)}</span></li>`).join('')}
+      ${x.tarefas.map((t) => `<li class="ag-item tarefa"><span class="ag-tipo">Tarefa</span><span>${esc(t.titulo)} · <a href="#/contato/${t.lead_id}">${esc(t.lead_nome)}</a>${t.responsavel_id ? ` · ${esc(primeiroNome(t.responsavel_id))}` : ''}</span></li>`).join('')}
+      </ul></li>`;
+  }).join('')}</ol>`;
 }
 
 // ---------- WhatsApp ----------

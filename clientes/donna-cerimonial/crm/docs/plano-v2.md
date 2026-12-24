@@ -30,7 +30,7 @@ o CRM continua preto, creme e dourado do Donna.
 - **Etiquetas** livres no contato (ex.: "indicação", "orçamento enviado").
 - Atendimento: filtro "minhas conversas".
 
-**B2. Painel e Agenda**
+**B2. Painel e Agenda** — **feito em 24/12/2026, ver `b2.md`**
 - Painel: contatos no mês, em aberto, ganhos, perdidos, valor fechado, conversão por origem, tempo médio por etapa.
 - Agenda: semana e mês com visitas ao espaço, datas de evento e tarefas.
 

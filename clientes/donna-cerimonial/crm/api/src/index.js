@@ -3,6 +3,7 @@ import { login, logout, sessao } from './auth.js';
 import * as leads from './leads.js';
 import * as wa from './whatsapp.js';
 import * as tarefas from './tarefas.js';
+import * as painel from './painel.js';
 
 // O CRM continua funcionando mesmo se o banco do robô falhar.
 const semFalhar = (p, padrao) => p.catch((e) => { console.error('whatsapp:', e); return padrao; });
@@ -78,6 +79,11 @@ async function rotear(req, env, url) {
       if (s.papel !== 'admin') return erro(403, 'Só quem é administrador pode excluir contatos.');
       return (await leads.excluir(env, s, id)) ? json({ ok: true }) : erro(404, 'Contato não encontrado.');
     }
+  }
+  if (p === '/api/painel' && m === 'GET') return json(await painel.numeros(env, ws, url.searchParams.get('mes')));
+  if (p === '/api/agenda' && m === 'GET') {
+    const dia = url.searchParams.get('dia');
+    return json(dia ? { dia, eventos: await painel.data(env, ws, dia) } : await painel.agenda(env, ws, url.searchParams.get('mes')));
   }
   if (p === '/api/tarefas' && m === 'GET') return json({ tarefas: await tarefas.abertas(env, ws) });
   const mt = p.match(/^\/api\/tarefas\/(\d{1,12})$/);
